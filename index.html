@@ -84,7 +84,7 @@
                 </button>
                 <div>
                     <h1 id="app-title" class="font-extrabold text-base md:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">English Grammar Pro</h1>
-                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Pilih Modul Pembelajaran (4 Buku)</p>
+                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Pilih Modul Pembelajaran (7 Modul)</p>
                 </div>
             </div>
             <div class="flex items-center gap-2">
@@ -109,7 +109,7 @@
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
                 <div class="relative z-10 max-w-xl space-y-3">
-                    <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">Panduan Lengkap 4 Referensi Utama</span>
+                    <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">Panduan Lengkap 7 Modul Referensi</span>
                     <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight">Belajar Tata Bahasa Inggris Langkah demi Langkah</h2>
                     <p class="text-indigo-100 text-xs md:text-sm leading-relaxed">Mulai dari penyusunan kalimat sederhana, pola frasa, penggunaan kata bantu praktis, hingga standar tata bahasa internasional Raymond Murphy.</p>
                 </div>
@@ -196,6 +196,38 @@
                     <div class="mt-6 pt-4 border-t border-amber-200/60 dark:border-amber-800/40 flex justify-between items-center text-xs font-semibold text-amber-700 dark:text-amber-400">
                         <span>Tangga CEFR • 100 Reading Synonyms • 208 Academic Vocab • Phrasal Verbs</span>
                         <span class="group-hover:underline">Buka Modul IELTS →</span>
+                    </div>
+                </div>
+
+                <!-- Modul 6: English is Easy! (Metode Carakita) -->
+                <div onclick="selectBook(6)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border-2 border-cyan-500/30 hover:border-cyan-500 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 font-bold text-xs px-2.5 py-1 rounded-lg">🩵 Modul 6 • Metode Carakita</span>
+                            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:translate-x-1 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition">English is Easy! (English Lessons)</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Metode praktis Team Edukasi Carakita (EC) mengikuti pola pikir Bahasa Indonesia: Lesson I–VI (Akan, Sudah, Sedang, Tanpa Akan/Sudah/Sedang, Awalan DI-, & Tanpa Kata Kerja) + latihan terjemahan interaktif.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-xs font-semibold text-cyan-600 dark:text-cyan-400">
+                        <span>6 Lesson Praktis + Latihan Interaktif</span>
+                        <span class="group-hover:underline">Buka Modul 6 →</span>
+                    </div>
+                </div>
+
+                <!-- Modul 7: Buku Daftar Kata & Aturan Praktis EC -->
+                <div onclick="selectBook(7)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border-2 border-teal-500/30 hover:border-teal-500 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 font-bold text-xs px-2.5 py-1 rounded-lg">📖 Modul 7 • Kamus & Aturan EC</span>
+                            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:translate-x-1 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-teal-600 dark:group-hover:text-teal-400 transition">Buku Daftar Kata & Aturan Praktis</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Kamus belajar lengkap Team EC: 474 Kata Kerja (KK1–KK3), 228 Kata Sifat, 239 Kata Keterangan, Kata Ganti, Kata Depan, Angka/Waktu, Penggabungan Kalimat, Aturan Baku, & Ekspresi Umum.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-xs font-semibold text-teal-600 dark:text-teal-400">
+                        <span>941+ Kosakata • Audio • Aturan Lengkap</span>
+                        <span class="group-hover:underline">Buka Modul 7 →</span>
                     </div>
                 </div>
             </div>
@@ -718,6 +750,8 @@
                         <button onclick="filterFlashcards('book3')" id="fc-filter-b3" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">Buku 3</button>
                         <button onclick="filterFlashcards('book4')" id="fc-filter-b4" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">Buku 4</button>
                         <button onclick="filterFlashcards('book5')" id="fc-filter-b5" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">🎯 IELTS</button>
+                        <button onclick="filterFlashcards('book6')" id="fc-filter-b6" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">🩵 Buku 6</button>
+                        <button onclick="filterFlashcards('book7')" id="fc-filter-b7" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">📖 Buku 7</button>
                     </div>
                 </div>
 
@@ -804,7 +838,7 @@
             <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-700 pb-4">
                 <div class="flex items-center gap-2">
                     <span class="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg text-xs font-bold">📝 Ujian Campuran</span>
-                    <h3 class="font-bold text-base md:text-lg text-slate-900 dark:text-white">Gabungan 4 Buku Referensi</h3>
+                    <h3 class="font-bold text-base md:text-lg text-slate-900 dark:text-white">Gabungan 7 Modul Referensi</h3>
                 </div>
                 <button onclick="closeCombinedMode()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition">
                     <i class="fa-solid fa-xmark"></i>
@@ -821,6 +855,8 @@
                     <button onclick="filterCombinedTopics('b3')" id="cmb-filter-b3" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">📙 Buku 3</button>
                     <button onclick="filterCombinedTopics('b4')" id="cmb-filter-b4" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">📕 Buku 4</button>
                     <button onclick="filterCombinedTopics('b5')" id="cmb-filter-b5" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">🎯 Modul 5 (IELTS)</button>
+                    <button onclick="filterCombinedTopics('b6')" id="cmb-filter-b6" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">🩵 Modul 6 (EC)</button>
+                    <button onclick="filterCombinedTopics('b7')" id="cmb-filter-b7" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">📖 Modul 7 (Daftar Kata)</button>
                 </div>
 
                 <div id="combined-topics-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
@@ -873,6 +909,14 @@
         const phrasalVerbsData = [{"verb": "Account for", "meaning": "Menjelaskan alasan / Menyusun proporsi persentase", "sample": "Renewable energy accounts for 35% of total national electricity generation."}, {"verb": "Bring about", "meaning": "Menyebabkan atau memicu terjadinya perubahan", "sample": "Technological innovation brought about profound transformations in education."}, {"verb": "Carry out", "meaning": "Melaksanakan tugas, survei, atau eksperimen", "sample": "Scientists decided to carry out a comprehensive laboratory experiment."}, {"verb": "Cope with", "meaning": "Mengatasi atau berhadapan dengan situasi sulit", "sample": "Megacities must cope with rampant demographic expansion and congestion."}, {"verb": "Cut down on", "meaning": "Mengurangi konsumsi atau pengeluaran", "sample": "Governments urge citizens to cut down on single-use plastic utilization."}, {"verb": "Figure out", "meaning": "Menemukan jawaban atau memecahkan persoalan", "sample": "Researchers labored for years to figure out the molecular genetic code."}, {"verb": "Look into", "meaning": "Menyelidiki atau memeriksa secara mendalam", "sample": "The royal commission was mandated to look into financial malpractice."}, {"verb": "Put forward", "meaning": "Mengemukakan gagasan, usulan, atau teori", "sample": "Economists put forward several persuasive recommendations to curb inflation."}, {"verb": "Put up with", "meaning": "Menoleransi perlakuan atau kondisi yang tidak nyaman", "sample": "Commuters can no longer put up with persistent transit delays."}, {"verb": "Turn down", "meaning": "Menolak tawaran atau menurunkan intensitas", "sample": "The committee turned down the application because of incomplete evidence."}, {"verb": "Zero in on", "meaning": "Memfokuskan perhatian penuh pada target spesifik", "sample": "The investigative audit zeroed in on undocumented municipal expenditures."}, {"verb": "Phase out", "meaning": "Menghapus atau menghentikan secara bertahap", "sample": "Nations agreed to phase out coal-fired combustion plants by 2040."}, {"verb": "Stem from", "meaning": "Berasal dari atau berakar dari suatu sebab", "sample": "Many respiratory ailments stem from untreated industrial smog."}, {"verb": "Weigh up", "meaning": "Mempertimbangkan pro dan kontra dengan cermat", "sample": "Students should weigh up the benefits and perils before studying abroad."}, {"verb": "Wipe out", "meaning": "Memusnahkan atau menghapus secara menyeluruh", "sample": "The historic pandemic threatened to wipe out ancestral indigenous populations."}];
         const bankSoalBook5 = [{"topicId": "b5_t1", "topicName": "CEFR Synonym Ladder (A2-B1-C1)", "book": 5, "type": "mc", "question": "Pilihlah peningkatan kata (CEFR C1) yang paling tepat untuk kata dasar 'eat' dalam konteks formal: 'The conference guests were invited to ... of the banquet.'", "options": ["consume", "dine", "partake", "feed"], "answer": 2, "explanation": "'Partake of' adalah kolokasi formal level C1/C2 untuk ikut menikmati/makan hidangan dalam jamuan formal."}, {"topicId": "b5_t1", "topicName": "CEFR Synonym Ladder (A2-B1-C1)", "book": 5, "type": "mc", "question": "Manakah padanan sinonim level C1 untuk kata 'important' yang bermakna 'yang paling utama / tak tergantikan'?", "options": ["Crucial / Paramount", "Significant / Main", "Noticeable / Big", "Usual / Essential"], "answer": 0, "explanation": "'Paramount' dan 'crucial' berada di tingkat C1/C2 (Band 7.5 - 9.0) untuk menekankan derajat kepentingan tertinggi."}, {"topicId": "b5_t1", "topicName": "CEFR Synonym Ladder (A2-B1-C1)", "book": 5, "type": "text", "question": "Ketik satu kata sinonim tingkat C1/akademik untuk kata kerja 'increase' yang sering digunakan saat grafik Task 1 melonjak tajam (contoh berawalan huruf 's', 5 huruf):", "answer": "surge", "explanation": "'Surge' atau 'soar' adalah kata kerja berbobot tinggi untuk kenaikan tajam dalam grafik IELTS."}, {"topicId": "b5_t1", "topicName": "CEFR Synonym Ladder (A2-B1-C1)", "book": 5, "type": "mc", "question": "Kata 'bad' dapat ditingkatkan ke tingkat C1 akademis menjadi 'detrimental'. Apakah antonim tepat dari 'detrimental'?", "options": ["Pernicious", "Beneficial", "Deleterious", "Disastrous"], "answer": 1, "explanation": "'Beneficial' (bermanfaat/menguntungkan) adalah lawan kata (antonim) langsung dari 'detrimental' (merugikan)."}, {"topicId": "b5_t2", "topicName": "100 Reading Synonyms & Antonyms", "book": 5, "type": "mc", "question": "Dalam teks IELTS Reading, kata 'Change' sering kali diparafrasekan dengan...", "options": ["Alter / Modify", "Stagnate / Settle", "Endure / Halt", "Demolish / Raze"], "answer": 0, "explanation": "Dalam tes membaca IELTS, kata 'change' lazim diganti dengan sinonim 'alter' atau 'modify'."}, {"topicId": "b5_t2", "topicName": "100 Reading Synonyms & Antonyms", "book": 5, "type": "mc", "question": "Berdasarkan daftar 100 IELTS Reading Synonyms, manakah pasangan sinonim untuk 'Danger'?", "options": ["Safe / Secure", "Risk / Threat", "Disaster / Loss", "Trivial / Minor"], "answer": 1, "explanation": "Sinonim utama dari 'Danger' pada soal reading adalah 'Risk' atau 'Threat'."}, {"topicId": "b5_t2", "topicName": "100 Reading Synonyms & Antonyms", "book": 5, "type": "text", "question": "Ketik sinonim formal dari 'Stop / Cease' yang berawalan huruf 'H' (4 huruf):", "answer": "halt", "explanation": "'Halt' bermakna menghentikan secara seketika atau resmi."}, {"topicId": "b5_t3", "topicName": "Advanced Academic Vocabulary", "book": 5, "type": "mc", "question": "Kata 'Plethora' (n.) dalam kosakata akademik IELTS memiliki arti...", "options": ["Kekurangan jumlah yang parah", "Jumlah berlimpah atau berlebih", "Kondisi tidak pasti", "Alat pengukur tekanan"], "answer": 1, "explanation": "'Plethora' bermakna an excess or large quantity (kelebihan / kelimpahan)."}, {"topicId": "b5_t3", "topicName": "Advanced Academic Vocabulary", "book": 5, "type": "mc", "question": "Lengkapilah kalimat: 'Water is ... for all living organisms on Earth.'", "options": ["superfluous", "crucial", "mundane", "arbitrary"], "answer": 1, "explanation": "'Crucial' bermakna sangat penting / vital bagi kelangsungan hidup."}, {"topicId": "b5_t3", "topicName": "Advanced Academic Vocabulary", "book": 5, "type": "mc", "question": "Kata 'Nadir' adalah lawan kata (antonim) dari...", "options": ["Abhorrence", "Zenith", "Paradigm", "Calamity"], "answer": 1, "explanation": "'Nadir' adalah titik terendah (lowest point), sedangkan 'Zenith' adalah puncak tertinggi (apex / peak)."}, {"topicId": "b5_t4", "topicName": "Essential Phrasal Verbs", "book": 5, "type": "mc", "question": "Phrasal verb manakah yang paling tepat untuk kalimat grafik: 'Coal-fired power plants will be gradually ... over the next decade.'", "options": ["brought about", "phased out", "accounted for", "looked into"], "answer": 1, "explanation": "'Phase out' berarti dihentikan atau dihapuskan secara bertahap."}, {"topicId": "b5_t4", "topicName": "Essential Phrasal Verbs", "book": 5, "type": "text", "question": "Lengkapi phrasal verb bermakna 'menyumbang persentase': 'Renewables ... for 35% of total power.' (kata pertama saja)", "answer": "account", "explanation": "'Account for' adalah frasa standar IELTS Writing Task 1 untuk menunjukkan proporsi."}];
 
+        // --- DATA MODUL 6 & 7 (TEAM EDUKASI CARAKITA) ---
+        const ecVerbsData = [{"num": 1, "id": "acak (meng~)", "v1": "disarrange", "v2": "disarranged", "v3": "disarranged", "irreg": false}, {"num": 2, "id": "acak (meng~)", "v1": "scramble", "v2": "scrambled", "v3": "scrambled", "irreg": false}, {"num": 3, "id": "acu (meng~)", "v1": "refer to", "v2": "referred to", "v3": "referred to", "irreg": true}, {"num": 4, "id": "acung (meng~kan)", "v1": "put up", "v2": "put up", "v3": "put up", "irreg": true}, {"num": 5, "id": "ada (ber~)", "v1": "be", "v2": "was, were", "v3": "been", "irreg": true}, {"num": 6, "id": "ada (meng~kan)", "v1": "arrange", "v2": "arranged", "v3": "arranged", "irreg": false}, {"num": 7, "id": "ada (meng~kan)", "v1": "hold", "v2": "held", "v3": "held", "irreg": true}, {"num": 8, "id": "adil (meng~i)", "v1": "judge", "v2": "judged", "v3": "judged", "irreg": false}, {"num": 9, "id": "adopsi", "v1": "adopt", "v2": "adopted", "v3": "adopted", "irreg": false}, {"num": 10, "id": "aduk (meng~)", "v1": "stir", "v2": "stirred", "v3": "stirred", "irreg": false}, {"num": 11, "id": "ajak (meng~)", "v1": "invite", "v2": "invited", "v3": "invited", "irreg": false}, {"num": 12, "id": "ajar (bel~)", "v1": "study", "v2": "studied", "v3": "studied", "irreg": false}, {"num": 13, "id": "ajar (bel~)", "v1": "learn", "v2": "learnt", "v3": "learnt", "irreg": true}, {"num": 14, "id": "ajar (bel~)", "v1": "learn", "v2": "learned", "v3": "learned", "irreg": false}, {"num": 15, "id": "ajar (meng~)", "v1": "teach", "v2": "taught", "v3": "taught", "irreg": true}, {"num": 16, "id": "aju (meng~kan)", "v1": "propose", "v2": "proposed", "v3": "proposed", "irreg": false}, {"num": 17, "id": "akhir (meng~i)", "v1": "end", "v2": "ended", "v3": "ended", "irreg": false}, {"num": 18, "id": "aku (meng~i)", "v1": "admit", "v2": "admitted", "v3": "admitted", "irreg": false}, {"num": 19, "id": "alam (meng~i)", "v1": "experience", "v2": "experienced", "v3": "experienced", "irreg": false}, {"num": 20, "id": "ambil (meng~)", "v1": "take", "v2": "took", "v3": "taken", "irreg": true}, {"num": 21, "id": "ancam (meng~)", "v1": "threaten", "v2": "threatened", "v3": "threatened", "irreg": false}, {"num": 22, "id": "angguk (meng~)", "v1": "nod", "v2": "nodded", "v3": "nodded", "irreg": false}, {"num": 23, "id": "angkat (ber~)", "v1": "depart", "v2": "departed", "v3": "departed", "irreg": false}, {"num": 24, "id": "angkat (ber~)", "v1": "leave for", "v2": "left for", "v3": "left for", "irreg": true}, {"num": 25, "id": "angkat (meng~)", "v1": "lift", "v2": "lifted", "v3": "lifted", "irreg": false}, {"num": 26, "id": "antar", "v1": "drop off", "v2": "dropped off", "v3": "dropped off", "irreg": true}, {"num": 27, "id": "antar (meng~)", "v1": "escort", "v2": "escorted", "v3": "escorted", "irreg": false}, {"num": 28, "id": "antar (meng~)", "v1": "accompany", "v2": "accompanied", "v3": "accompanied", "irreg": false}, {"num": 29, "id": "antar (meng~)", "v1": "take", "v2": "took", "v3": "taken", "irreg": true}, {"num": 30, "id": "arti (ber~)", "v1": "mean", "v2": "meant", "v3": "meant", "irreg": true}, {"num": 31, "id": "atur (meng~)", "v1": "arrange", "v2": "arranged", "v3": "arranged", "irreg": false}, {"num": 32, "id": "atur (meng~)", "v1": "organise", "v2": "organised", "v3": "organised", "irreg": false}, {"num": 33, "id": "awas (meng~i)", "v1": "control", "v2": "controlled", "v3": "controlled", "irreg": false}, {"num": 34, "id": "baca (mem~)", "v1": "read", "v2": "read", "v3": "read", "irreg": true}, {"num": 35, "id": "bagi (mem~kan)", "v1": "share", "v2": "shared", "v3": "shared", "irreg": false}, {"num": 36, "id": "bagi (mem~)", "v1": "divide", "v2": "divided", "v3": "divided", "irreg": false}, {"num": 37, "id": "bahas (mem~)", "v1": "discuss", "v2": "discussed", "v3": "discussed", "irreg": false}, {"num": 38, "id": "baik (per~) (meningkatkan)", "v1": "improve", "v2": "improved", "v3": "improved", "irreg": false}, {"num": 39, "id": "baik (per~i) (abstrak)", "v1": "fix", "v2": "fixed", "v3": "fixed", "irreg": false}, {"num": 40, "id": "baik (per~i) (nyata)", "v1": "repair", "v2": "repaired", "v3": "repaired", "irreg": false}, {"num": 41, "id": "bakar", "v1": "burn", "v2": "burnt, burned", "v3": "burnt, burned", "irreg": false}, {"num": 42, "id": "bakar (panggang)", "v1": "roast", "v2": "roasted", "v3": "roasted", "irreg": false}, {"num": 43, "id": "balas", "v1": "reply", "v2": "replied", "v3": "replied", "irreg": false}, {"num": 44, "id": "balas dendam", "v1": "revenge", "v2": "revenged", "v3": "revenged", "irreg": false}, {"num": 45, "id": "bangun (dari posisi tidur/duduk)", "v1": "get up", "v2": "got up", "v3": "got up, gotten up", "irreg": true}, {"num": 46, "id": "bangun (rumah, dll)", "v1": "build", "v2": "built", "v3": "built", "irreg": true}, {"num": 47, "id": "bangun (terjaga dari tidur)", "v1": "wake up", "v2": "woke up", "v3": "woken up", "irreg": true}, {"num": 48, "id": "bantah", "v1": "deny", "v2": "denied", "v3": "denied", "irreg": false}, {"num": 49, "id": "bantu", "v1": "help", "v2": "helped", "v3": "helped", "irreg": false}, {"num": 50, "id": "baring (ber~)", "v1": "lay", "v2": "laid", "v3": "laid", "irreg": true}, {"num": 51, "id": "batal (mem~kan)", "v1": "cancel", "v2": "cancelled", "v3": "cancelled", "irreg": false}, {"num": 52, "id": "bawa", "v1": "bring", "v2": "brought", "v3": "brought", "irreg": true}, {"num": 53, "id": "bayar", "v1": "pay", "v2": "paid", "v3": "paid", "irreg": true}, {"num": 54, "id": "bebas (~kan)", "v1": "free", "v2": "freed", "v3": "freed", "irreg": false}, {"num": 55, "id": "belanja (ber~)", "v1": "go shopping", "v2": "went shopping", "v3": "gone shopping", "irreg": true}, {"num": 56, "id": "beli", "v1": "buy", "v2": "bought", "v3": "bought", "irreg": true}, {"num": 57, "id": "belok", "v1": "turn", "v2": "turned", "v3": "turned", "irreg": false}, {"num": 58, "id": "benam (ter~)", "v1": "set", "v2": "set", "v3": "set", "irreg": true}, {"num": 59, "id": "benci", "v1": "hate", "v2": "hated", "v3": "hated", "irreg": false}, {"num": 60, "id": "bengkok", "v1": "bend", "v2": "bent", "v3": "bent", "irreg": true}, {"num": 61, "id": "beri (mem~)", "v1": "give", "v2": "gave", "v3": "given", "irreg": true}, {"num": 62, "id": "beri makan (mem~)", "v1": "feed", "v2": "fed", "v3": "fed", "irreg": false}, {"num": 63, "id": "beritahu (mem~)", "v1": "tell", "v2": "told", "v3": "told", "irreg": true}, {"num": 64, "id": "beritahu (mem~)", "v1": "inform", "v2": "informed", "v3": "informed", "irreg": false}, {"num": 65, "id": "berkah (mem~i)", "v1": "bless", "v2": "blessed", "v3": "blessed", "irreg": false}, {"num": 66, "id": "bersih (~kan)", "v1": "clean", "v2": "cleaned", "v3": "cleaned", "irreg": false}, {"num": 67, "id": "bersin", "v1": "sneeze", "v2": "sneezed", "v3": "sneezed", "irreg": false}, {"num": 68, "id": "biar (mem~kan)", "v1": "let", "v2": "let", "v3": "let", "irreg": true}, {"num": 69, "id": "bicara", "v1": "speak", "v2": "spoke", "v3": "spoken", "irreg": true}, {"num": 70, "id": "bicara", "v1": "talk", "v2": "talked", "v3": "talked", "irreg": false}, {"num": 71, "id": "bimbing (mem~)", "v1": "guide", "v2": "guided", "v3": "guided", "irreg": false}, {"num": 72, "id": "bohong", "v1": "lie", "v2": "lied", "v3": "lied", "irreg": false}, {"num": 73, "id": "buang", "v1": "throw away", "v2": "threw away", "v3": "thrown away", "irreg": true}, {"num": 74, "id": "buang", "v1": "discard", "v2": "discarded", "v3": "discarded", "irreg": false}, {"num": 75, "id": "buat", "v1": "make", "v2": "made", "v3": "made", "irreg": true}, {"num": 76, "id": "buka", "v1": "open", "v2": "opened", "v3": "opened", "irreg": false}, {"num": 77, "id": "bukti (~kan)", "v1": "prove", "v2": "proved", "v3": "proved, proven", "irreg": true}, {"num": 78, "id": "bungkuk", "v1": "bow", "v2": "bowed", "v3": "bowed", "irreg": false}, {"num": 79, "id": "bungkus", "v1": "wrap", "v2": "wrapped", "v3": "wrapped", "irreg": false}, {"num": 80, "id": "bunuh", "v1": "kill", "v2": "killed", "v3": "killed", "irreg": false}, {"num": 81, "id": "butuh (mem~kan)", "v1": "need", "v2": "needed", "v3": "needed", "irreg": false}, {"num": 82, "id": "campur", "v1": "mix", "v2": "mixed", "v3": "mixed", "irreg": false}, {"num": 83, "id": "campur", "v1": "blend", "v2": "blent, blended", "v3": "blent, blended", "irreg": false}, {"num": 84, "id": "capai (men~)", "v1": "reach", "v2": "reached", "v3": "reached", "irreg": false}, {"num": 85, "id": "capai (men~)", "v1": "achieve", "v2": "achieved", "v3": "achieved", "irreg": false}, {"num": 86, "id": "cari", "v1": "seek", "v2": "sought", "v3": "sought", "irreg": true}, {"num": 87, "id": "cari", "v1": "look for", "v2": "looked for", "v3": "looked for", "irreg": true}, {"num": 88, "id": "cat", "v1": "paint", "v2": "painted", "v3": "painted", "irreg": false}, {"num": 89, "id": "catat", "v1": "note", "v2": "noted", "v3": "noted", "irreg": false}, {"num": 90, "id": "cebur", "v1": "plunge", "v2": "plunged", "v3": "plunged", "irreg": false}, {"num": 91, "id": "cegah", "v1": "prevent", "v2": "prevented", "v3": "prevented", "irreg": false}, {"num": 92, "id": "cek (periksa)", "v1": "check", "v2": "checked", "v3": "checked", "irreg": false}, {"num": 93, "id": "cerita (~kan)", "v1": "tell", "v2": "told", "v3": "told", "irreg": true}, {"num": 94, "id": "cetak", "v1": "print", "v2": "printed", "v3": "printed", "irreg": false}, {"num": 95, "id": "cinta", "v1": "love", "v2": "loved", "v3": "loved", "irreg": false}, {"num": 96, "id": "cipta (~kan)", "v1": "create", "v2": "created", "v3": "created", "irreg": false}, {"num": 97, "id": "cium", "v1": "kiss", "v2": "kissed", "v3": "kissed", "irreg": false}, {"num": 98, "id": "coba", "v1": "try", "v2": "tried", "v3": "tried", "irreg": false}, {"num": 99, "id": "cocok (sesuaikan)", "v1": "match", "v2": "matched", "v3": "matched", "irreg": false}, {"num": 100, "id": "cubit", "v1": "pinch", "v2": "pinched", "v3": "pinched", "irreg": false}, {"num": 101, "id": "cuci", "v1": "wash", "v2": "washed", "v3": "washed", "irreg": false}, {"num": 102, "id": "curi (men~)", "v1": "steal", "v2": "stole", "v3": "stolen", "irreg": true}, {"num": 103, "id": "daftar", "v1": "register", "v2": "registered", "v3": "registered", "irreg": false}, {"num": 104, "id": "daftar", "v1": "list", "v2": "listed", "v3": "listed", "irreg": false}, {"num": 105, "id": "daki (men~)", "v1": "hike", "v2": "hiked", "v3": "hiked", "irreg": false}, {"num": 106, "id": "dapat (men~)", "v1": "get", "v2": "got", "v3": "got, gotten", "irreg": true}, {"num": 107, "id": "dapat (men~kan)", "v1": "find", "v2": "found", "v3": "found", "irreg": true}, {"num": 108, "id": "datang", "v1": "come", "v2": "came", "v3": "come", "irreg": true}, {"num": 109, "id": "dekorasi (men~)", "v1": "decorate", "v2": "decorated", "v3": "decorated", "irreg": false}, {"num": 110, "id": "dengar", "v1": "hear", "v2": "heard", "v3": "heard", "irreg": true}, {"num": 111, "id": "dengar", "v1": "listen to", "v2": "listened to", "v3": "listened to", "irreg": true}, {"num": 112, "id": "dengkur (men~)", "v1": "snore", "v2": "snored", "v3": "snored", "irreg": false}, {"num": 113, "id": "dering (ber~)", "v1": "ring", "v2": "rang", "v3": "rung", "irreg": true}, {"num": 114, "id": "desain (men~)", "v1": "design", "v2": "designed", "v3": "designed", "irreg": false}, {"num": 115, "id": "desak (men~)", "v1": "encourage", "v2": "encouraged", "v3": "encouraged", "irreg": false}, {"num": 116, "id": "didih (men~kan)", "v1": "boil", "v2": "boiled", "v3": "boiled", "irreg": false}, {"num": 117, "id": "diri (ber~)", "v1": "stand", "v2": "stood", "v3": "stood", "irreg": true}, {"num": 118, "id": "doa", "v1": "pray", "v2": "prayed", "v3": "prayed", "irreg": false}, {"num": 119, "id": "dorong", "v1": "push", "v2": "pushed", "v3": "pushed", "irreg": false}, {"num": 120, "id": "duduk", "v1": "sit", "v2": "sat", "v3": "sat", "irreg": true}, {"num": 121, "id": "dukung", "v1": "support", "v2": "supported", "v3": "supported", "irreg": false}, {"num": 122, "id": "eja (meng~)", "v1": "spell", "v2": "spelt, spelled", "v3": "spelt, spelled", "irreg": false}, {"num": 123, "id": "erti (meng~)", "v1": "understand", "v2": "understood", "v3": "understood", "irreg": true}, {"num": 124, "id": "gabung (ber~)", "v1": "join", "v2": "joined", "v3": "joined", "irreg": false}, {"num": 125, "id": "gali", "v1": "dig", "v2": "dug", "v3": "dug", "irreg": true}, {"num": 126, "id": "gambar", "v1": "draw", "v2": "drew", "v3": "drawn", "irreg": true}, {"num": 127, "id": "ganggu", "v1": "disturb", "v2": "disturbed", "v3": "disturbed", "irreg": false}, {"num": 128, "id": "ganti", "v1": "change", "v2": "changed", "v3": "changed", "irreg": false}, {"num": 129, "id": "ganti", "v1": "replace", "v2": "replaced", "v3": "replaced", "irreg": false}, {"num": 130, "id": "gantung (ber~)", "v1": "depend", "v2": "depended", "v3": "depended", "irreg": false}, {"num": 131, "id": "gantung (meng~)", "v1": "hang", "v2": "hung", "v3": "hung", "irreg": true}, {"num": 132, "id": "garuk", "v1": "scratch", "v2": "scratched", "v3": "scratched", "irreg": false}, {"num": 133, "id": "gaul (ber~)", "v1": "interact", "v2": "interacted", "v3": "interacted", "irreg": false}, {"num": 134, "id": "gigit (meng~)", "v1": "bite", "v2": "bit", "v3": "bitten", "irreg": true}, {"num": 135, "id": "goda (meng~)", "v1": "tease", "v2": "teased", "v3": "teased", "irreg": false}, {"num": 136, "id": "gonggong (meng~)", "v1": "bark", "v2": "barked", "v3": "barked", "irreg": false}, {"num": 137, "id": "goreng", "v1": "fry", "v2": "fried", "v3": "fried", "irreg": false}, {"num": 138, "id": "gugur (~kan)", "v1": "abort", "v2": "aborted", "v3": "aborted", "irreg": false}, {"num": 139, "id": "gulung", "v1": "roll", "v2": "rolled", "v3": "rolled", "irreg": false}, {"num": 140, "id": "gumam (ber~)", "v1": "mumble", "v2": "mumbled", "v3": "mumbled", "irreg": false}, {"num": 141, "id": "guna (~kan)", "v1": "use", "v2": "used", "v3": "used", "irreg": false}, {"num": 142, "id": "habis (meng~kan)", "v1": "spend", "v2": "spent", "v3": "spent", "irreg": true}, {"num": 143, "id": "hadir", "v1": "attend", "v2": "attended", "v3": "attended", "irreg": false}, {"num": 144, "id": "hafal", "v1": "memorize", "v2": "memorized", "v3": "memorized", "irreg": false}, {"num": 145, "id": "hapus", "v1": "erase", "v2": "erased", "v3": "erased", "irreg": false}, {"num": 146, "id": "hapus", "v1": "remove", "v2": "removed", "v3": "removed", "irreg": false}, {"num": 147, "id": "harap (ber~)", "v1": "hope", "v2": "hoped", "v3": "hoped", "irreg": false}, {"num": 148, "id": "harap (meng~kan)", "v1": "expect", "v2": "expected", "v3": "expected", "irreg": false}, {"num": 149, "id": "harga (~i)", "v1": "respect", "v2": "respected", "v3": "respected", "irreg": false}, {"num": 150, "id": "hasil (~kan)", "v1": "produce", "v2": "produced", "v3": "produced", "irreg": false}, {"num": 151, "id": "hidup", "v1": "live", "v2": "lived", "v3": "lived", "irreg": false}, {"num": 152, "id": "hidup (~kan) (lampu)", "v1": "switch on", "v2": "switched on", "v3": "switched on", "irreg": true}, {"num": 153, "id": "hidup (~kan) (TV, radio)", "v1": "turn on", "v2": "turned on", "v3": "turned on", "irreg": true}, {"num": 154, "id": "hilang", "v1": "lose", "v2": "lost", "v3": "lost", "irreg": true}, {"num": 155, "id": "hindar (~i)", "v1": "avoid", "v2": "avoided", "v3": "avoided", "irreg": false}, {"num": 156, "id": "hisap", "v1": "suck", "v2": "sucked", "v3": "sucked", "irreg": false}, {"num": 157, "id": "hitung", "v1": "calculate", "v2": "calculated", "v3": "calculated", "irreg": false}, {"num": 158, "id": "hitung (men~)", "v1": "count", "v2": "counted", "v3": "counted", "irreg": false}, {"num": 159, "id": "hubung (~i)", "v1": "contact", "v2": "contacted", "v3": "contacted", "irreg": false}, {"num": 160, "id": "ijin (~kan)", "v1": "permit", "v2": "permitted", "v3": "permitted", "irreg": false}, {"num": 161, "id": "ikut (meng~i)", "v1": "follow", "v2": "followed", "v3": "followed", "irreg": false}, {"num": 162, "id": "ikut (meng~i) (acara)", "v1": "attend", "v2": "attended", "v3": "attended", "irreg": false}, {"num": 163, "id": "inap (meng~)", "v1": "stay", "v2": "stayed", "v3": "stayed", "irreg": false}, {"num": 164, "id": "ingat (meng~)", "v1": "remember", "v2": "remembered", "v3": "remembered", "irreg": false}, {"num": 165, "id": "ingin", "v1": "want", "v2": "wanted", "v3": "wanted", "irreg": false}, {"num": 166, "id": "interogasi", "v1": "interrogate", "v2": "interrogated", "v3": "interrogated", "irreg": false}, {"num": 167, "id": "intip", "v1": "peep", "v2": "peeped", "v3": "peeped", "irreg": false}, {"num": 168, "id": "istirahat", "v1": "take a rest", "v2": "took a rest", "v3": "taken a rest", "irreg": true}, {"num": 169, "id": "jabat tangan", "v1": "shake hand", "v2": "shook hand", "v3": "shaken hand", "irreg": true}, {"num": 170, "id": "jadi (men~)", "v1": "be", "v2": "was, were", "v3": "been", "irreg": true}, {"num": 171, "id": "jadi (men~)", "v1": "become", "v2": "became", "v3": "become", "irreg": true}, {"num": 172, "id": "jadi (ter~)", "v1": "happen", "v2": "happened", "v3": "happened", "irreg": false}, {"num": 173, "id": "jaga (men~)", "v1": "look after", "v2": "looked after", "v3": "looked after", "irreg": true}, {"num": 174, "id": "jahit", "v1": "sew", "v2": "sewed", "v3": "sewn", "irreg": true}, {"num": 175, "id": "jalan (ber~)", "v1": "walk", "v2": "walked", "v3": "walked", "irreg": false}, {"num": 176, "id": "janji (ber~)", "v1": "promise", "v2": "promised", "v3": "promised", "irreg": false}, {"num": 177, "id": "jatuh", "v1": "fall", "v2": "fell", "v3": "fallen", "irreg": true}, {"num": 178, "id": "jawab", "v1": "answer", "v2": "answered", "v3": "answered", "irreg": false}, {"num": 179, "id": "jelas (~kan)", "v1": "explain", "v2": "explained", "v3": "explained", "irreg": false}, {"num": 180, "id": "jemah (ter~kan)", "v1": "translate", "v2": "translated", "v3": "translated", "irreg": false}, {"num": 181, "id": "jemput", "v1": "pick up", "v2": "picked up", "v3": "picked up", "irreg": true}, {"num": 182, "id": "jemur (ber~)", "v1": "sunbath", "v2": "sunbathed", "v3": "sunbathed", "irreg": false}, {"num": 183, "id": "jemur (men~)", "v1": "dry", "v2": "dried", "v3": "dried", "irreg": false}, {"num": 184, "id": "jongkok", "v1": "squat", "v2": "squatted", "v3": "squatted", "irreg": false}, {"num": 185, "id": "jual", "v1": "sell", "v2": "sold", "v3": "sold", "irreg": true}, {"num": 186, "id": "kali", "v1": "multiply", "v2": "multiplied", "v3": "multiplied", "irreg": false}, {"num": 187, "id": "kata (~kan)", "v1": "say", "v2": "said", "v3": "said", "irreg": true}, {"num": 188, "id": "kecil (memper~)", "v1": "minimise, minimize", "v2": "minimised, minimized", "v3": "minimised, minimized", "irreg": false}, {"num": 189, "id": "kejar", "v1": "chase", "v2": "chased", "v3": "chased", "irreg": false}, {"num": 190, "id": "kelihatan", "v1": "look like", "v2": "looked like", "v3": "looked like", "irreg": true}, {"num": 191, "id": "keluh (meng~)", "v1": "complain", "v2": "complained", "v3": "complained", "irreg": false}, {"num": 192, "id": "kembali", "v1": "return", "v2": "returned", "v3": "returned", "irreg": false}, {"num": 193, "id": "kembali", "v1": "be back", "v2": "was/were back", "v3": "been back", "irreg": true}, {"num": 194, "id": "kembali", "v1": "come back", "v2": "came back", "v3": "come back", "irreg": true}, {"num": 195, "id": "kena (meng~kan)", "v1": "wear", "v2": "wore", "v3": "worn", "irreg": true}, {"num": 196, "id": "kenal", "v1": "know", "v2": "knew", "v3": "known", "irreg": true}, {"num": 197, "id": "kenal (per~kan)", "v1": "introduce", "v2": "introduced", "v3": "introduced", "irreg": false}, {"num": 198, "id": "kendarai (meng~)", "v1": "ride", "v2": "rode", "v3": "ridden", "irreg": true}, {"num": 199, "id": "kerja (~kan)", "v1": "do", "v2": "did", "v3": "done", "irreg": true}, {"num": 200, "id": "kerja (be~)", "v1": "work", "v2": "worked", "v3": "worked", "irreg": false}, {"num": 201, "id": "ketik (meng~)", "v1": "type", "v2": "typed", "v3": "typed", "irreg": false}, {"num": 202, "id": "ketuk", "v1": "knock", "v2": "knocked", "v3": "knocked", "irreg": false}, {"num": 203, "id": "kira (meng~)", "v1": "guess", "v2": "guessed", "v3": "guessed", "irreg": false}, {"num": 204, "id": "kira (per~kan)", "v1": "estimate", "v2": "estimated", "v3": "estimated", "irreg": false}, {"num": 205, "id": "kirim", "v1": "send", "v2": "sent", "v3": "sent", "irreg": true}, {"num": 206, "id": "kirim", "v1": "deliver", "v2": "delivered", "v3": "delivered", "irreg": false}, {"num": 207, "id": "koleksi (meng~)", "v1": "collect", "v2": "collected", "v3": "collected", "irreg": false}, {"num": 208, "id": "kontrak", "v1": "contract", "v2": "contracted", "v3": "contracted", "irreg": false}, {"num": 209, "id": "kontrol", "v1": "control", "v2": "controlled", "v3": "controlled", "irreg": false}, {"num": 210, "id": "koreksi", "v1": "correct", "v2": "corrected", "v3": "corrected", "irreg": false}, {"num": 211, "id": "kumpul (ber~)", "v1": "gather", "v2": "gathered", "v3": "gathered", "irreg": false}, {"num": 212, "id": "kumpul (~kan)", "v1": "collect", "v2": "collected", "v3": "collected", "irreg": false}, {"num": 213, "id": "kunci", "v1": "lock", "v2": "locked", "v3": "locked", "irreg": false}, {"num": 214, "id": "kunjung (~i)", "v1": "visit", "v2": "visited", "v3": "visited", "irreg": false}, {"num": 215, "id": "kupas (meng~)", "v1": "peel", "v2": "peeled", "v3": "peeled", "irreg": false}, {"num": 216, "id": "kurang (~i)", "v1": "lessen", "v2": "lessened", "v3": "lessened", "irreg": false}, {"num": 217, "id": "kurang (meng~i)", "v1": "decrease", "v2": "decreased", "v3": "decreased", "irreg": false}, {"num": 218, "id": "kurang (meng~i)", "v1": "reduce", "v2": "reduced", "v3": "reduced", "irreg": false}, {"num": 219, "id": "kuras", "v1": "drain", "v2": "drained", "v3": "drained", "irreg": false}, {"num": 220, "id": "laku (me~kan)", "v1": "do", "v2": "did", "v3": "done", "irreg": true}, {"num": 221, "id": "laku (per~kan)", "v1": "treat", "v2": "treated", "v3": "treated", "irreg": false}, {"num": 222, "id": "lamar", "v1": "apply", "v2": "applied", "v3": "applied", "irreg": false}, {"num": 223, "id": "lambai (me~kan)", "v1": "wave", "v2": "waved", "v3": "waved", "irreg": false}, {"num": 224, "id": "lampir (~kan)", "v1": "attach", "v2": "attached", "v3": "attached", "irreg": false}, {"num": 225, "id": "langkah", "v1": "step", "v2": "stepped", "v3": "stepped", "irreg": false}, {"num": 226, "id": "lanjut (~kan)", "v1": "continue", "v2": "continued", "v3": "continued", "irreg": false}, {"num": 227, "id": "lapor", "v1": "report", "v2": "reported", "v3": "reported", "irreg": false}, {"num": 228, "id": "larang", "v1": "ban", "v2": "banned", "v3": "banned", "irreg": false}, {"num": 229, "id": "larang", "v1": "prohibit", "v2": "prohibited", "v3": "prohibited", "irreg": false}, {"num": 230, "id": "lari", "v1": "run", "v2": "ran", "v3": "run", "irreg": true}, {"num": 231, "id": "latih", "v1": "train", "v2": "trained", "v3": "trained", "irreg": false}, {"num": 232, "id": "latih (ber~)", "v1": "practice", "v2": "practiced", "v3": "practiced", "irreg": false}, {"num": 233, "id": "layani (me~)", "v1": "serve", "v2": "served", "v3": "served", "irreg": false}, {"num": 234, "id": "layar (ber~)", "v1": "sail", "v2": "sailed", "v3": "sailed", "irreg": false}, {"num": 235, "id": "lekat (rekat)", "v1": "stick", "v2": "sticked", "v3": "sticked", "irreg": false}, {"num": 236, "id": "lempar", "v1": "throw", "v2": "threw", "v3": "thrown", "irreg": true}, {"num": 237, "id": "lengkap (~i)", "v1": "complete", "v2": "completed", "v3": "completed", "irreg": false}, {"num": 238, "id": "letak (me~kan)", "v1": "put", "v2": "put", "v3": "put", "irreg": true}, {"num": 239, "id": "lewat", "v1": "pass", "v2": "passed", "v3": "passed", "irreg": false}, {"num": 240, "id": "libat (me~kan)", "v1": "involve", "v2": "involved", "v3": "involved", "irreg": false}, {"num": 241, "id": "lihat", "v1": "see", "v2": "saw", "v3": "seen", "irreg": true}, {"num": 242, "id": "lihat (fokus)", "v1": "look", "v2": "looked", "v3": "looked", "irreg": false}, {"num": 243, "id": "lindung (~i)", "v1": "protect", "v2": "protected", "v3": "protected", "irreg": false}, {"num": 244, "id": "lipat (me~)", "v1": "fold", "v2": "folded", "v3": "folded", "irreg": false}, {"num": 245, "id": "lirik", "v1": "glance", "v2": "glanced", "v3": "glanced", "irreg": false}, {"num": 246, "id": "lompat", "v1": "jump", "v2": "jumped", "v3": "jumped", "irreg": false}, {"num": 247, "id": "ludah (me~)", "v1": "spit", "v2": "spat", "v3": "spat", "irreg": true}, {"num": 248, "id": "luka", "v1": "hurt", "v2": "hurt", "v3": "hurt", "irreg": true}, {"num": 249, "id": "lukis (me~)", "v1": "paint", "v2": "painted", "v3": "painted", "irreg": false}, {"num": 250, "id": "lupa", "v1": "forget", "v2": "forgot", "v3": "forgot, forgotten", "irreg": true}, {"num": 251, "id": "main (ber~)", "v1": "play", "v2": "played", "v3": "played", "irreg": false}, {"num": 252, "id": "makan", "v1": "eat", "v2": "ate", "v3": "eaten", "irreg": true}, {"num": 253, "id": "makan malam", "v1": "have dinner", "v2": "had dinner", "v3": "had dinner", "irreg": true}, {"num": 254, "id": "makan pagi", "v1": "have breakfast", "v2": "had breakfast", "v3": "had breakfast", "irreg": true}, {"num": 255, "id": "makan siang", "v1": "have lunch", "v2": "had lunch", "v3": "had lunch", "irreg": true}, {"num": 256, "id": "mampir", "v1": "drop in", "v2": "dropped in", "v3": "dropped in", "irreg": true}, {"num": 257, "id": "mampir", "v1": "stop by", "v2": "stopped by", "v3": "stopped by", "irreg": true}, {"num": 258, "id": "mandi", "v1": "take a bath", "v2": "took a bath", "v3": "taken a bath", "irreg": true}, {"num": 259, "id": "marah (me~i)", "v1": "scold", "v2": "scolded", "v3": "scolded", "irreg": false}, {"num": 260, "id": "masak", "v1": "cook", "v2": "cooked", "v3": "cooked", "irreg": false}, {"num": 261, "id": "masuk (mem~i)", "v1": "enter", "v2": "entered", "v3": "entered", "irreg": false}, {"num": 262, "id": "mati (~kan) (lampu)", "v1": "switch off", "v2": "switched off", "v3": "switched off", "irreg": true}, {"num": 263, "id": "mati (~kan) (TV, radio)", "v1": "turn off", "v2": "turned off", "v3": "turned off", "irreg": true}, {"num": 264, "id": "menang", "v1": "win", "v2": "won", "v3": "won", "irreg": true}, {"num": 265, "id": "milik (~i)", "v1": "own", "v2": "owned", "v3": "owned", "irreg": false}, {"num": 266, "id": "milik (~i)", "v1": "have", "v2": "had", "v3": "had", "irreg": true}, {"num": 267, "id": "mimpi (ber~)", "v1": "dream", "v2": "dreamed, dreamt", "v3": "dreamed, dreamt", "irreg": true}, {"num": 268, "id": "minta", "v1": "ask", "v2": "asked", "v3": "asked", "irreg": false}, {"num": 269, "id": "minta", "v1": "request", "v2": "requested", "v3": "requested", "irreg": false}, {"num": 270, "id": "minum", "v1": "drink", "v2": "drank", "v3": "drunk", "irreg": true}, {"num": 271, "id": "mulai", "v1": "start", "v2": "started", "v3": "started", "irreg": false}, {"num": 272, "id": "mulai", "v1": "begin", "v2": "began", "v3": "begun", "irreg": true}, {"num": 273, "id": "nafas (ber~)", "v1": "breathe", "v2": "breathed", "v3": "breathed", "irreg": false}, {"num": 274, "id": "naik (jumlah, dll)", "v1": "increase", "v2": "increased", "v3": "increased", "irreg": false}, {"num": 275, "id": "naik (kendaraan, dsb)", "v1": "get on", "v2": "got on", "v3": "got on", "irreg": true}, {"num": 276, "id": "nasihat (~i)", "v1": "advise", "v2": "advised", "v3": "advised", "irreg": false}, {"num": 277, "id": "nikmat (~i)", "v1": "enjoy", "v2": "enjoyed", "v3": "enjoyed", "irreg": false}, {"num": 278, "id": "nyala (~kan)", "v1": "lit", "v2": "lit", "v3": "lit", "irreg": true}, {"num": 279, "id": "nyala (me~kan)", "v1": "turn on", "v2": "turned on", "v3": "turned on", "irreg": true}, {"num": 280, "id": "nyanyi", "v1": "sing", "v2": "sang", "v3": "sung", "irreg": true}, {"num": 281, "id": "olahraga", "v1": "work out", "v2": "worked out", "v3": "worked out", "irreg": true}, {"num": 282, "id": "olahraga", "v1": "exercise", "v2": "exercised", "v3": "exercised", "irreg": false}, {"num": 283, "id": "omel (meng~)", "v1": "grumble", "v2": "grumbled", "v3": "grumbled", "irreg": false}, {"num": 284, "id": "pajang (mem~)", "v1": "display", "v2": "displayed", "v3": "displayed", "irreg": false}, {"num": 285, "id": "pakai", "v1": "use", "v2": "used", "v3": "used", "irreg": false}, {"num": 286, "id": "pakai (me~) (pakaian)", "v1": "wear", "v2": "wore", "v3": "worn", "irreg": true}, {"num": 287, "id": "pancing (me~)", "v1": "go fishing", "v2": "went fishing", "v3": "gone fishing", "irreg": true}, {"num": 288, "id": "panen (me~)", "v1": "harvest", "v2": "harvested", "v3": "harvested", "irreg": false}, {"num": 289, "id": "panggang (api)", "v1": "grill", "v2": "grilled", "v3": "grilled", "irreg": false}, {"num": 290, "id": "panggang (kue)", "v1": "bake", "v2": "baked", "v3": "baked", "irreg": false}, {"num": 291, "id": "panggang (oven)", "v1": "roast", "v2": "roasted", "v3": "roasted", "irreg": false}, {"num": 292, "id": "panggil", "v1": "call", "v2": "called", "v3": "called", "irreg": false}, {"num": 293, "id": "panjat", "v1": "climb", "v2": "climbed", "v3": "climbed", "irreg": false}, {"num": 294, "id": "parkir", "v1": "park", "v2": "parked", "v3": "parked", "irreg": false}, {"num": 295, "id": "pasang (me~)", "v1": "install", "v2": "installed", "v3": "installed", "irreg": false}, {"num": 296, "id": "pasar (me~kan)", "v1": "market", "v2": "marketed", "v3": "marketed", "irreg": false}, {"num": 297, "id": "pecah (me~kan)", "v1": "break", "v2": "broke", "v3": "broken", "irreg": true}, {"num": 298, "id": "pecah (me~kan) (masalah)", "v1": "solve", "v2": "solved", "v3": "solved", "irreg": false}, {"num": 299, "id": "pecat", "v1": "fire", "v2": "fired", "v3": "fired", "irreg": false}, {"num": 300, "id": "pecat", "v1": "dismiss", "v2": "dismissed", "v3": "dismissed", "irreg": false}, {"num": 301, "id": "peduli", "v1": "care", "v2": "cared", "v3": "cared", "irreg": false}, {"num": 302, "id": "pegang", "v1": "hold", "v2": "held", "v3": "held", "irreg": true}, {"num": 303, "id": "pel (meng~)", "v1": "mop", "v2": "mopped", "v3": "mopped", "irreg": false}, {"num": 304, "id": "pelihara", "v1": "preserve", "v2": "preserved", "v3": "preserved", "irreg": false}, {"num": 305, "id": "pelihara (me~)", "v1": "keep", "v2": "kept", "v3": "kept", "irreg": true}, {"num": 306, "id": "peluk", "v1": "embrace", "v2": "embraced", "v3": "embraced", "irreg": false}, {"num": 307, "id": "pengaruh (mem~i)", "v1": "influence", "v2": "influenced", "v3": "influenced", "irreg": false}, {"num": 308, "id": "peras (mem~)", "v1": "squeeze", "v2": "squeezed", "v3": "squeezed", "irreg": false}, {"num": 309, "id": "percaya", "v1": "believe", "v2": "believed", "v3": "believed", "irreg": false}, {"num": 310, "id": "percaya", "v1": "trust", "v2": "trusted", "v3": "trusted", "irreg": false}, {"num": 311, "id": "pergi", "v1": "go", "v2": "went", "v3": "gone", "irreg": true}, {"num": 312, "id": "periksa", "v1": "check", "v2": "checked", "v3": "checked", "irreg": false}, {"num": 313, "id": "perlu", "v1": "need", "v2": "needed", "v3": "needed", "irreg": false}, {"num": 314, "id": "perlu", "v1": "require", "v2": "required", "v3": "required", "irreg": false}, {"num": 315, "id": "pesan (layanan/tempat)", "v1": "book", "v2": "booked", "v3": "booked", "irreg": false}, {"num": 316, "id": "pesan (memesankan orang lain)", "v1": "reserve", "v2": "reserved", "v3": "reserved", "irreg": false}, {"num": 317, "id": "pesan (barang/makanan)", "v1": "order", "v2": "ordered", "v3": "ordered", "irreg": false}, {"num": 318, "id": "pijat", "v1": "massage", "v2": "massaged", "v3": "massaged", "irreg": false}, {"num": 319, "id": "pikir", "v1": "think", "v2": "thought", "v3": "thought", "irreg": true}, {"num": 320, "id": "piknik", "v1": "have a picnic", "v2": "had a picnic", "v3": "had a picnic", "irreg": true}, {"num": 321, "id": "pilih", "v1": "choose", "v2": "chose", "v3": "chosen", "irreg": true}, {"num": 322, "id": "pimpin", "v1": "lead", "v2": "led", "v3": "led", "irreg": false}, {"num": 323, "id": "pindah", "v1": "move", "v2": "moved", "v3": "moved", "irreg": false}, {"num": 324, "id": "pinjam", "v1": "borrow", "v2": "borrowed", "v3": "borrowed", "irreg": false}, {"num": 325, "id": "pinjam (~kan)", "v1": "lend", "v2": "lent", "v3": "lent", "irreg": true}, {"num": 326, "id": "pisah", "v1": "separate", "v2": "separated", "v3": "separated", "irreg": false}, {"num": 327, "id": "pompa", "v1": "pump", "v2": "pumped", "v3": "pumped", "irreg": false}, {"num": 328, "id": "potong", "v1": "cut", "v2": "cut", "v3": "cut", "irreg": true}, {"num": 329, "id": "potong (kurangi)", "v1": "reduce", "v2": "reduced", "v3": "reduced", "irreg": false}, {"num": 330, "id": "potong (kurangi)", "v1": "deduct", "v2": "deducted", "v3": "deducted", "irreg": false}, {"num": 331, "id": "potong (pangkas)", "v1": "trim", "v2": "trimmed", "v3": "trimmed", "irreg": false}, {"num": 332, "id": "praktik", "v1": "practice", "v2": "practiced", "v3": "practiced", "irreg": false}, {"num": 333, "id": "produksi (mem~)", "v1": "produce", "v2": "produced", "v3": "produced", "irreg": false}, {"num": 334, "id": "proses (mem~)", "v1": "process", "v2": "processed", "v3": "processed", "irreg": false}, {"num": 335, "id": "protes", "v1": "protest", "v2": "protested", "v3": "protested", "irreg": false}, {"num": 336, "id": "pukul", "v1": "hit", "v2": "hit", "v3": "hit", "irreg": true}, {"num": 337, "id": "pukul (mengalahkan)", "v1": "beat", "v2": "beat", "v3": "beaten", "irreg": true}, {"num": 338, "id": "pulang (ke rumah)", "v1": "go home", "v2": "went home", "v3": "gone home", "irreg": true}, {"num": 339, "id": "punya", "v1": "have", "v2": "had", "v3": "had", "irreg": true}, {"num": 340, "id": "pura-pura", "v1": "pretend", "v2": "pretended", "v3": "pretended", "irreg": false}, {"num": 341, "id": "putar (arah/posisi)", "v1": "turn", "v2": "turned", "v3": "turned", "irreg": false}, {"num": 342, "id": "putar (mem~)", "v1": "rotate", "v2": "rotated", "v3": "rotated", "irreg": false}, {"num": 343, "id": "putar kembali", "v1": "rewind", "v2": "rewinded", "v3": "rewinded", "irreg": false}, {"num": 344, "id": "putus (me~kan)", "v1": "decide", "v2": "decided", "v3": "decided", "irreg": false}, {"num": 345, "id": "raba", "v1": "touch", "v2": "touched", "v3": "touched", "irreg": false}, {"num": 346, "id": "racun", "v1": "poison", "v2": "poisoned", "v3": "poisoned", "irreg": false}, {"num": 347, "id": "ragu (~kan)", "v1": "doubt", "v2": "doubted", "v3": "doubted", "irreg": false}, {"num": 348, "id": "ramal", "v1": "predict", "v2": "predicted", "v3": "predicted", "irreg": false}, {"num": 349, "id": "rapi (me~kan)", "v1": "tidy up", "v2": "tidied up", "v3": "tidied up", "irreg": true}, {"num": 350, "id": "rasa", "v1": "feel", "v2": "felt", "v3": "felt", "irreg": true}, {"num": 351, "id": "raya (~kan)", "v1": "celebrate", "v2": "celebrated", "v3": "celebrated", "irreg": false}, {"num": 352, "id": "rebus", "v1": "boil", "v2": "boiled", "v3": "boiled", "irreg": false}, {"num": 353, "id": "reda", "v1": "stop", "v2": "stopped", "v3": "stopped", "irreg": false}, {"num": 354, "id": "rekam", "v1": "record", "v2": "recorded", "v3": "recorded", "irreg": false}, {"num": 355, "id": "remas", "v1": "squeeze", "v2": "squeezed", "v3": "squeezed", "irreg": false}, {"num": 356, "id": "renang (be~)", "v1": "swim", "v2": "swam", "v3": "swum", "irreg": true}, {"num": 357, "id": "rencana", "v1": "plan", "v2": "planned", "v3": "planned", "irreg": false}, {"num": 358, "id": "rendam", "v1": "soak", "v2": "soaked", "v3": "soaked", "irreg": false}, {"num": 359, "id": "renovasi (me~)", "v1": "renovate", "v2": "renovated", "v3": "renovated", "irreg": false}, {"num": 360, "id": "robek (me~)", "v1": "tear", "v2": "tore", "v3": "torn", "irreg": true}, {"num": 361, "id": "rokok (me~)", "v1": "smoke", "v2": "smoked", "v3": "smoked", "irreg": false}, {"num": 362, "id": "rusak (me~)", "v1": "destroy", "v2": "destroyed", "v3": "destroyed", "irreg": false}, {"num": 363, "id": "saji (men~kan)", "v1": "serve", "v2": "served", "v3": "served", "irreg": false}, {"num": 364, "id": "salah (~kan)", "v1": "blame", "v2": "blamed", "v3": "blamed", "irreg": false}, {"num": 365, "id": "sambut", "v1": "welcome", "v2": "welcomed", "v3": "welcomed", "irreg": false}, {"num": 366, "id": "sandar", "v1": "lean", "v2": "leant, leaned", "v3": "leant, leaned", "irreg": false}, {"num": 367, "id": "sapu (meny~)", "v1": "sweep", "v2": "swept", "v3": "swept", "irreg": true}, {"num": 368, "id": "sebar", "v1": "spread", "v2": "spread", "v3": "spread", "irreg": true}, {"num": 369, "id": "sedia (~kan)", "v1": "provide", "v2": "provided", "v3": "provided", "irreg": false}, {"num": 370, "id": "sedia (per~an)", "v1": "stock", "v2": "stocked", "v3": "stocked", "irreg": false}, {"num": 371, "id": "selancar (ber~)", "v1": "surf", "v2": "surfed", "v3": "surfed", "irreg": false}, {"num": 372, "id": "seleksi (me~)", "v1": "select", "v2": "selected", "v3": "selected", "irreg": false}, {"num": 373, "id": "selenggara (~kan)", "v1": "conduct", "v2": "conducted", "v3": "conducted", "irreg": false}, {"num": 374, "id": "selesai (~kan)", "v1": "finish", "v2": "finished", "v3": "finished", "irreg": false}, {"num": 375, "id": "sembuh (~kan)", "v1": "cure", "v2": "cured", "v3": "cured", "irreg": false}, {"num": 376, "id": "sembuh (~kan)", "v1": "heal", "v2": "healed", "v3": "healed", "irreg": false}, {"num": 377, "id": "sembunyi (~kan)", "v1": "hide", "v2": "hid", "v3": "hid, hidden", "irreg": true}, {"num": 378, "id": "semir", "v1": "polish", "v2": "polished", "v3": "polished", "irreg": false}, {"num": 379, "id": "semprot", "v1": "spray", "v2": "sprayed", "v3": "sprayed", "irreg": false}, {"num": 380, "id": "sentuh", "v1": "touch", "v2": "touched", "v3": "touched", "irreg": false}, {"num": 381, "id": "senyum", "v1": "smile", "v2": "smiled", "v3": "smiled", "irreg": false}, {"num": 382, "id": "serah (me~kan)", "v1": "submit", "v2": "submitted", "v3": "submitted", "irreg": false}, {"num": 383, "id": "serang", "v1": "attack", "v2": "attacked", "v3": "attacked", "irreg": false}, {"num": 384, "id": "serap", "v1": "absorb", "v2": "absorbed", "v3": "absorbed", "irreg": false}, {"num": 385, "id": "sesuai (me~kan)", "v1": "adjust", "v2": "adjusted", "v3": "adjusted", "irreg": false}, {"num": 386, "id": "sesuai (~kan) (cocokkan)", "v1": "match", "v2": "matched", "v3": "matched", "irreg": false}, {"num": 387, "id": "setir (meny~)", "v1": "drive", "v2": "drove", "v3": "driven", "irreg": true}, {"num": 388, "id": "setor (meny~)", "v1": "deposit", "v2": "deposited", "v3": "deposited", "irreg": false}, {"num": 389, "id": "setrika (meny~)", "v1": "iron", "v2": "ironed", "v3": "ironed", "irreg": false}, {"num": 390, "id": "setuju", "v1": "agree", "v2": "agreed", "v3": "agreed", "irreg": false}, {"num": 391, "id": "sewa (jangka waktu tertentu)", "v1": "rent", "v2": "rented", "v3": "rented", "irreg": false}, {"num": 392, "id": "sewa (orang)", "v1": "hire", "v2": "hired", "v3": "hired", "irreg": false}, {"num": 393, "id": "sewa (jangka waktu lama)", "v1": "lease", "v2": "leased", "v3": "leased", "irreg": false}, {"num": 394, "id": "siap (~kan)", "v1": "prepare", "v2": "prepared", "v3": "prepared", "irreg": false}, {"num": 395, "id": "sikat", "v1": "brush", "v2": "brushed", "v3": "brushed", "irreg": false}, {"num": 396, "id": "simpan", "v1": "save", "v2": "saved", "v3": "saved", "irreg": false}, {"num": 397, "id": "simpan", "v1": "keep", "v2": "kept", "v3": "kept", "irreg": true}, {"num": 398, "id": "sinar (ber~)", "v1": "shine", "v2": "shined", "v3": "shined", "irreg": false}, {"num": 399, "id": "singgung (meny~)", "v1": "offend", "v2": "offended", "v3": "offended", "irreg": false}, {"num": 400, "id": "siram", "v1": "water", "v2": "watered", "v3": "watered", "irreg": false}, {"num": 401, "id": "sisip", "v1": "insert", "v2": "inserted", "v3": "inserted", "irreg": false}, {"num": 402, "id": "siul (ber~)", "v1": "whistle", "v2": "whistled", "v3": "whistled", "irreg": false}, {"num": 403, "id": "suka", "v1": "like", "v2": "liked", "v3": "liked", "irreg": false}, {"num": 404, "id": "sumbang", "v1": "contribute", "v2": "contributed", "v3": "contributed", "irreg": false}, {"num": 405, "id": "sumbang", "v1": "donate", "v2": "donated", "v3": "donated", "irreg": false}, {"num": 406, "id": "tahu (meng~i)", "v1": "know", "v2": "knew", "v3": "known", "irreg": true}, {"num": 407, "id": "tambah", "v1": "add", "v2": "added", "v3": "added", "irreg": false}, {"num": 408, "id": "tampil (~kan)", "v1": "perform", "v2": "performed", "v3": "performed", "irreg": false}, {"num": 409, "id": "tanak (nasi)", "v1": "steam", "v2": "steamed", "v3": "steamed", "irreg": false}, {"num": 410, "id": "tanam", "v1": "plant", "v2": "planted", "v3": "planted", "irreg": false}, {"num": 411, "id": "tanda tangan", "v1": "sign", "v2": "signed", "v3": "signed", "irreg": false}, {"num": 412, "id": "tanda (~i)", "v1": "mark", "v2": "marked", "v3": "marked", "irreg": false}, {"num": 413, "id": "tangis", "v1": "cry", "v2": "cried", "v3": "cried", "irreg": false}, {"num": 414, "id": "tangkap", "v1": "catch", "v2": "caught", "v3": "caught", "irreg": true}, {"num": 415, "id": "tanya", "v1": "ask", "v2": "asked", "v3": "asked", "irreg": false}, {"num": 416, "id": "tari", "v1": "dance", "v2": "danced", "v3": "danced", "irreg": false}, {"num": 417, "id": "tarik", "v1": "pull", "v2": "pulled", "v3": "pulled", "irreg": false}, {"num": 418, "id": "taruh", "v1": "put", "v2": "put", "v3": "put", "irreg": true}, {"num": 419, "id": "tawa", "v1": "laugh", "v2": "laughed", "v3": "laughed", "irreg": false}, {"num": 420, "id": "tebak", "v1": "guess", "v2": "guessed", "v3": "guessed", "irreg": false}, {"num": 421, "id": "telan", "v1": "swallow", "v2": "swallowed", "v3": "swallowed", "irreg": false}, {"num": 422, "id": "telepon", "v1": "telephone", "v2": "telephoned", "v3": "telephoned", "irreg": false}, {"num": 423, "id": "telepon (men~)", "v1": "call", "v2": "called", "v3": "called", "irreg": false}, {"num": 424, "id": "tembak", "v1": "shoot", "v2": "shot", "v3": "shot", "irreg": true}, {"num": 425, "id": "tempel", "v1": "stick", "v2": "sticked", "v3": "sticked", "irreg": false}, {"num": 426, "id": "temu (ber~), (me~i)", "v1": "meet", "v2": "met", "v3": "met", "irreg": true}, {"num": 427, "id": "temu (ber~), (me~i)", "v1": "see", "v2": "saw", "v3": "seen", "irreg": true}, {"num": 428, "id": "temu (me~kan)", "v1": "find", "v2": "found", "v3": "found", "irreg": true}, {"num": 429, "id": "tendang", "v1": "kick", "v2": "kicked", "v3": "kicked", "irreg": false}, {"num": 430, "id": "tenun", "v1": "weave", "v2": "wove, weaved", "v3": "woven, weaved", "irreg": true}, {"num": 431, "id": "tepuk (men~)", "v1": "tap", "v2": "tapped", "v3": "tapped", "irreg": false}, {"num": 432, "id": "tepuk tangan", "v1": "clap hand", "v2": "clapped hand", "v3": "clapped hand", "irreg": true}, {"num": 433, "id": "terbang", "v1": "fly", "v2": "flew", "v3": "flown", "irreg": true}, {"num": 434, "id": "terbit (matahari)", "v1": "rise", "v2": "rose", "v3": "risen", "irreg": true}, {"num": 435, "id": "terbit (~kan)", "v1": "publish", "v2": "published", "v3": "published", "irreg": false}, {"num": 436, "id": "teriak", "v1": "shout", "v2": "shouted", "v3": "shouted", "irreg": false}, {"num": 437, "id": "terima", "v1": "receive", "v2": "received", "v3": "received", "irreg": false}, {"num": 438, "id": "terima", "v1": "accept", "v2": "accepted", "v3": "accepted", "irreg": false}, {"num": 439, "id": "terka", "v1": "guess", "v2": "guessed", "v3": "guessed", "irreg": false}, {"num": 440, "id": "tes", "v1": "test", "v2": "tested", "v3": "tested", "irreg": false}, {"num": 441, "id": "tiba", "v1": "arrive", "v2": "arrived", "v3": "arrived", "irreg": false}, {"num": 442, "id": "tidur", "v1": "sleep", "v2": "slept", "v3": "slept", "irreg": true}, {"num": 443, "id": "tidur siang", "v1": "take a nap", "v2": "took a nap", "v3": "taken a nap", "irreg": true}, {"num": 444, "id": "tinggal (permanen)", "v1": "live", "v2": "lived", "v3": "lived", "irreg": false}, {"num": 445, "id": "tinggal (sementara)", "v1": "stay", "v2": "stayed", "v3": "stayed", "irreg": false}, {"num": 446, "id": "tinggal (~kan)", "v1": "leave", "v2": "left", "v3": "left", "irreg": true}, {"num": 447, "id": "tingkat (~kan)", "v1": "increase", "v2": "increased", "v3": "increased", "irreg": false}, {"num": 448, "id": "tipu", "v1": "cheat", "v2": "cheated", "v3": "cheated", "irreg": false}, {"num": 449, "id": "tiup (ber~)", "v1": "blow", "v2": "blew", "v3": "blown", "irreg": true}, {"num": 450, "id": "tolak", "v1": "refuse", "v2": "refused", "v3": "refused", "irreg": false}, {"num": 451, "id": "tonton", "v1": "watch", "v2": "watched", "v3": "watched", "irreg": false}, {"num": 452, "id": "tuang", "v1": "pour", "v2": "poured", "v3": "poured", "irreg": false}, {"num": 453, "id": "tukar", "v1": "replace", "v2": "replaced", "v3": "replaced", "irreg": false}, {"num": 454, "id": "tukar (men~)", "v1": "swap", "v2": "swapped", "v3": "swapped", "irreg": false}, {"num": 455, "id": "tulis", "v1": "write", "v2": "wrote", "v3": "written", "irreg": true}, {"num": 456, "id": "tumbuh", "v1": "grow", "v2": "grew", "v3": "grown", "irreg": true}, {"num": 457, "id": "tumbuk (giling)", "v1": "grind", "v2": "ground", "v3": "ground", "irreg": true}, {"num": 458, "id": "tunda (men~)", "v1": "postpone", "v2": "postponed", "v3": "postponed", "irreg": false}, {"num": 459, "id": "tunggu", "v1": "wait for", "v2": "waited for", "v3": "waited for", "irreg": true}, {"num": 460, "id": "tunjuk (~kan)", "v1": "show", "v2": "showed", "v3": "shown", "irreg": true}, {"num": 461, "id": "tuntut", "v1": "claim", "v2": "claimed", "v3": "claimed", "irreg": false}, {"num": 462, "id": "turun (kendaraan)", "v1": "get off", "v2": "got off", "v3": "got off", "irreg": true}, {"num": 463, "id": "tutup", "v1": "close", "v2": "closed", "v3": "closed", "irreg": false}, {"num": 464, "id": "tutup", "v1": "shut", "v2": "shut", "v3": "shut", "irreg": true}, {"num": 465, "id": "ubah (meng~)", "v1": "change", "v2": "changed", "v3": "changed", "irreg": false}, {"num": 466, "id": "ukir", "v1": "carve", "v2": "carved", "v3": "carved", "irreg": false}, {"num": 467, "id": "ulang (meng~)", "v1": "repeat", "v2": "repeated", "v3": "repeated", "irreg": false}, {"num": 468, "id": "ulang tahun (ber~)", "v1": "have a birthday", "v2": "had a birthday", "v3": "had a birthday", "irreg": true}, {"num": 469, "id": "umum (~kan)", "v1": "announce", "v2": "announced", "v3": "announced", "irreg": false}, {"num": 470, "id": "undang", "v1": "invite", "v2": "invited", "v3": "invited", "irreg": false}, {"num": 471, "id": "unduh", "v1": "download", "v2": "downloaded", "v3": "downloaded", "irreg": false}, {"num": 472, "id": "urus", "v1": "look after", "v2": "looked after", "v3": "looked after", "irreg": true}, {"num": 473, "id": "urut", "v1": "sort", "v2": "sorted", "v3": "sorted", "irreg": false}, {"num": 474, "id": "wawancara (me~i)", "v1": "interview", "v2": "interviewed", "v3": "interviewed", "irreg": false}];
+        const ecAdjData = [{"num": 1, "id": "absen", "en": "absent"}, {"num": 2, "id": "ada", "en": "available"}, {"num": 3, "id": "adil", "en": "fair"}, {"num": 4, "id": "aktif", "en": "active"}, {"num": 5, "id": "aman", "en": "safe"}, {"num": 6, "id": "amatir", "en": "amateur"}, {"num": 7, "id": "anggun", "en": "graceful"}, {"num": 8, "id": "asin", "en": "salty"}, {"num": 9, "id": "asing", "en": "strange"}, {"num": 10, "id": "ayu", "en": "pretty"}, {"num": 11, "id": "bagus", "en": "good, fine"}, {"num": 12, "id": "bahagia", "en": "happy"}, {"num": 13, "id": "bahaya", "en": "dangerous"}, {"num": 14, "id": "baik", "en": "nice"}, {"num": 15, "id": "baik hati", "en": "kind"}, {"num": 16, "id": "bandel", "en": "stubborn"}, {"num": 17, "id": "bangga", "en": "proud"}, {"num": 18, "id": "bangkrut", "en": "bankrupt"}, {"num": 19, "id": "baru", "en": "new"}, {"num": 20, "id": "basah", "en": "wet"}, {"num": 21, "id": "basi", "en": "stale"}, {"num": 22, "id": "bebas", "en": "free"}, {"num": 23, "id": "beda", "en": "different"}, {"num": 24, "id": "benar", "en": "right"}, {"num": 25, "id": "benar", "en": "correct"}, {"num": 26, "id": "bengis", "en": "ruthless"}, {"num": 27, "id": "bengkok", "en": "bent"}, {"num": 28, "id": "beradab", "en": "civilized"}, {"num": 29, "id": "berani", "en": "brave"}, {"num": 30, "id": "berani, tegas", "en": "bold"}, {"num": 31, "id": "berat", "en": "heavy"}, {"num": 32, "id": "bersih", "en": "clean"}, {"num": 33, "id": "beruntung", "en": "lucky"}, {"num": 34, "id": "besar", "en": "big"}, {"num": 35, "id": "besar", "en": "great"}, {"num": 36, "id": "biadab", "en": "barbaric"}, {"num": 37, "id": "bijaksana", "en": "wise"}, {"num": 38, "id": "bisa", "en": "able"}, {"num": 39, "id": "bisu", "en": "mute"}, {"num": 40, "id": "bodoh", "en": "foolish"}, {"num": 41, "id": "bodoh", "en": "stupid"}, {"num": 42, "id": "boros", "en": "extravagant, wasteful"}, {"num": 43, "id": "busuk", "en": "rotten"}, {"num": 44, "id": "buta", "en": "blind"}, {"num": 45, "id": "cair", "en": "liquid"}, {"num": 46, "id": "cantik", "en": "beautiful, pretty"}, {"num": 47, "id": "cemas", "en": "anxious, worry"}, {"num": 48, "id": "cemburu", "en": "jealous"}, {"num": 49, "id": "cemerlang", "en": "bright"}, {"num": 50, "id": "cepat", "en": "quick"}, {"num": 51, "id": "cepat", "en": "fast"}, {"num": 52, "id": "cepat", "en": "rapid"}, {"num": 53, "id": "cerdas", "en": "smart"}, {"num": 54, "id": "cerewet", "en": "fussy, talkative"}, {"num": 55, "id": "cukup", "en": "enough"}, {"num": 56, "id": "curang", "en": "unfair"}, {"num": 57, "id": "dalam", "en": "deep"}, {"num": 58, "id": "dangkal", "en": "shallow"}, {"num": 59, "id": "dekat", "en": "near"}, {"num": 60, "id": "dekat", "en": "close"}, {"num": 61, "id": "dingin", "en": "cold"}, {"num": 62, "id": "dungu", "en": "dull"}, {"num": 63, "id": "enak", "en": "delicious"}, {"num": 64, "id": "gelap", "en": "dark"}, {"num": 65, "id": "gembira", "en": "glad"}, {"num": 66, "id": "gemuk", "en": "fat"}, {"num": 67, "id": "giat (belajar)", "en": "hard"}, {"num": 68, "id": "gila", "en": "mad, crazy"}, {"num": 69, "id": "hadir", "en": "present"}, {"num": 70, "id": "halus", "en": "smooth"}, {"num": 71, "id": "hambar", "en": "tasteless"}, {"num": 72, "id": "hangat", "en": "warm"}, {"num": 73, "id": "hati-hati", "en": "cautious, careful"}, {"num": 74, "id": "haus", "en": "thirsty"}, {"num": 75, "id": "hemat", "en": "thrifty, economical"}, {"num": 76, "id": "hidup", "en": "alive"}, {"num": 77, "id": "indah", "en": "beautiful"}, {"num": 78, "id": "indah", "en": "wonderful"}, {"num": 79, "id": "indah", "en": "lovely"}, {"num": 80, "id": "jarang", "en": "rare"}, {"num": 81, "id": "jauh", "en": "far"}, {"num": 82, "id": "jelas", "en": "clear"}, {"num": 83, "id": "jelek", "en": "bad"}, {"num": 84, "id": "jelek", "en": "ugly"}, {"num": 85, "id": "jinak", "en": "tame"}, {"num": 86, "id": "jujur", "en": "honest"}, {"num": 87, "id": "juling", "en": "cross eyed, squint"}, {"num": 88, "id": "kaku", "en": "stiff"}, {"num": 89, "id": "kalem", "en": "calm"}, {"num": 90, "id": "kasar", "en": "rough, rude"}, {"num": 91, "id": "kaya", "en": "rich"}, {"num": 92, "id": "kecil", "en": "small"}, {"num": 93, "id": "kejam", "en": "cruel"}, {"num": 94, "id": "kencang (kulit, pakaian)", "en": "tight"}, {"num": 95, "id": "keras", "en": "hard"}, {"num": 96, "id": "kering", "en": "dry"}, {"num": 97, "id": "keriting", "en": "curly"}, {"num": 98, "id": "kosong", "en": "empty"}, {"num": 99, "id": "kotor", "en": "dirty"}, {"num": 100, "id": "kuat", "en": "strong"}, {"num": 101, "id": "kurus", "en": "thin, skinny"}, {"num": 102, "id": "lama", "en": "long"}, {"num": 103, "id": "lama (tua)", "en": "old"}, {"num": 104, "id": "lambat", "en": "slow"}, {"num": 105, "id": "langka", "en": "scarce"}, {"num": 106, "id": "lapar", "en": "hungry"}, {"num": 107, "id": "layu", "en": "withered"}, {"num": 108, "id": "lebar", "en": "broad"}, {"num": 109, "id": "lebar", "en": "wide"}, {"num": 110, "id": "lemah", "en": "weak"}, {"num": 111, "id": "lembab", "en": "humid"}, {"num": 112, "id": "lembut (ringan)", "en": "mild"}, {"num": 113, "id": "lembut (tindakan)", "en": "gentle"}, {"num": 114, "id": "lengkap", "en": "complete"}, {"num": 115, "id": "lengket", "en": "sticky"}, {"num": 116, "id": "liar", "en": "wild"}, {"num": 117, "id": "licik", "en": "sneaky"}, {"num": 118, "id": "luas", "en": "large"}, {"num": 119, "id": "lucu", "en": "funny"}, {"num": 120, "id": "lumpuh", "en": "lame"}, {"num": 121, "id": "lunak", "en": "soft"}, {"num": 122, "id": "lurus", "en": "straight"}, {"num": 123, "id": "mahal", "en": "expensive"}, {"num": 124, "id": "malas", "en": "lazy"}, {"num": 125, "id": "malu", "en": "shy"}, {"num": 126, "id": "manis", "en": "sweet"}, {"num": 127, "id": "marah", "en": "angry"}, {"num": 128, "id": "masam", "en": "sour"}, {"num": 129, "id": "matang (buah)", "en": "ripe"}, {"num": 130, "id": "matang (makanan)", "en": "cooked"}, {"num": 131, "id": "mati", "en": "dead"}, {"num": 132, "id": "membosankan", "en": "boring"}, {"num": 133, "id": "mempesona", "en": "charming"}, {"num": 134, "id": "menarik", "en": "interesting"}, {"num": 135, "id": "mencair", "en": "melted"}, {"num": 136, "id": "mengantuk", "en": "sleepy"}, {"num": 137, "id": "mentah", "en": "raw"}, {"num": 138, "id": "meragukan", "en": "doubtful"}, {"num": 139, "id": "mirip", "en": "similar"}, {"num": 140, "id": "miskin", "en": "poor"}, {"num": 141, "id": "muda", "en": "young"}, {"num": 142, "id": "mudah", "en": "easy"}, {"num": 143, "id": "mungil", "en": "tiny"}, {"num": 144, "id": "murah", "en": "cheap"}, {"num": 145, "id": "murni", "en": "pure"}, {"num": 146, "id": "nakal", "en": "naughty"}, {"num": 147, "id": "nikmat", "en": "delicious"}, {"num": 148, "id": "nyaman", "en": "comfortable"}, {"num": 149, "id": "nyata", "en": "real"}, {"num": 150, "id": "padat", "en": "solid"}, {"num": 151, "id": "pahit", "en": "bitter"}, {"num": 152, "id": "panas", "en": "hot"}, {"num": 153, "id": "pandai", "en": "clever"}, {"num": 154, "id": "panjang", "en": "long"}, {"num": 155, "id": "pasif", "en": "passive"}, {"num": 156, "id": "pasti", "en": "certain"}, {"num": 157, "id": "pedas", "en": "hot"}, {"num": 158, "id": "pedas", "en": "spicy"}, {"num": 159, "id": "pelit", "en": "stingy"}, {"num": 160, "id": "pelit", "en": "miserly"}, {"num": 161, "id": "pelupa", "en": "forgetful"}, {"num": 162, "id": "pendek", "en": "short"}, {"num": 163, "id": "penting", "en": "important"}, {"num": 164, "id": "penuh", "en": "full"}, {"num": 165, "id": "percaya diri", "en": "confident"}, {"num": 166, "id": "perlu", "en": "necessary"}, {"num": 167, "id": "pikun", "en": "senile"}, {"num": 168, "id": "pincang", "en": "cripple"}, {"num": 169, "id": "pirang", "en": "blonde"}, {"num": 170, "id": "profesional", "en": "professional"}, {"num": 171, "id": "pucat", "en": "pale"}, {"num": 172, "id": "rajin", "en": "diligent"}, {"num": 173, "id": "ramah", "en": "friendly"}, {"num": 174, "id": "ramai", "en": "crowded"}, {"num": 175, "id": "ramping", "en": "slim"}, {"num": 176, "id": "rapi", "en": "neat"}, {"num": 177, "id": "rendah", "en": "low"}, {"num": 178, "id": "rendah hati", "en": "modest"}, {"num": 179, "id": "resmi", "en": "formal"}, {"num": 180, "id": "ringan", "en": "light"}, {"num": 181, "id": "rumit", "en": "complicated"}, {"num": 182, "id": "sadar", "en": "aware"}, {"num": 183, "id": "sadis", "en": "cruel"}, {"num": 184, "id": "sakit", "en": "sick, ill"}, {"num": 185, "id": "salah", "en": "wrong"}, {"num": 186, "id": "sama", "en": "equal"}, {"num": 187, "id": "sama", "en": "same"}, {"num": 188, "id": "sederhana", "en": "simple"}, {"num": 189, "id": "sedih", "en": "sad"}, {"num": 190, "id": "segar", "en": "fresh"}, {"num": 191, "id": "sehat", "en": "healthy"}, {"num": 192, "id": "sejuk", "en": "cool"}, {"num": 193, "id": "sembrono/ceroboh", "en": "reckless"}, {"num": 194, "id": "sembrono/ceroboh", "en": "careless"}, {"num": 195, "id": "sempit", "en": "narrow"}, {"num": 196, "id": "senang", "en": "happy"}, {"num": 197, "id": "sepi", "en": "quiet"}, {"num": 198, "id": "serakah", "en": "greedy"}, {"num": 199, "id": "serius", "en": "serious"}, {"num": 200, "id": "setia", "en": "loyal"}, {"num": 201, "id": "sibuk", "en": "busy"}, {"num": 202, "id": "sombong", "en": "conceited"}, {"num": 203, "id": "sombong", "en": "arrogant"}, {"num": 204, "id": "sopan", "en": "polite"}, {"num": 205, "id": "subur", "en": "fertile"}, {"num": 206, "id": "suci", "en": "holy"}, {"num": 207, "id": "sukses", "en": "successful"}, {"num": 208, "id": "sulit", "en": "difficult"}, {"num": 209, "id": "sunyi (diam)", "en": "silent"}, {"num": 210, "id": "sunyi (sepi)", "en": "quiet"}, {"num": 211, "id": "tajam", "en": "pungent"}, {"num": 212, "id": "tajam", "en": "sharp"}, {"num": 213, "id": "takut", "en": "afraid"}, {"num": 214, "id": "tamak", "en": "greedy"}, {"num": 215, "id": "tandus", "en": "barren"}, {"num": 216, "id": "tebal", "en": "thick"}, {"num": 217, "id": "tenang", "en": "calm"}, {"num": 218, "id": "terang", "en": "bright"}, {"num": 219, "id": "terang", "en": "clear"}, {"num": 220, "id": "terkenal", "en": "famous"}, {"num": 221, "id": "terlambat", "en": "late"}, {"num": 222, "id": "tinggi", "en": "high, tall"}, {"num": 223, "id": "tipis", "en": "thin"}, {"num": 224, "id": "tua", "en": "old"}, {"num": 225, "id": "tuli", "en": "deaf"}, {"num": 226, "id": "tumpul", "en": "blunt"}, {"num": 227, "id": "umum", "en": "common"}, {"num": 228, "id": "yakin", "en": "sure"}];
+        const ecAdvData = [{"num": 1, "id": "akhir pekan ini", "en": "this weekend"}, {"num": 2, "id": "akhir-akhir ini", "en": "lately"}, {"num": 3, "id": "asalkan", "en": "as long as"}, {"num": 4, "id": "bahkan", "en": "even"}, {"num": 5, "id": "banyak", "en": "a lot of"}, {"num": 6, "id": "banyak (bisa dihitung)", "en": "many"}, {"num": 7, "id": "banyak (tdk bisa dihitung)", "en": "much"}, {"num": 8, "id": "barangkali", "en": "probably"}, {"num": 9, "id": "baru saja", "en": "just"}, {"num": 10, "id": "baru saja", "en": "just now"}, {"num": 11, "id": "baru saja sebelum...", "en": "just before"}, {"num": 12, "id": "baru saja setelah...", "en": "just after"}, {"num": 13, "id": "baru-baru ini", "en": "recently"}, {"num": 14, "id": "beberapa", "en": "some"}, {"num": 15, "id": "beberapa (bisa dihitung)", "en": "a few"}, {"num": 16, "id": "beberapa (tdk bisa dihitung)", "en": "a little"}, {"num": 17, "id": "beberapa kali", "en": "a few times"}, {"num": 18, "id": "beberapa kali", "en": "several times"}, {"num": 19, "id": "bersama-sama", "en": "together"}, {"num": 20, "id": "besok", "en": "tomorrow"}, {"num": 21, "id": "besok pagi", "en": "tomorrow morning"}, {"num": 22, "id": "biasanya", "en": "usually"}, {"num": 23, "id": "bulan depan", "en": "next month"}, {"num": 24, "id": "bulan ini", "en": "this month"}, {"num": 25, "id": "bulan Januari", "en": "in January"}, {"num": 26, "id": "bulan lalu", "en": "last month"}, {"num": 27, "id": "contohnya", "en": "for example"}, {"num": 28, "id": "dan", "en": "and"}, {"num": 29, "id": "dari", "en": "from"}, {"num": 30, "id": "daripada", "en": "than"}, {"num": 31, "id": "dengan", "en": "with"}, {"num": 32, "id": "dengan (kendaraan)", "en": "by"}, {"num": 33, "id": "dengan segera", "en": "soon, immediately"}, {"num": 34, "id": "di", "en": "in, on, at"}, {"num": 35, "id": "di atas", "en": "above, over"}, {"num": 36, "id": "di atas (permukaan)", "en": "on"}, {"num": 37, "id": "di Barat", "en": "in the West"}, {"num": 38, "id": "di Barat daya", "en": "in the Southwest"}, {"num": 39, "id": "di Barat laut", "en": "in the Northwest"}, {"num": 40, "id": "di bawah", "en": "under"}, {"num": 41, "id": "di belakang", "en": "behind"}, {"num": 42, "id": "di dalam", "en": "inside"}, {"num": 43, "id": "di dapur", "en": "in the kitchen"}, {"num": 44, "id": "di depan", "en": "in front of"}, {"num": 45, "id": "di luar", "en": "outside"}, {"num": 46, "id": "di musim dingin", "en": "in winter"}, {"num": 47, "id": "di musim gugur", "en": "in autumn/fall"}, {"num": 48, "id": "di musim hujan", "en": "in rainy/wet season"}, {"num": 49, "id": "di musim kemarau", "en": "in dry season"}, {"num": 50, "id": "di musim panas", "en": "in summer"}, {"num": 51, "id": "di musim semi", "en": "in spring"}, {"num": 52, "id": "di rumah", "en": "at home"}, {"num": 53, "id": "di rumah saya", "en": "in my house"}, {"num": 54, "id": "di samping", "en": "next to"}, {"num": 55, "id": "di sana", "en": "there"}, {"num": 56, "id": "di sebelah", "en": "beside"}, {"num": 57, "id": "di sekitar", "en": "around"}, {"num": 58, "id": "di sekolah", "en": "at school"}, {"num": 59, "id": "di Selatan", "en": "in the South"}, {"num": 60, "id": "di sini", "en": "here"}, {"num": 61, "id": "di sudut", "en": "at the corner"}, {"num": 62, "id": "di Surabaya", "en": "in Surabaya"}, {"num": 63, "id": "di Tenggara", "en": "in the Southeast"}, {"num": 64, "id": "di Timur", "en": "in the East"}, {"num": 65, "id": "di Timur Laut", "en": "in the Northeast"}, {"num": 66, "id": "di Utara", "en": "in the North"}, {"num": 67, "id": "di antara (dua)", "en": "between"}, {"num": 68, "id": "di antara (banyak)", "en": "among"}, {"num": 69, "id": "dua bulan yang lalu", "en": "two months ago"}, {"num": 70, "id": "dua hari lagi", "en": "in two days"}, {"num": 71, "id": "dua hari yang lalu", "en": "two days ago"}, {"num": 72, "id": "dua kali", "en": "twice"}, {"num": 73, "id": "dua kali seminggu", "en": "twice a week"}, {"num": 74, "id": "dua minggu yang lalu", "en": "two weeks ago"}, {"num": 75, "id": "dua tahun lagi", "en": "in two years"}, {"num": 76, "id": "dua tahun lalu", "en": "two years ago"}, {"num": 77, "id": "dulu", "en": "last time, in the past"}, {"num": 78, "id": "hampir", "en": "almost"}, {"num": 79, "id": "hanya", "en": "only"}, {"num": 80, "id": "hari ini", "en": "today"}, {"num": 81, "id": "hari Jumat", "en": "on Friday"}, {"num": 82, "id": "hari Kamis", "en": "on Thursday"}, {"num": 83, "id": "hari libur", "en": "day off, holiday"}, {"num": 84, "id": "hari Minggu", "en": "on Sunday"}, {"num": 85, "id": "hari Rabu", "en": "on Wednesday"}, {"num": 86, "id": "hari Sabtu", "en": "on Saturday"}, {"num": 87, "id": "hari Selasa", "en": "on Tuesday"}, {"num": 88, "id": "hari Senin", "en": "on Monday"}, {"num": 89, "id": "hingga sekarang", "en": "up to now"}, {"num": 90, "id": "hingga sekarang", "en": "until now"}, {"num": 91, "id": "jam 7.00", "en": "at seven o'clock"}, {"num": 92, "id": "jam 7.00 malam", "en": "at seven p.m."}, {"num": 93, "id": "jam 7.00 pagi", "en": "at seven a.m."}, {"num": 94, "id": "jam 7.30", "en": "at seven thirty"}, {"num": 95, "id": "jarang", "en": "seldom, rarely"}, {"num": 96, "id": "jika", "en": "if"}, {"num": 97, "id": "juga", "en": "also, too"}, {"num": 98, "id": "kadang-kadang", "en": "sometimes, occasionally"}, {"num": 99, "id": "kalau", "en": "if"}, {"num": 100, "id": "kalau begitu", "en": "so"}, {"num": 101, "id": "kalau tidak", "en": "if not"}, {"num": 102, "id": "kapan saja", "en": "anytime"}, {"num": 103, "id": "kapanpun", "en": "whenever"}, {"num": 104, "id": "karena", "en": "because"}, {"num": 105, "id": "karena itu", "en": "that is why"}, {"num": 106, "id": "ke", "en": "to"}, {"num": 107, "id": "ke dalam", "en": "into"}, {"num": 108, "id": "ke sana", "en": "there"}, {"num": 109, "id": "ke sini", "en": "here"}, {"num": 110, "id": "kebanyakan", "en": "most, mostly"}, {"num": 111, "id": "kemarin", "en": "yesterday"}, {"num": 112, "id": "kemarin malam", "en": "last night"}, {"num": 113, "id": "kemarin pagi", "en": "yesterday morning"}, {"num": 114, "id": "kemarin sore", "en": "yesterday evening"}, {"num": 115, "id": "kemudian", "en": "then"}, {"num": 116, "id": "kenyataannya", "en": "in fact, actually"}, {"num": 117, "id": "kepada", "en": "to"}, {"num": 118, "id": "ketika", "en": "when"}, {"num": 119, "id": "khususnya", "en": "especially"}, {"num": 120, "id": "kira-kira", "en": "around, about"}, {"num": 121, "id": "kurang", "en": "less"}, {"num": 122, "id": "kurang lebih", "en": "more or less, around"}, {"num": 123, "id": "lain kali", "en": "next time"}, {"num": 124, "id": "lalu", "en": "then"}, {"num": 125, "id": "lebih", "en": "more"}, {"num": 126, "id": "lima menit lagi", "en": "five minutes more"}, {"num": 127, "id": "lima menit yang lalu", "en": "five minutes ago"}, {"num": 128, "id": "lusa", "en": "the day after tomorrow"}, {"num": 129, "id": "maka", "en": "so"}, {"num": 130, "id": "malam ini", "en": "tonight"}, {"num": 131, "id": "malam ini", "en": "this evening"}, {"num": 132, "id": "malam nanti", "en": "tonight"}, {"num": 133, "id": "masih", "en": "still"}, {"num": 134, "id": "menjelang", "en": "by, toward"}, {"num": 135, "id": "menjelang akhir bulan ini", "en": "by the end of this month"}, {"num": 136, "id": "menurut", "en": "according to"}, {"num": 137, "id": "meskipun", "en": "although"}, {"num": 138, "id": "minggu depan", "en": "next week"}, {"num": 139, "id": "minggu ini", "en": "this week"}, {"num": 140, "id": "minggu lalu", "en": "last week"}, {"num": 141, "id": "mula-mula", "en": "at first"}, {"num": 142, "id": "mungkin", "en": "maybe"}, {"num": 143, "id": "mungkin", "en": "probably"}, {"num": 144, "id": "nanti", "en": "next time"}, {"num": 145, "id": "nanti siang", "en": "this afternoon"}, {"num": 146, "id": "oleh", "en": "by"}, {"num": 147, "id": "pada", "en": "on"}, {"num": 148, "id": "pada dasarnya", "en": "basically"}, {"num": 149, "id": "pada saat", "en": "when"}, {"num": 150, "id": "pada saat ini", "en": "at the moment"}, {"num": 151, "id": "pada saat itu", "en": "at that time"}, {"num": 152, "id": "pada saat ulang tahun saya", "en": "on my birthday"}, {"num": 153, "id": "pada tahun 1999", "en": "in 1999"}, {"num": 154, "id": "pada waktu itu", "en": "at that time"}, {"num": 155, "id": "pada waktu liburan saya", "en": "during my holiday"}, {"num": 156, "id": "pagi ini", "en": "this morning"}, {"num": 157, "id": "paling lambat", "en": "latest by, at the latest"}, {"num": 158, "id": "paling tidak", "en": "at least"}, {"num": 159, "id": "pernah", "en": "ever"}, {"num": 160, "id": "pertama", "en": "first"}, {"num": 161, "id": "saat ini", "en": "nowadays"}, {"num": 162, "id": "saat itu", "en": "at that time"}, {"num": 163, "id": "sampai", "en": "until"}, {"num": 164, "id": "sampai sekarang", "en": "until now"}, {"num": 165, "id": "satu jam lagi", "en": "in an hour"}, {"num": 166, "id": "satu jam yang lalu", "en": "one hour ago"}, {"num": 167, "id": "satu kali", "en": "once"}, {"num": 168, "id": "satu kali dalam seminggu", "en": "once a week"}, {"num": 169, "id": "satu minggu kedepan", "en": "one week ahead"}, {"num": 170, "id": "satu tahun kedepan", "en": "one year ahead"}, {"num": 171, "id": "sayang sekali", "en": "unfortunately"}, {"num": 172, "id": "sebab", "en": "because"}, {"num": 173, "id": "sebab", "en": "since"}, {"num": 174, "id": "sebagian besar", "en": "most of"}, {"num": 175, "id": "sebelum", "en": "before"}, {"num": 176, "id": "sebelum itu", "en": "before that"}, {"num": 177, "id": "sebelumnya", "en": "previously"}, {"num": 178, "id": "sebenarnya", "en": "actually"}, {"num": 179, "id": "sebetulnya", "en": "actually"}, {"num": 180, "id": "sedikit (bisa dihitung)", "en": "few"}, {"num": 181, "id": "sedikit (tidak bisa dihitung)", "en": "little"}, {"num": 182, "id": "sedikitnya", "en": "at least"}, {"num": 183, "id": "segera", "en": "soon"}, {"num": 184, "id": "sehingga", "en": "so"}, {"num": 185, "id": "sejak", "en": "since"}, {"num": 186, "id": "sekali", "en": "once"}, {"num": 187, "id": "sekali seminggu", "en": "once a week"}, {"num": 188, "id": "sekaligus", "en": "at once"}, {"num": 189, "id": "sekarang", "en": "now"}, {"num": 190, "id": "sekarang ini", "en": "at present, at the moment"}, {"num": 191, "id": "sekarang juga", "en": "right now"}, {"num": 192, "id": "sekitar", "en": "around"}, {"num": 193, "id": "selagi, ketika", "en": "while"}, {"num": 194, "id": "selain", "en": "other than, besides"}, {"num": 195, "id": "selalu", "en": "always"}, {"num": 196, "id": "selama", "en": "for"}, {"num": 197, "id": "sementara itu", "en": "meanwhile"}, {"num": 198, "id": "semua", "en": "all"}, {"num": 199, "id": "sendiri", "en": "alone"}, {"num": 200, "id": "sepanjang hari", "en": "all day, whole day"}, {"num": 201, "id": "seperti", "en": "like, such as"}, {"num": 202, "id": "sepertinya", "en": "it seems"}, {"num": 203, "id": "sering", "en": "often"}, {"num": 204, "id": "sesuai dengan", "en": "according to"}, {"num": 205, "id": "sesudah", "en": "after"}, {"num": 206, "id": "sesudah itu", "en": "after that"}, {"num": 207, "id": "setiap bulan", "en": "every month"}, {"num": 208, "id": "setiap hari", "en": "every day"}, {"num": 209, "id": "setiap minggu", "en": "every week"}, {"num": 210, "id": "setidaknya", "en": "at least"}, {"num": 211, "id": "sewaktu-waktu", "en": "at any time"}, {"num": 212, "id": "siang/sore ini", "en": "this afternoon"}, {"num": 213, "id": "suatu hari", "en": "one day"}, {"num": 214, "id": "suatu waktu", "en": "once upon a time"}, {"num": 215, "id": "tadi malam", "en": "last night"}, {"num": 216, "id": "tadi pagi", "en": "this morning"}, {"num": 217, "id": "tadi siang", "en": "this afternoon"}, {"num": 218, "id": "tahun depan", "en": "next year"}, {"num": 219, "id": "tahun ini", "en": "this year"}, {"num": 220, "id": "tahun lalu", "en": "last year"}, {"num": 221, "id": "tanggal 5 Januari", "en": "on 5th January, on January 5"}, {"num": 222, "id": "tengah hari", "en": "midday"}, {"num": 223, "id": "tengah malam", "en": "midnight"}, {"num": 224, "id": "tentu saja", "en": "of course, certainly"}, {"num": 225, "id": "tepat waktu", "en": "on time"}, {"num": 226, "id": "terlambat", "en": "late"}, {"num": 227, "id": "terlebih lagi", "en": "even more"}, {"num": 228, "id": "tetapi", "en": "but"}, {"num": 229, "id": "tiba-tiba", "en": "suddenly"}, {"num": 230, "id": "tidak pernah", "en": "never"}, {"num": 231, "id": "tiga hari lagi", "en": "three days later"}, {"num": 232, "id": "tiga hari yang lalu", "en": "three days ago"}, {"num": 233, "id": "tiga kali", "en": "three times"}, {"num": 234, "id": "untuk", "en": "for, to"}, {"num": 235, "id": "untungnya", "en": "luckily, fortunately"}, {"num": 236, "id": "waktu luang", "en": "spare time"}, {"num": 237, "id": "waktu makan malam", "en": "dinner time"}, {"num": 238, "id": "waktu makan siang", "en": "lunch time"}, {"num": 239, "id": "walaupun", "en": "although"}];
+        const bankSoalBook6 = [{"topicId": "b6_t1", "topicName": "Lesson I: AKAN (Will, Can, Should, May)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Saya tidak akan datang besok.'", "options": ["I will not coming tomorrow.", "I will not come tomorrow.", "I am not come tomorrow.", "I did not come tomorrow."], "answer": 1, "explanation": "Pola Lesson I (TIDAK AKAN): S + WILL NOT + KK1. Kata kerja tetap bentuk pertama (come)."}, {"topicId": "b6_t1", "topicName": "Lesson I: AKAN (Will, Can, Should, May)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Di mana ibumu akan membeli sayur-sayuran?'", "options": ["Where your mother will buy vegetables?", "Where will your mother buy vegetables?", "Where does your mother will buy vegetables?", "Where will your mother bought vegetables?"], "answer": 1, "explanation": "Pola Pertanyaan Kata Tanya: KATA TANYA + WILL + S + KK1? -> Where will your mother buy vegetables?"}, {"topicId": "b6_t1", "topicName": "Lesson I: AKAN (Will, Can, Should, May)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Dia harus membersihkan lantai.'", "options": ["He should cleans the floor.", "He should to clean the floor.", "He should clean the floor.", "He should cleaned the floor."], "answer": 2, "explanation": "SHOULD menggunakan pola yang sama dengan WILL: S + SHOULD + KK1 (tanpa s/es dan tanpa 'to')."}, {"topicId": "b6_t2", "topicName": "Lesson II: SUDAH (Have / Has + KK3)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Ibu saya sudah memasak ikan.'", "options": ["My mother have cooked the fish.", "My mother has cooked the fish.", "My mother has cook the fish.", "My mother is cooked the fish."], "answer": 1, "explanation": "Subjek tunggal (My mother = she) memakai HAS + KK3 (cooked)."}, {"topicId": "b6_t2", "topicName": "Lesson II: SUDAH (Have / Has + KK3)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Saya belum membeli komputer baru.'", "options": ["I have not buy a new computer.", "I has not bought a new computer.", "I have not bought a new computer.", "I did not bought a new computer."], "answer": 2, "explanation": "Untuk menyatakan BELUM: S + HAVE/HAS + NOT + KK3. Subjek 'I' memakai 'have', dan KK3 dari buy adalah 'bought'."}, {"topicId": "b6_t2", "topicName": "Lesson II: SUDAH (Have / Has + KK3)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Apa yang sudah kamu makan?'", "options": ["What have you eat?", "What you have eaten?", "What have you eaten?", "What has you eaten?"], "answer": 2, "explanation": "Pola Kata Tanya SUDAH: KATA TANYA + HAVE/HAS + S + KK3? -> What have you eaten?"}, {"topicId": "b6_t3", "topicName": "Lesson III: SEDANG (Is/Am/Are & Was/Were + KK1+ING)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Saya sedang belajar ketika ayah saya menelpon kemarin.'", "options": ["I am studying when my father called yesterday.", "I was studying when my father called yesterday.", "I were studying when my father called yesterday.", "I was study when my father called yesterday."], "answer": 1, "explanation": "Kejadian SEDANG berlangsung di waktu LAMPAU untuk subjek 'I' memakai WAS + KK1-ing (was studying)."}, {"topicId": "b6_t3", "topicName": "Lesson III: SEDANG (Is/Am/Are & Was/Were + KK1+ING)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Apakah mereka sedang bermain layang-layang sekarang?'", "options": ["Do they playing kites now?", "Is they playing kites now?", "Are they playing kites now?", "Were they playing kites now?"], "answer": 2, "explanation": "Untuk subjek jamak 'they' di waktu sekarang, pindahkan ARE ke depan: Are they playing kites now?"}, {"topicId": "b6_t3", "topicName": "Lesson III: SEDANG (Is/Am/Are & Was/Were + KK1+ING)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Amir tidak sedang tidur ketika ayahnya memperbaiki motor kemarin.'", "options": ["Amir is not sleeping while his father repaired the motorbike.", "Amir was not sleeping while his father was repairing his motorbike yesterday.", "Amir did not sleeping while his father was repairing.", "Amir were not sleeping yesterday."], "answer": 1, "explanation": "Tidak sedang di waktu lampau (subjek tunggal Amir) memakai WAS NOT + KK1-ing."}, {"topicId": "b6_t4", "topicName": "Lesson IV: Tanpa Akan/Sudah/Sedang (Habit & Lampau)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Adik saya minum susu setiap pagi.' (My sister)", "options": ["My sister drink milk every morning.", "My sister drinks milk every morning.", "My sister is drink milk every morning.", "My sister drank milk every morning."], "answer": 1, "explanation": "Kebiasaan di waktu SEKARANG dengan subjek tunggal (My sister = she) wajib menambah -s/-es pada KK1 -> drinks."}, {"topicId": "b6_t4", "topicName": "Lesson IV: Tanpa Akan/Sudah/Sedang (Habit & Lampau)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Saya tidak mengunjungi teman saya kemarin.'", "options": ["I not visited my friend yesterday.", "I did not visited my friend yesterday.", "I did not visit my friend yesterday.", "I do not visit my friend yesterday."], "answer": 2, "explanation": "Jika memakai DID, kata kerja harus kembali ke bentuk pertama (KK1) -> I did not visit my friend yesterday."}, {"topicId": "b6_t4", "topicName": "Lesson IV: Tanpa Akan/Sudah/Sedang (Habit & Lampau)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Apakah dia suka nasi goreng?' (Dia = he)", "options": ["Do he likes fried rice?", "Does he likes fried rice?", "Does he like fried rice?", "Is he like fried rice?"], "answer": 2, "explanation": "Subjek tunggal memakai DOES di depan, dan kata kerja kembali ke KK1 (like, tanpa s)."}, {"topicId": "b6_t5", "topicName": "Lesson V: Kata Kerja Berawalan DI- (Kalimat Pasif)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Mobil itu akan diperbaiki.'", "options": ["The car will repair.", "The car will be repair.", "The car will be repaired.", "The car is repaired."], "answer": 2, "explanation": "Pola AKAN DI-: S + WILL BE + KK3 -> The car will be repaired."}, {"topicId": "b6_t5", "topicName": "Lesson V: Kata Kerja Berawalan DI- (Kalimat Pasif)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Bunga itu sedang disiram oleh adik saya sekarang.'", "options": ["The flower is watered by my sister.", "The flower is being watered by my sister.", "The flower has been watered by my sister.", "The flower was being watered by my sister."], "answer": 1, "explanation": "Pola SEDANG DI- (sekarang): S + IS/AM/ARE + BEING + KK3."}, {"topicId": "b6_t5", "topicName": "Lesson V: Kata Kerja Berawalan DI- (Kalimat Pasif)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Paket itu dikirim kemarin.'", "options": ["The package sent yesterday.", "The package is sent yesterday.", "The package was sent yesterday.", "The package was send yesterday."], "answer": 2, "explanation": "Pola DI- (waktu lampau): S + WAS/WERE + KK3 -> The package was sent yesterday."}, {"topicId": "b6_t6", "topicName": "Lesson VI: Tanpa Kata Kerja (Kalimat Nominal)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Saya akan berada di Malang minggu depan.'", "options": ["I will in Malang next week.", "I will be in Malang next week.", "I am will be in Malang next week.", "I will been in Malang next week."], "answer": 1, "explanation": "Kalimat tanpa kata kerja (Kata Keterangan tempat) memakai BE setelah WILL -> S + WILL BE + Kata Keterangan."}, {"topicId": "b6_t6", "topicName": "Lesson VI: Tanpa Kata Kerja (Kalimat Nominal)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Eliza sudah menjadi sekretaris selama dua tahun.'", "options": ["Eliza has a secretary for two years.", "Eliza has be a secretary for two years.", "Eliza has been a secretary for two years.", "Eliza is been a secretary for two years."], "answer": 2, "explanation": "Pola SUDAH pada kalimat tanpa kata kerja: S + HAVE/HAS + BEEN + Kata Benda/Sifat/Keterangan."}, {"topicId": "b6_t6", "topicName": "Lesson VI: Tanpa Kata Kerja (Kalimat Nominal)", "book": 6, "type": "mc", "question": "Terjemahkan: 'Kakek saya adalah seorang polisi tiga tahun lalu.'", "options": ["My grandfather is a policeman three years ago.", "My grandfather was a policeman three years ago.", "My grandfather were a policeman three years ago.", "My grandfather has been a policeman three years ago."], "answer": 1, "explanation": "Kalimat tanpa kata kerja di waktu LAMPAU (subjek tunggal) memakai WAS -> My grandfather was a policeman three years ago."}];
+        const bankSoalBook7 = [{"topicId": "b7_t1", "topicName": "Kata Kerja (KK-I, KK-II, KK-III)", "book": 7, "type": "mc", "question": "Manakah urutan KK-I, KK-II, KK-III yang tepat untuk kata kerja 'mengambil'?", "options": ["take - taked - taked", "take - took - taken", "take - took - took", "take - taken - took"], "answer": 1, "explanation": "Sesuai Daftar Kata Kerja EC no. 20: ambil (meng~) = take (KK-I), took (KK-II), taken (KK-III)."}, {"topicId": "b7_t1", "topicName": "Kata Kerja (KK-I, KK-II, KK-III)", "book": 7, "type": "mc", "question": "Apa bentuk KK-II dan KK-III dari kata 'mengerti' (understand)?", "options": ["understanded - understanded", "understood - understood", "understode - understoden", "understood - understanded"], "answer": 1, "explanation": "Sesuai Daftar Kata Kerja EC no. 123: understand - understood - understood."}, {"topicId": "b7_t1", "topicName": "Kata Kerja (KK-I, KK-II, KK-III)", "book": 7, "type": "mc", "question": "Apa arti dari kata kerja 'forbid / ban / prohibit' dan bentuk KK-III dari 'mencuri (steal)'?", "options": ["stole", "stealed", "stolen", "stolon"], "answer": 2, "explanation": "Sesuai Daftar Kata Kerja EC no. 102: curi (men~) = steal - stole - stolen."}, {"topicId": "b7_t2", "topicName": "Kata Sifat & Kata Keterangan", "book": 7, "type": "mc", "question": "Apa padanan Bahasa Inggris yang tepat untuk Kata Sifat 'rajin' dan 'sombong'?", "options": ["diligent & arrogant", "lazy & modest", "stubborn & shy", "careless & stingy"], "answer": 0, "explanation": "Dalam Daftar Kata Sifat EC: rajin = diligent (#172), sombong = arrogant / conceited (#202-203)."}, {"topicId": "b7_t2", "topicName": "Kata Sifat & Kata Keterangan", "book": 7, "type": "mc", "question": "Manakah pasangan Kata Keterangan yang benar untuk 'lusa' dan 'akhir-akhir ini'?", "options": ["yesterday & recently", "the day after tomorrow & lately", "two days ago & nowadays", "tomorrow morning & always"], "answer": 1, "explanation": "Daftar Kata Keterangan EC: lusa = the day after tomorrow (#128), akhir-akhir ini = lately (#2)."}, {"topicId": "b7_t2", "topicName": "Kata Sifat & Kata Keterangan", "book": 7, "type": "mc", "question": "Untuk menyatakan 'banyak' pada benda yang BISA dihitung vs TIDAK bisa dihitung, kita menggunakan:", "options": ["much vs many", "many vs much", "a few vs few", "little vs a lot of"], "answer": 1, "explanation": "Sesuai Daftar Kata Keterangan EC (#6 & #7): banyak (bisa dihitung) = many; banyak (tidak bisa dihitung) = much."}, {"topicId": "b7_t3", "topicName": "Kata Ganti, Kata Depan (AT/IN/ON) & Angka", "book": 7, "type": "mc", "question": "Pilih Kata Depan (Preposition) yang tepat: '___ Monday', '___ July', '___ 6 o'clock'.", "options": ["in, on, at", "on, in, at", "at, on, in", "on, at, in"], "answer": 1, "explanation": "Aturan Kata Depan EC: ON untuk hari/tanggal (on Monday), IN untuk bulan/tahun (in July), AT untuk waktu spesifik (at 6 o'clock)."}, {"topicId": "b7_t3", "topicName": "Kata Ganti, Kata Depan (AT/IN/ON) & Angka", "book": 7, "type": "mc", "question": "Bagaimana cara membaca operasi matematika '3 x 2 = 6' dan pecahan '1/4' dalam Bahasa Inggris?", "options": ["Three plus two is six; one two", "Three times two is six; a quarter / a fourth", "Three divided by two is six; half", "Three squared is six; a third"], "answer": 1, "explanation": "Perkalian dibaca 'times / multiplied by', dan 1/4 dibaca 'a fourth / one fourth / a quarter'."}, {"topicId": "b7_t3", "topicName": "Kata Ganti, Kata Depan (AT/IN/ON) & Angka", "book": 7, "type": "mc", "question": "Pilih Kata Ganti yang tepat untuk kalimat: 'Perusahaan ini milik kita.'", "options": ["This company is we.", "This company is us.", "This company is our.", "This company is ours."], "answer": 3, "explanation": "Jika kata bendanya tidak disebutkan setelahnya (milik kita), kita memakai Possessive Pronoun 'ours'."}, {"topicId": "b7_t4", "topicName": "Penggabungan Modal & Kalimat (Relative Clauses)", "book": 7, "type": "mc", "question": "Manakah kalimat yang BENAR untuk menyatakan 'Saya akan bisa berbicara Bahasa Inggris'?", "options": ["I will can speak English.", "I will be able to speak English.", "I can will speak English.", "I will able speak English."], "answer": 1, "explanation": "Aturan EC: 'can' tidak boleh digabung langsung dengan 'will'. 'can' berubah menjadi '(be) able to' -> I will be able to speak English."}, {"topicId": "b7_t4", "topicName": "Penggabungan Modal & Kalimat (Relative Clauses)", "book": 7, "type": "mc", "question": "Manakah kalimat yang BENAR untuk menyatakan 'Orang yang mobilnya kamu pinjam kemarin'?", "options": ["The man who car you borrowed yesterday", "The man whom car you borrowed yesterday", "The man whose car you borrowed yesterday", "The man which car you borrowed yesterday"], "answer": 2, "explanation": "Untuk menyatakan kepemilikan ('yang ...-nya'), kita menggunakan 'whose'."}, {"topicId": "b7_t4", "topicName": "Penggabungan Modal & Kalimat (Relative Clauses)", "book": 7, "type": "mc", "question": "Bagaimana bentuk ringkas (participle) dari 'The man who is standing in front of the office is my friend'?", "options": ["The man stood in front of the office is my friend.", "The man standing in front of the office is my friend.", "The man stand in front of the office is my friend.", "The man is standing in front of the office is my friend."], "answer": 1, "explanation": "Who/that bisa dihilangkan jika menjelaskan subjek yang sedang melakukan aksi aktif, langsung memakai bentuk -ing (standing)."}, {"topicId": "b7_t5", "topicName": "Aturan Baku, 'There' & Ekspresi Umum", "book": 7, "type": "mc", "question": "Manakah kalimat yang BENAR menurut Aturan Baku EC?", "options": ["Did she went to school yesterday?", "I must to go now.", "To study English is important, and she didn't go.", "Have you ever saw that movie?"], "answer": 2, "explanation": "Aturan Baku EC: Do/Does/Did selalu diikuti KK-I, Have/Has/Had (sudah) diikuti KK-III, dan To diikuti KK-I."}, {"topicId": "b7_t5", "topicName": "Aturan Baku, 'There' & Ekspresi Umum", "book": 7, "type": "mc", "question": "Terjemahkan: 'Sudah ada tawaran dari pemerintah pusat.'", "options": ["There is an offer from the central government.", "There has been an offer from the central government.", "There will be an offer from the central government.", "There have been an offer from the central government."], "answer": 1, "explanation": "Menyatakan 'sudah ada' untuk benda tunggal memakai 'There has been...'."}, {"topicId": "b7_t5", "topicName": "Aturan Baku, 'There' & Ekspresi Umum", "book": 7, "type": "mc", "question": "Apa ekspresi umum yang tepat untuk membalas 'Thank you very much' atau menyatakan 'Saya menghargainya'?", "options": ["Excuse me / Pardon me", "You're welcome / I appreciate it", "How's it going?", "What time is it?"], "answer": 1, "explanation": "Ekspresi Ucapan Terima Kasih EC: Sama-sama = You're welcome, Saya menghargainya = I appreciate it."}];
+
+
         const bankSoalBook4 = [
             { topicId: "b4_t1", topicName: "Present Continuous vs Simple", book: 4, type: "mc", question: "Manakah bentuk kalimat yang BENAR sesuai aturan Stative Verbs?", options: ["I am wanting something to eat.", "I want something to eat.", "I am knowing the answer.", "She is liking this song."], answer: 1, explanation: "Kata kerja 'want', 'know', 'like' adalah stative verbs dan tidak umum diikutsertakan dalam Present Continuous." },
             { topicId: "b4_t2", topicName: "Present Perfect Continuous", book: 4, type: "mc", question: "Pilih bentuk kalimat yang tepat: 'How long ... English?'", options: ["are you learning", "do you learn", "have you been learning", "had you learn"], answer: 2, explanation: "Menanyakan durasi aksi yang dimulai di masa lalu dan masih berlangsung memakai Present Perfect Continuous." },
@@ -896,7 +940,19 @@
             { book: 3, topic: "Linking Verbs", front: "Sebutkan 5 contoh Linking Verbs!", back: "seem, look, feel, sound, taste", explanation: "Linking verbs menghubungkan subjek dengan pelengkap tanpa aksi fisik." },
             { book: 4, topic: "Stative Verbs", front: "Apakah kata 'know' boleh dipakai dalam bentuk -ing (I am knowing)?", back: "TIDAK BOLEH", explanation: "Know adalah stative verb yang menyatakan kondisi pikiran, bukan aktivitas berproses." },
             { book: 4, topic: "Needn't Have vs Didn't Need To", front: "Apa bedanya 'needn't have done' dan 'didn't need to do'?", back: "Needn't have: Terlanjur dilakukan walau tak perlu. Didn't need: Tidak perlu (bisa dilakukan/tidak).", explanation: "Misalnya: Needn't have reserved = sudah pesan meja padahal restoran sepi." }
-        ];
+        ,
+            {"book": 6, "topic": "Lesson I: AKAN", "front": "Pola Kalimat AKAN (+ / - / ?)", "back": "(+) S + WILL + KK1\n(-) S + WILL NOT (WON'T) + KK1\n(?) WILL + S + KK1?\nSama untuk: CAN, SHOULD, MAY"},
+            {"book": 6, "topic": "Lesson II: SUDAH", "front": "Pola Kalimat SUDAH (+ / - / ?)", "back": "(+) S + HAVE/HAS + KK3\n(-) S + HAVE/HAS + NOT + KK3 (YET)\n(?) HAVE/HAS + S + KK3?\n(I/You/They/We = HAVE; He/She/It = HAS)"},
+            {"book": 6, "topic": "Lesson III: SEDANG", "front": "Pola Kalimat SEDANG (Sekarang vs Lampau)", "back": "Sekarang: S + IS/AM/ARE + KK1+ING\nLampau: S + WAS/WERE + KK1+ING\n(Digabung 'while/when' untuk kejadian lampau bersamaan)"},
+            {"book": 6, "topic": "Lesson IV: Tanpa Akan/Sudah/Sedang", "front": "Aturan DO / DOES / DID", "back": "Sekarang: S + KK1 (+ s/es utk tunggal)\nNegatif/Tanya Sekarang: DO / DOES + KK1\nLampau: S + KK2 | Negatif/Tanya: DID + KK1"},
+            {"book": 6, "topic": "Lesson V: Awalan DI- (Pasif)", "front": "Rumus Kalimat Pasif (DI-)", "back": "Akan di-: WILL BE + KK3\nSudah di-: HAVE/HAS BEEN + KK3\nSedang di-: IS/AM/ARE + BEING + KK3\nDi- (rutin/lampau): IS/AM/ARE atau WAS/WERE + KK3"},
+            {"book": 6, "topic": "Lesson VI: Tanpa Kata Kerja", "front": "Rumus Kalimat Nominal (Benda/Sifat/Ket)", "back": "Akan/Bisa: S + WILL/CAN/SHOULD/MAY + BE + ...\nSudah: S + HAVE/HAS + BEEN + ...\nSekarang: S + IS/AM/ARE + ...\nLampau: S + WAS/WERE + ..."},
+            {"book": 7, "topic": "Kata Kerja Tak Beraturan", "front": "Take / Eat / Write / See (KK1-KK2-KK3)", "back": "Take - Took - Taken (ambil)\nEat - Ate - Eaten (makan)\nWrite - Wrote - Written (tulis)\nSee - Saw - Seen (lihat)"},
+            {"book": 7, "topic": "Kata Depan (AT, IN, ON)", "front": "Kapan memakai IN, ON, dan AT?", "back": "IN: Kota, negara, bulan, tahun (in Jakarta, in 2003)\nON: Hari, tanggal, permukaan, media (on Monday, on TV)\nAT: Waktu & alamat spesifik (at 6 o'clock, at home)"},
+            {"book": 7, "topic": "Penggabungan Modal", "front": "Bagaimana menggabung 'AKAN + BISA' & 'MUNGKIN + HARUS'?", "back": "can -> (be) able to: I will be able to...\nshould -> have to: You may have to...\nwill -> (be) going to: We may be going to..."},
+            {"book": 7, "topic": "Penggabungan Kalimat", "front": "Perbedaan WHO, WHOM, WHOSE, WHICH", "back": "WHO: Orang (subjek)\nWHOM: Orang (objek)\nWHOSE: Kepemilikan ('yang ...-nya')\nWHICH: Benda"},
+            {"book": 7, "topic": "Menyatakan ADA", "front": "There is / There will be / There has been", "back": "Ada (sekarang): There is/are...\nAkan ada: There will be...\nSudah ada: There has/have been...\nTidak ada apa-apa: Nothing | Tak seorang pun: Nobody"},
+            {"book": 7, "topic": "Ekspresi Umum", "front": "I appreciate it / Pardon me / How's it going?", "back": "I appreciate it = Saya menghargainya\nPardon me = Maaf (permintaan maaf)\nHow's it going? = Bagaimana kabarmu?"}];
 
         // --- APP STATE ---
         let currentBook = 1;
@@ -968,7 +1024,7 @@
             const subEl = document.getElementById('app-subtitle');
             const badgeEl = document.getElementById('active-book-badge');
 
-            for (let i = 1; i <= 5; i++) {
+            for (let i = 1; i <= 7; i++) {
                 const mc = document.getElementById(`materi-container-book${i}`);
                 if (mc) mc.classList.add('hidden');
             }
@@ -1004,6 +1060,20 @@
                 badgeEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300";
                 document.getElementById('materi-container-book5').classList.remove('hidden');
                 renderIeltsHub();
+            } else if (bookNum === 6) {
+                titleEl.innerText = "English is Easy! (Metode Carakita)";
+                subEl.innerText = "Modul 6 (Lesson I–VI: Akan, Sudah, Sedang, Tanpa Akan/Sudah/Sedang, DI-, & Tanpa Kata Kerja)";
+                badgeEl.innerText = "🩵 Modul 6 (EC)";
+                badgeEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-cyan-100 text-cyan-800 dark:bg-cyan-950/60 dark:text-cyan-300";
+                document.getElementById('materi-container-book6').classList.remove('hidden');
+                renderBook6Hub();
+            } else if (bookNum === 7) {
+                titleEl.innerText = "Buku Daftar Kata & Aturan Praktis";
+                subEl.innerText = "Modul 7 (474 Kata Kerja, 228 Kata Sifat, 239 Keterangan, Angka, Aturan & Ekspresi)";
+                badgeEl.innerText = "📖 Modul 7 (Daftar Kata)";
+                badgeEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300";
+                document.getElementById('materi-container-book7').classList.remove('hidden');
+                renderBook7Hub();
             }
 
             switchTab('dashboard');
@@ -1014,7 +1084,7 @@
             document.getElementById('view-workspace').classList.add('hidden');
             document.getElementById('view-home').classList.remove('hidden');
             document.getElementById('app-title').innerText = "English Grammar Pro";
-            document.getElementById('app-subtitle').innerText = "Pilih Modul Pembelajaran (4 Buku)";
+            document.getElementById('app-subtitle').innerText = "Pilih Modul Pembelajaran (7 Modul)";
             quitQuiz();
         }
 
@@ -1036,6 +1106,8 @@
             if (tabName === 'dashboard') updateDashboardUI();
             else if (tabName === 'flashcard') initFlashcards('all');
             else if (tabName === 'materi' && currentBook === 5) renderIeltsHub();
+            else if (tabName === 'materi' && currentBook === 6) renderBook6Hub();
+            else if (tabName === 'materi' && currentBook === 7) renderBook7Hub();
         }
 
         // --- DASHBOARD LOGIC ---
@@ -1088,6 +1160,23 @@
                     {id: "b5_t2", name: "100 Reading Synonyms & Antonyms"},
                     {id: "b5_t3", name: "Advanced Academic Vocabulary"},
                     {id: "b5_t4", name: "Essential Phrasal Verbs"}
+                ];
+            } else if (currentBook === 6) {
+                activePool = [
+                    {id: "b6_t1", name: "Lesson I: AKAN (Will, Can, Should, May)"},
+                    {id: "b6_t2", name: "Lesson II: SUDAH (Have/Has + KK3)"},
+                    {id: "b6_t3", name: "Lesson III: SEDANG (Is/Am/Are & Was/Were)"},
+                    {id: "b6_t4", name: "Lesson IV: Tanpa Akan/Sudah/Sedang"},
+                    {id: "b6_t5", name: "Lesson V: Kata Kerja Awalan DI- (Pasif)"},
+                    {id: "b6_t6", name: "Lesson VI: Tanpa Kata Kerja (Nominal)"}
+                ];
+            } else if (currentBook === 7) {
+                activePool = [
+                    {id: "b7_t1", name: "Kata Kerja (KK-I, KK-II, KK-III)"},
+                    {id: "b7_t2", name: "Kata Sifat & Kata Keterangan"},
+                    {id: "b7_t3", name: "Kata Ganti, Depan (AT/IN/ON) & Angka"},
+                    {id: "b7_t4", name: "Penggabungan Modal & Kalimat"},
+                    {id: "b7_t5", name: "Aturan Baku, 'There' & Ekspresi Umum"}
                 ];
             }
 
@@ -1147,6 +1236,23 @@
                     {id: "b5_t3", name: "3. Advanced Academic Vocabulary", desc: "Kosakata ilmiah dan formal untuk IELTS Writing Task 2."},
                     {id: "b5_t4", name: "4. Essential Phrasal Verbs", desc: "Phrasal verbs natural untuk IELTS Speaking & Writing."}
                 ];
+            } else if (currentBook === 6) {
+                topics = [
+                    {id: "b6_t1", name: "1. Lesson I: AKAN (Will, Can, Should, May)", desc: "Pola kalimat masa depan & modal dasar (Positif, Negatif, Tanya)."},
+                    {id: "b6_t2", name: "2. Lesson II: SUDAH (Have / Has + KK3)", desc: "Menyatakan sudah/belum (not/yet), since & for."},
+                    {id: "b6_t3", name: "3. Lesson III: SEDANG (Sekarang & Lampau)", desc: "KK1+ING dengan is/am/are & was/were + while/when."},
+                    {id: "b6_t4", name: "4. Lesson IV: Tanpa Akan/Sudah/Sedang", desc: "Fakta/kebiasaan (KK1+s/es), lampau (KK2) & do/does/did."},
+                    {id: "b6_t5", name: "5. Lesson V: Awalan DI- (Kalimat Pasif)", desc: "Semua pola kalimat pasif (will be, have been, being + KK3)."},
+                    {id: "b6_t6", name: "6. Lesson VI: Tanpa Kata Kerja (Nominal)", desc: "Kalimat dengan kata benda, kata sifat & kata keterangan."}
+                ];
+            } else if (currentBook === 7) {
+                topics = [
+                    {id: "b7_t1", name: "1. Kata Kerja (KK-I, KK-II, KK-III)", desc: "Uji hafalan bentuk kata kerja beraturan & tak beraturan."},
+                    {id: "b7_t2", name: "2. Kata Sifat & Kata Keterangan", desc: "Kosakata deskriptif, frekuensi, waktu & jumlah (many/much)."},
+                    {id: "b7_t3", name: "3. Kata Ganti, Depan & Angka", desc: "Pronouns, Preposisi AT/IN/ON, pembacaan angka & matematika."},
+                    {id: "b7_t4", name: "4. Penggabungan Modal & Kalimat", desc: "Be able to, have to, relative pronouns (who/whom/whose/which)."},
+                    {id: "b7_t5", name: "5. Aturan Baku, 'There' & Ekspresi", desc: "5 langkah cek kalimat, There is/are & ungkapan sehari-hari."}
+                ];
             }
 
             topics.forEach(t => {
@@ -1174,6 +1280,8 @@
             else if (currentBook === 3) pool = bankSoalBook3;
             else if (currentBook === 4) pool = bankSoalBook4;
             else if (currentBook === 5) pool = bankSoalBook5;
+            else if (currentBook === 6) pool = bankSoalBook6;
+            else if (currentBook === 7) pool = bankSoalBook7;
 
             activeQuizQuestions = pool.filter(q => q.topicId === topicId);
 
@@ -1777,6 +1885,8 @@
             else if (filter === 'book3') activeFlashcards = flashcardData.filter(f => f.book === 3);
             else if (filter === 'book4') activeFlashcards = flashcardData.filter(f => f.book === 4);
             else if (filter === 'book5') activeFlashcards = flashcardData.filter(f => f.book === 5);
+            else if (filter === 'book6') activeFlashcards = flashcardData.filter(f => f.book === 6);
+            else if (filter === 'book7') activeFlashcards = flashcardData.filter(f => f.book === 7);
 
             currentFCIndex = 0;
             fcMasteredCount = 0;
@@ -1795,7 +1905,9 @@
                 'book2': 'fc-filter-b2',
                 'book3': 'fc-filter-b3',
                 'book4': 'fc-filter-b4',
-                'book5': 'fc-filter-b5'
+                'book5': 'fc-filter-b5',
+                'book6': 'fc-filter-b6',
+                'book7': 'fc-filter-b7' 
             };
             Object.keys(filterMap).forEach(k => {
                 const btn = document.getElementById(filterMap[k]);
@@ -1876,7 +1988,7 @@
 
         function renderCombinedTopics(type) {
             // Update filter button styling
-            const filterTypes = ['all', 'b1', 'b2', 'b3', 'b4', 'b5'];
+            const filterTypes = ['all', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'];
             filterTypes.forEach(t => {
                 const btn = document.getElementById(`cmb-filter-${t}`);
                 if (btn) {
@@ -1915,6 +2027,17 @@
                 topics.push({book: 4, name: "Conditionals & Wish", badge: "📕 Buku 4"});
                 topics.push({book: 4, name: "Passive Voice", badge: "📕 Buku 4"});
             }
+            if (type === 'all' || type === 'b5') {
+                topics.push({book: 5, name: "CEFR Synonym Ladder & IELTS Vocab", badge: "🎯 Modul 5"});
+            }
+            if (type === 'all' || type === 'b6') {
+                topics.push({book: 6, name: "Lesson I–III: AKAN, SUDAH, SEDANG", badge: "🩵 Modul 6"});
+                topics.push({book: 6, name: "Lesson IV–VI: Habit/Lampau, Awalan DI-, Nominal", badge: "🩵 Modul 6"});
+            }
+            if (type === 'all' || type === 'b7') {
+                topics.push({book: 7, name: "474 Kata Kerja (KK1-KK3) & 467 Sifat/Keterangan", badge: "📖 Modul 7"});
+                topics.push({book: 7, name: "Kata Ganti, Depan, Angka, Aturan & Ekspresi", badge: "📖 Modul 7"});
+            }
 
             topics.forEach(tp => {
                 listContainer.innerHTML += `
@@ -1937,9 +2060,576 @@
             switchTab('materi');
         }
 
+
+        // --- MODUL 6: ENGLISH IS EASY! (METODE CARAKITA) ---
+        const book6LessonsData = [
+            {
+                id: 'sec-b6-1',
+                title: 'Lesson I: Menyatakan AKAN (Will, Can, Should, May)',
+                badge: 'Pola Paling Dasar',
+                intro: 'Sebelum memulai, kenali Subjek (S): <strong>I</strong> (Saya), <strong>You</strong> (Kamu/Kalian), <strong>They</strong> (Mereka), <strong>We</strong> (Kami/Kita), <strong>He</strong> (Dia lk), <strong>She</strong> (Dia pr), <strong>It</strong> (Benda/Hewan). Di Lesson I ini kita memakai <strong>WILL + Kata Kerja Bentuk Pertama (KK1)</strong>. Pola yang sama berlaku untuk <strong>CAN (Bisa)</strong>, <strong>SHOULD (Harus)</strong>, dan <strong>MAY (Boleh/Mungkin)</strong>.',
+                patterns: [
+                    { label: 'Positif (+)', formula: 'S + WILL / CAN / SHOULD / MAY + KK1', color: 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 text-cyan-900 dark:text-cyan-200' },
+                    { label: 'Negatif (-)', formula: 'S + WILL / CAN / SHOULD / MAY + NOT + KK1 (Will not = Won\'t)', color: 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200' },
+                    { label: 'Tanya Ya/Tidak (?)', formula: 'WILL / CAN / SHOULD / MAY + S + KK1?', color: 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200' },
+                    { label: 'Tanya Penjelasan', formula: 'KATA TANYA (Who, What, Where, When, Why, Which, Whose, How, What time, How many/much) + WILL + S + KK1?', color: 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200' }
+                ],
+                examples: [
+                    { id: 'Saya akan belajar Bahasa Inggris.', en: 'I will study English.' },
+                    { id: 'Dia tidak akan pergi ke museum.', en: 'He / she will not go to the museum.' },
+                    { id: 'Apakah kamu akan belajar Bahasa Inggris?', en: 'Will you study English?' },
+                    { id: 'Di mana kamu akan belajar Bahasa Inggris?', en: 'Where will you study English?' },
+                    { id: 'Saya bisa berbicara Bahasa Inggris.', en: 'I can speak English.' },
+                    { id: 'Dia harus membersihkan lantai.', en: 'He / she should clean the floor.' },
+                    { id: 'Mereka mungkin datang terlambat.', en: 'They may come late.' }
+                ],
+                exercises: [
+                    { q: 'Saya akan membaca koran.', a: 'I will read a newspaper.' },
+                    { q: 'Ibu saya bisa memasak masakan Barat. (Western food)', a: 'My mother can cook Western food.' },
+                    { q: 'Saya harus membalas email itu. (reply to)', a: 'I should reply to the email.' },
+                    { q: 'Orang-orang tidak boleh membuang sampah di jalan. (litter)', a: 'People may not litter on the street.' },
+                    { q: 'Apakah pamanmu akan membantunya?', a: 'Will your uncle help him/her?' },
+                    { q: 'Mobil siapa yang bisa kita pinjam?', a: 'Whose car can we borrow?' }
+                ]
+            },
+            {
+                id: 'sec-b6-2',
+                title: 'Lesson II: Menyatakan SUDAH (Have / Has + KK3)',
+                badge: 'Present Perfect Praktis',
+                intro: 'Untuk menyatakan kejadian yang <strong>SUDAH</strong> terjadi, gunakan <strong>HAVE / HAS + Kata Kerja Bentuk Ketiga (KK3)</strong>. Gunakan <strong>HAVE</strong> untuk <em>I, You, They, We, dan subjek jamak</em>. Gunakan <strong>HAS</strong> untuk <em>He, She, It, dan subjek tunggal</em>. Bisa memakai <strong>since (sejak)</strong> atau <strong>for (selama)</strong>. Untuk menegaskan <strong>BELUM</strong>, tambahkan <strong>YET</strong> di akhir kalimat.',
+                patterns: [
+                    { label: 'Positif (+)', formula: 'S + HAVE / HAS + KK3', color: 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 text-cyan-900 dark:text-cyan-200' },
+                    { label: 'Negatif / Belum (-)', formula: 'S + HAVE / HAS + NOT + KK3 (... YET)', color: 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200' },
+                    { label: 'Tanya Ya/Tidak (?)', formula: 'HAVE / HAS + S + KK3?', color: 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200' },
+                    { label: 'Tanya Penjelasan', formula: 'KATA TANYA + HAVE / HAS + S + KK3?', color: 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200' }
+                ],
+                examples: [
+                    { id: 'Saya sudah membeli nasi goreng.', en: 'I have bought fried rice.' },
+                    { id: 'Ibu saya sudah memasak ikan.', en: 'My mother has cooked the fish.' },
+                    { id: 'Saya sudah tinggal di Bali sejak tahun 2015.', en: 'I have lived in Bali since 2015.' },
+                    { id: 'Saya belum membeli nasi goreng (sama sekali).', en: 'I have not bought fried rice yet.' },
+                    { id: 'Apakah kamu sudah membeli nasi goreng?', en: 'Have you bought fried rice?' },
+                    { id: 'Apa yang sudah kamu makan?', en: 'What have you eaten?' }
+                ],
+                exercises: [
+                    { q: 'Saya sudah belajar Bahasa Inggris selama dua bulan.', a: 'I have studied English for two months.' },
+                    { q: 'Saya sudah kehilangan kunci mobil saya sejak kemarin.', a: 'I have lost my car key since yesterday.' },
+                    { q: 'Paman saya belum mencuci mobilnya selama dua minggu.', a: 'My uncle has not washed his car for two weeks.' },
+                    { q: 'Apakah direktur itu sudah menandatangani perjanjian itu?', a: 'Has the director signed the agreement?' },
+                    { q: 'Berapa banyak buku yang sudah kamu baca?', a: 'How many books have you read?' }
+                ]
+            },
+            {
+                id: 'sec-b6-3',
+                title: 'Lesson III: Menyatakan SEDANG (Sekarang & Lampau)',
+                badge: 'Continuous Praktis',
+                intro: 'Untuk pekerjaan yang <strong>SEDANG</strong> berlangsung, gunakan <strong>KK1 + ING</strong>. Waktu <strong>SEKARANG</strong> memakai <strong>IS</strong> (tunggal), <strong>AM</strong> (I), <strong>ARE</strong> (you/jamak). Waktu <strong>LAMPAU</strong> memakai <strong>WAS</strong> (I/tunggal) atau <strong>WERE</strong> (you/jamak). Pola lampau juga dipakai bersama kata penghubung <strong>while / when (ketika)</strong>.',
+                patterns: [
+                    { label: 'Sekarang (+ / - / ?)', formula: 'S + IS/AM/ARE + (NOT) + KK1+ING | IS/AM/ARE + S + KK1+ING?', color: 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 text-cyan-900 dark:text-cyan-200' },
+                    { label: 'Lampau (+ / - / ?)', formula: 'S + WAS/WERE + (NOT) + KK1+ING | WAS/WERE + S + KK1+ING?', color: 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200' },
+                    { label: 'Tanya Penjelasan', formula: 'KATA TANYA + IS/AM/ARE atau WAS/WERE + S + KK1+ING?', color: 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200' }
+                ],
+                examples: [
+                    { id: 'Ayah saya sedang bekerja sekarang.', en: 'My father is working now.' },
+                    { id: 'Saya sedang membaca buku.', en: 'I am reading a book.' },
+                    { id: 'Kucing itu sedang makan pada pukul 10.00 tadi pagi.', en: 'The cat was eating at 10 this morning.' },
+                    { id: 'Amir sedang tidur ketika ayahnya memperbaiki sepeda motornya kemarin.', en: 'Amir was sleeping while his father was repairing his motorbike yesterday.' },
+                    { id: 'Apakah kamu sedang belajar ketika ayahmu menelpon kemarin?', en: 'Were you studying when your father called yesterday?' }
+                ],
+                exercises: [
+                    { q: 'Ibu saya sedang menyetrika pakaian sekarang.', a: 'My mother is ironing clothes now.' },
+                    { q: 'Adik saya sedang tidur siang ketika ibu membersihkan ruang tamu kemarin.', a: 'My younger sibling was taking a nap while my mother was cleaning the living room yesterday.' },
+                    { q: 'Saya tidak sedang menulis artikel saat ini.', a: 'I am not writing an article at the moment.' },
+                    { q: 'Apakah Herry sedang mengirim laporan mingguan itu di kantor?', a: 'Is Herry sending the weekly reports at the office?' }
+                ]
+            },
+            {
+                id: 'sec-b6-4',
+                title: 'Lesson IV: Tanpa Akan / Sudah / Sedang',
+                badge: 'Kebiasaan & Lampau',
+                intro: 'Jika kalimat tidak memakai AKAN, SUDAH, atau SEDANG: (1) Waktu <strong>SEKARANG</strong> (fakta/kebiasaan: <em>always, usually, often, sometimes, seldom, rarely, never</em>) memakai <strong>KK1</strong>, dan wajib tambah <strong>-s/-es/-ies</strong> jika subjeknya tunggal (he/she/it). (2) Waktu <strong>LAMPAU</strong> semua subjek memakai <strong>KK2</strong>. (3) Untuk kalimat <strong>TIDAK</strong> dan <strong>PERTANYAAN</strong>, pinjam kata bantu <strong>DO/DOES</strong> (sekarang) atau <strong>DID</strong> (lampau) dan kata kerjanya kembali ke <strong>KK1</strong>!',
+                patterns: [
+                    { label: 'Sekarang (+)', formula: 'S + KK1 (Jamak/I/You) | S + KK1 + S/ES/IES (Tunggal: -sh,-ch,-ss,-x,-o -> +es; -y -> +ies)', color: 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 text-cyan-900 dark:text-cyan-200' },
+                    { label: 'Lampau (+)', formula: 'S + KK2 (Berlaku untuk semua subjek)', color: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' },
+                    { label: 'Negatif (-)', formula: 'S + DO/DOES NOT + KK1 (Sekarang) | S + DID NOT + KK1 (Lampau)', color: 'bg-rose-50 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200' },
+                    { label: 'Tanya (?)', formula: '(KATA TANYA) + DO/DOES atau DID + S + KK1?', color: 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200' }
+                ],
+                examples: [
+                    { id: 'Saya tinggal di Bali. / Dia suka nasi goreng.', en: 'I live in Bali. / He likes fried rice.' },
+                    { id: 'Sonia pergi ke Jakarta minggu lalu.', en: 'Sonia went to Jakarta last week.' },
+                    { id: 'Saya tidak tinggal di Bali. / Dia tidak suka nasi goreng.', en: 'I do not live in Bali. / He does not like fried rice.' },
+                    { id: 'Mereka tidak melihat pelangi tadi pagi.', en: 'They did not see a rainbow this morning.' },
+                    { id: 'Apakah kamu mengunjungi temanmu kemarin?', en: 'Did you visit your friend yesterday?' }
+                ],
+                exercises: [
+                    { q: 'Matahari terbit di timur.', a: 'The sun rises in the east.' },
+                    { q: 'Nenek saya membeli rumah baru tahun lalu.', a: 'My grandmother bought a new house last year.' },
+                    { q: 'Air tidak mendidih pada suhu 50 derajat Celcius.', a: 'Water does not boil at 50 degree celcius.' },
+                    { q: 'Mengapa Pak Albert pindah ke Surabaya tiga tahun yang lalu?', a: 'Why did Mr. Albert move to Surabaya three years ago?' }
+                ]
+            },
+            {
+                id: 'sec-b6-5',
+                title: 'Lesson V: Kata Kerja Berawalan DI- (Kalimat Pasif)',
+                badge: 'Passive Voice Mudah',
+                intro: 'Kalimat pasif adalah kalimat yang subjeknya dikenai perbuatan — dalam Bahasa Indonesia berawalan <strong>DI-</strong> (<em>dimasak, diperbaiki, dikirim, dicuci</em>). Kunci utamanya: <strong>selalu gunakan KK3</strong>!',
+                patterns: [
+                    { label: 'AKAN DI- (atau Bisa/Harus/Mungkin di-)', formula: 'S + WILL / CAN / SHOULD / MAY + BE + KK3', color: 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 text-cyan-900 dark:text-cyan-200' },
+                    { label: 'SUDAH DI-', formula: 'S + HAVE / HAS + BEEN + KK3', color: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' },
+                    { label: 'SEDANG DI- (Sekarang / Lampau)', formula: 'S + IS/AM/ARE + BEING + KK3 | S + WAS/WERE + BEING + KK3', color: 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200' },
+                    { label: 'DI- (Rutin Sekarang / Lampau)', formula: 'S + IS/AM/ARE + KK3 | S + WAS/WERE + KK3', color: 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200' }
+                ],
+                examples: [
+                    { id: 'Mobil itu akan diperbaiki. / Buah itu bisa dimakan.', en: 'The car will be repaired. / The fruit can be eaten.' },
+                    { id: 'Rumah itu sudah dijual.', en: 'The house has been sold.' },
+                    { id: 'Bunga itu sedang disiram oleh adik saya.', en: 'The flower is being watered by my sister.' },
+                    { id: 'Mobil itu dicuci setiap minggu.', en: 'The car is washed every week.' },
+                    { id: 'Paket itu dikirim kemarin.', en: 'The package was sent yesterday.' },
+                    { id: 'Apakah mobil itu akan diperbaiki?', en: 'Will the car be repaired?' }
+                ],
+                exercises: [
+                    { q: 'Tugasmu akan dikoreksi oleh Bu Lana besok.', a: 'Your assignment will be corrected by Mrs. Lana tomorrow.' },
+                    { q: 'Apel-apel itu sudah dipanen oleh para petani.', a: 'The apples have been harvested by the farmers.' },
+                    { q: 'Pakaian saya tidak sedang dikeringkan di mesin cuci itu.', a: 'My clothes are not being dried in the washing machine.' },
+                    { q: 'Apakah tanganmu digigit oleh anjing itu kemarin?', a: 'Was your hand bitten by the dog yesterday?' }
+                ]
+            },
+            {
+                id: 'sec-b6-6',
+                title: 'Lesson VI: Kalimat TANPA KATA KERJA (Nominal)',
+                badge: 'Benda, Sifat & Keterangan',
+                intro: 'Kalimat yang tidak memiliki kata kerja (predikatnya berupa <strong>Kata Benda</strong> seperti guru/meja, <strong>Kata Sifat</strong> seperti rajin/cantik, atau <strong>Kata Keterangan</strong> seperti di sekolah/pukul 10.00) wajib menggunakan penghubung <strong>BE / BEEN / IS-AM-ARE / WAS-WERE</strong>.',
+                patterns: [
+                    { label: 'AKAN / BISA / HARUS / MUNGKIN', formula: 'S + WILL / CAN / SHOULD / MAY + BE + (Benda / Sifat / Keterangan)', color: 'bg-cyan-50 dark:bg-cyan-950/40 border-cyan-200 dark:border-cyan-800 text-cyan-900 dark:text-cyan-200' },
+                    { label: 'SUDAH', formula: 'S + HAVE / HAS + BEEN + (Benda / Sifat / Keterangan)', color: 'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' },
+                    { label: 'SEKARANG / LAMPAU', formula: 'S + IS/AM/ARE + ... (Sekarang) | S + WAS/WERE + ... (Lampau)', color: 'bg-indigo-50 dark:bg-indigo-950/30 border-indigo-200 dark:border-indigo-800 text-indigo-900 dark:text-indigo-200' }
+                ],
+                examples: [
+                    { id: 'Saya akan berada di Malang minggu depan.', en: 'I will be in Malang next week.' },
+                    { id: 'Bonita bisa menjadi seorang pramugari tahun depan.', en: 'Bonita can be a stewardess next year.' },
+                    { id: 'Eliza sudah menjadi sekretaris selama dua tahun.', en: 'Eliza has been a secretary for two years.' },
+                    { id: 'Ibu saya cantik. / Kami berada di kantor sekarang.', en: 'My mother is beautiful. / We are in the office now.' },
+                    { id: 'Kakek saya adalah seorang polisi tiga tahun lalu.', en: 'My grandfather was a policeman three years ago.' },
+                    { id: 'Di mana saya berada sekarang?', en: 'Where am I now?' }
+                ],
+                exercises: [
+                    { q: 'Produk baru kami akan tersedia bulan depan.', a: 'Our new product will be available next month.' },
+                    { q: 'Saya sudah menjadi murid di sekolah itu selama dua tahun.', a: 'I have been a student at that school for two years.' },
+                    { q: 'Kampung halaman saya tidak besar.', a: 'My hometown is not big.' },
+                    { q: 'Mengapa Sarah takut dua hari yang lalu?', a: 'Why was Sarah afraid two days ago?' }
+                ]
+            }
+        ];
+
+        function showMateriSectionB6(sectionId, btn) {
+            document.querySelectorAll('.materi-section-b6').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.materi-tab-b6').forEach(t => {
+                t.className = "materi-tab-b6 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap";
+            });
+            if (btn) {
+                btn.className = "materi-tab-b6 min-h-[44px] bg-cyan-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap shadow-sm";
+            }
+        }
+
+        function toggleB6Answer(elId, answerText) {
+            const box = document.getElementById(elId);
+            if (!box) return;
+            box.classList.toggle('hidden');
+            speakWord(answerText);
+        }
+
+        function renderBook6Hub() {
+            const wrapper = document.getElementById('b6-lessons-wrapper');
+            if (!wrapper || wrapper.dataset.rendered === '1') return;
+            wrapper.dataset.rendered = '1';
+
+            wrapper.innerHTML = book6LessonsData.map((lesson, idx) => `
+                <div id="${lesson.id}" class="materi-section-b6 ${idx === 0 ? '' : 'hidden'} space-y-5">
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700 pb-3">
+                            <h3 class="font-extrabold text-base md:text-lg text-slate-900 dark:text-white">${lesson.title}</h3>
+                            <span class="bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-300 text-xs font-bold px-2.5 py-1 rounded-lg">${lesson.badge}</span>
+                        </div>
+                        <p class="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${lesson.intro}</p>
+
+                        <div class="space-y-2.5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Pola Kalimat Utama</h4>
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${lesson.patterns.map(p => `
+                                    <div class="p-3.5 rounded-xl border ${p.color}">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider block mb-1">${p.label}</span>
+                                        <p class="font-mono font-extrabold text-xs md:text-sm">${p.formula}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                        <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                            <i class="fa-solid fa-comments text-cyan-500"></i> Contoh Kalimat & Pengucapan
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${lesson.examples.map(ex => `
+                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-100 dark:border-slate-700 flex justify-between items-start gap-3">
+                                    <div class="space-y-1 text-xs">
+                                        <p class="font-semibold text-slate-700 dark:text-slate-200">${ex.id}</p>
+                                        <p class="font-bold text-cyan-700 dark:text-cyan-400">${ex.en}</p>
+                                    </div>
+                                    <button onclick="speakWord('${ex.en.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-950/50 text-cyan-600 dark:text-cyan-400 hover:bg-cyan-100 flex items-center justify-center shrink-0" title="Dengarkan">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square text-amber-500"></i> Latihan Terjemahan Cepat (Dari Buku EC)
+                            </h4>
+                            <span class="text-[11px] text-slate-400">Coba terjemahkan dulu, lalu klik untuk cek jawaban</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            ${lesson.exercises.map((ex, eIdx) => {
+                                const ansId = `b6-ans-${idx}-${eIdx}`;
+                                const safeAns = ex.a.replace(/'/g, "\\'");
+                                return `
+                                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/80 dark:border-slate-700 space-y-2">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                            <p class="text-xs font-semibold text-slate-800 dark:text-slate-200">${eIdx + 1}. ${ex.q}</p>
+                                            <button onclick="toggleB6Answer('${ansId}', '${safeAns}')" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-[11px] transition shrink-0 self-start sm:self-auto">
+                                                <i class="fa-solid fa-eye mr-1"></i> Lihat Jawaban & Suara
+                                            </button>
+                                        </div>
+                                        <div id="${ansId}" class="hidden p-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 text-xs font-bold text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-2">
+                                            <span>${ex.a}</span>
+                                            <button onclick="speakWord('${safeAns}')" class="text-emerald-600 dark:text-emerald-400 hover:text-emerald-800"><i class="fa-solid fa-volume-high"></i></button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // --- MODUL 7: BUKU DAFTAR KATA & ATURAN PRAKTIS EC ---
+        let b7VerbType = 'all';
+        let b7AdjAdvType = 'all';
+
+        function showMateriSectionB7(sectionId, btn) {
+            document.querySelectorAll('.materi-section-b7').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(sectionId);
+            if (target) target.classList.remove('hidden');
+            document.querySelectorAll('.materi-tab-b7').forEach(t => {
+                t.className = "materi-tab-b7 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap flex items-center gap-2";
+                const b = t.querySelector('span[id^="badge-b7-"]');
+                if (b) b.className = "px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-200";
+            });
+            if (btn) {
+                btn.className = "materi-tab-b7 min-h-[44px] bg-teal-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap shadow-sm flex items-center gap-2";
+                const b = btn.querySelector('span[id^="badge-b7-"]');
+                if (b) b.className = "px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white";
+            }
+        }
+
+        function setBook7VerbType(type) {
+            b7VerbType = type;
+            ['all', 'irreg', 'reg'].forEach(t => {
+                const btn = document.getElementById('b7-vf-' + t);
+                if (!btn) return;
+                btn.className = (t === type)
+                    ? "px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold transition"
+                    : "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition";
+            });
+            filterBook7Verbs();
+        }
+
+        function filterBook7Verbs() {
+            const q = (document.getElementById('b7-verb-search')?.value || '').toLowerCase().trim();
+            const tbody = document.getElementById('b7-verbs-tbody');
+            const status = document.getElementById('b7-verb-status');
+            const badge = document.getElementById('badge-b7-verbs');
+            if (!tbody) return;
+
+            const filtered = ecVerbsData.filter(v => {
+                const matchType = b7VerbType === 'all' || (b7VerbType === 'irreg' ? v.irreg : !v.irreg);
+                const matchQ = !q || v.id.toLowerCase().includes(q) || v.v1.toLowerCase().includes(q) || v.v2.toLowerCase().includes(q) || v.v3.toLowerCase().includes(q);
+                return matchType && matchQ;
+            });
+
+            if (badge) badge.innerText = filtered.length;
+            if (status) status.innerText = `Menampilkan ${filtered.length} dari ${ecVerbsData.length} kata kerja`;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400">Tidak ada kata kerja yang cocok.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(v => {
+                const speakTxt = `${v.v1.split(',')[0].trim()}, ${v.v2.split(',')[0].trim()}, ${v.v3.split(',')[0].trim()}`;
+                return `
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition">
+                        <td class="py-2.5 px-3 text-slate-400 font-bold">${v.num}</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">${v.id}</td>
+                        <td class="py-2.5 px-3 font-bold text-teal-700 dark:text-teal-400">${v.v1}</td>
+                        <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v2}</td>
+                        <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-rose-700 dark:text-rose-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v3}</td>
+                        <td class="py-2.5 px-3 text-center">
+                            <button onclick="speakWord('${speakTxt.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 hover:bg-teal-100 inline-flex items-center justify-center" title="Dengarkan KK1, KK2, KK3">
+                                <i class="fa-solid fa-volume-high text-[11px]"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function setBook7AdjAdvType(type) {
+            b7AdjAdvType = type;
+            ['all', 'adj', 'adv'].forEach(t => {
+                const btn = document.getElementById('b7-af-' + t);
+                if (!btn) return;
+                btn.className = (t === type)
+                    ? "px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold transition"
+                    : "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition";
+            });
+            filterBook7AdjAdv();
+        }
+
+        function filterBook7AdjAdv() {
+            const q = (document.getElementById('b7-adjadv-search')?.value || '').toLowerCase().trim();
+            const grid = document.getElementById('b7-adjadv-grid');
+            const status = document.getElementById('b7-adjadv-status');
+            const badge = document.getElementById('badge-b7-adjadv');
+            if (!grid) return;
+
+            let combined = [];
+            if (b7AdjAdvType === 'all' || b7AdjAdvType === 'adj') {
+                combined.push(...ecAdjData.map(x => ({ ...x, kind: 'Kata Sifat', badgeClass: 'bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300' })));
+            }
+            if (b7AdjAdvType === 'all' || b7AdjAdvType === 'adv') {
+                combined.push(...ecAdvData.map(x => ({ ...x, kind: 'Keterangan', badgeClass: 'bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300' })));
+            }
+
+            const filtered = combined.filter(item => !q || item.id.toLowerCase().includes(q) || item.en.toLowerCase().includes(q));
+            if (badge) badge.innerText = filtered.length;
+            if (status) status.innerText = `Menampilkan ${filtered.length} kata`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '<div class="col-span-full p-8 text-center text-slate-400 bg-white dark:bg-slate-800 rounded-2xl border border-dashed">Tidak ada kata yang cocok.</div>';
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white dark:bg-slate-800 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex justify-between items-center gap-2">
+                    <div class="space-y-1 min-w-0">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.badgeClass}">${item.kind} #${item.num}</span>
+                        </div>
+                        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">${item.id}</p>
+                        <p class="text-sm font-extrabold text-teal-700 dark:text-teal-400 truncate">${item.en}</p>
+                    </div>
+                    <button onclick="speakWord('${item.en.split(',')[0].replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-teal-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderBook7StaticSections() {
+            const s3 = document.getElementById('sec-b7-3');
+            if (s3 && !s3.dataset.rendered) {
+                s3.dataset.rendered = '1';
+                s3.innerHTML = `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">1. Kata Ganti (Pronouns) Lengkap</h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-teal-50 dark:bg-teal-950/50 text-teal-800 dark:text-teal-300">
+                                        <th class="p-2.5 font-bold">Arti</th>
+                                        <th class="p-2.5 font-bold">Subjek (Depan)</th>
+                                        <th class="p-2.5 font-bold">Objek (Belakang KK)</th>
+                                        <th class="p-2.5 font-bold">Kepemilikan + Benda</th>
+                                        <th class="p-2.5 font-bold">Milik (Tanpa Benda)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+                                    <tr><td class="p-2.5 font-semibold">Saya</td><td class="p-2.5 font-bold">I</td><td class="p-2.5">me</td><td class="p-2.5">my (book)</td><td class="p-2.5 font-bold text-teal-600">mine</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Kamu / Kalian</td><td class="p-2.5 font-bold">You</td><td class="p-2.5">you</td><td class="p-2.5">your (bag)</td><td class="p-2.5 font-bold text-teal-600">yours</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Kami / Kita</td><td class="p-2.5 font-bold">We</td><td class="p-2.5">us</td><td class="p-2.5">our (house)</td><td class="p-2.5 font-bold text-teal-600">ours</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Mereka</td><td class="p-2.5 font-bold">They</td><td class="p-2.5">them</td><td class="p-2.5">their (teacher)</td><td class="p-2.5 font-bold text-teal-600">theirs</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Dia (Laki-laki)</td><td class="p-2.5 font-bold">He</td><td class="p-2.5">him</td><td class="p-2.5">his (dog)</td><td class="p-2.5 font-bold text-teal-600">his</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Dia (Perempuan)</td><td class="p-2.5 font-bold">She</td><td class="p-2.5">her</td><td class="p-2.5">her (friend)</td><td class="p-2.5 font-bold text-teal-600">hers</td></tr>
+                                    <tr><td class="p-2.5 font-semibold">Dia (Benda/Hewan)</td><td class="p-2.5 font-bold">It</td><td class="p-2.5">it</td><td class="p-2.5">its (tail)</td><td class="p-2.5 text-slate-400">-</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900 p-3 rounded-xl"><strong>Catatan:</strong> Untuk kepemilikan nama orang, tambahkan <strong>'s</strong>. Contoh: Buku Rudi = <em>Rudi's book</em>, Teman ayah saya = <em>My father's friend</em>.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">2. Kata Depan (AT, IN, ON)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><span class="font-bold text-teal-600">IN</span> — Kota/Negara/Benua<br><span class="text-slate-500">in Jakarta, in Indonesia, in Asia</span></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><span class="font-bold text-teal-600">AT / ON</span> — Alamat spesifik<br><span class="text-slate-500">at Jalan Surapati 17, on Orchard Road</span></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><span class="font-bold text-teal-600">AT</span> — Waktu spesifik<br><span class="text-slate-500">at 6 o'clock, at noon</span></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><span class="font-bold text-teal-600">ON</span> — Hari / Tanggal<br><span class="text-slate-500">on Monday, on July 1st</span></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><span class="font-bold text-teal-600">IN</span> — Bulan / Tahun<br><span class="text-slate-500">in January, in 2003</span></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><span class="font-bold text-teal-600">ON / IN</span> — Permukaan & Kendaraan<br><span class="text-slate-500">on the table, on a bus, in a taxi, on TV</span></div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">3. Angka, Tanggal, Waktu & Operasi Matematika</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-2">
+                                <h4 class="font-bold text-teal-700 dark:text-teal-400">Angka, Desimal & Bilangan Tingkat</h4>
+                                <p>• Ribuan pakai <strong>koma (,)</strong>, desimal pakai <strong>titik (.)</strong>: 1,296.28 = <em>one thousand two hundred and ninety six point twenty eight</em>.</p>
+                                <p>• Urutan: 1st (first), 2nd (second), 3rd (third), 4th (fourth), 5th (fifth).</p>
+                                <p>• Tanggal: 21st December 2020 = <em>on the twenty first of December twenty twenty</em>.</p>
+                                <p>• Nomor telepon / ruangan dibaca per angka: room 2428 = <em>room two four two eight</em>.</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-2">
+                                <h4 class="font-bold text-teal-700 dark:text-teal-400">Waktu, Matematika, Pecahan & Ukuran</h4>
+                                <p>• Jam 02.15 = <em>a quarter past two</em> | 02.30 = <em>half past two</em> | 02.45 = <em>a quarter to three</em>.</p>
+                                <p>• 1+1=2 (<em>plus / added by</em>), 3-1=2 (<em>minus</em>), 3x2=6 (<em>times / multiplied by</em>), 8:2=4 (<em>divided by</em>).</p>
+                                <p>• Pangkat & Akar: 3²=9 (<em>Three squared is nine</em>), √9=3 (<em>Square root of nine is three</em>).</p>
+                                <p>• Pecahan & Ukuran: 1/2 (<em>half</em>), 1/4 (<em>a quarter</em>), 25% (<em>twenty five percent</em>), 2 m² (<em>two square meters</em>), 90° (<em>ninety degrees</em>).</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const s4 = document.getElementById('sec-b7-4');
+            if (s4 && !s4.dataset.rendered) {
+                s4.dataset.rendered = '1';
+                s4.innerHTML = `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">1. Menggabungkan AKAN, BISA, HARUS, SUDAH</h3>
+                        <p class="text-xs text-slate-600 dark:text-slate-300">Kata <strong>can, should, will</strong> tidak boleh digabung langsung (salah: <em>I will can</em>). Gunakan padanannya:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800">
+                                <span class="font-bold text-teal-800 dark:text-teal-300">can ➔ (be) able to</span>
+                                <p class="mt-1"><em>I <strong>will be able to</strong> speak English in two months.</em></p>
+                                <p class="mt-1"><em>I <strong>have been able to</strong> swim now.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
+                                <span class="font-bold text-amber-800 dark:text-amber-300">should ➔ have to</span>
+                                <p class="mt-1"><em>You <strong>may have to</strong> come again.</em></p>
+                                <p class="mt-1"><em>He <strong>has to</strong> drink much water.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800">
+                                <span class="font-bold text-indigo-800 dark:text-indigo-300">will ➔ (be) going to</span>
+                                <p class="mt-1"><em>We <strong>may be going to</strong> buy a new house.</em></p>
+                                <p class="mt-1"><em>I <strong>am going to</strong> come tomorrow.</em></p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 text-xs space-y-1">
+                            <p class="font-bold">Akan sudah / Harus sudah / Mungkin sudah (Modal + HAVE + KK3):</p>
+                            <p>• <em>I <strong>will have worked</strong> next week.</em> (akan sudah bekerja) • <em>I <strong>should have paid</strong> the book.</em> (harus sudah membayar)</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">2. Menggabungkan Kalimat (Kata Sambung & Relative Clauses)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-1.5">
+                                <span class="font-bold text-teal-600">Orang & Benda (that / who / which / whom / whose)</span>
+                                <p>• <strong>who</strong> (orang subjek): <em>The girl <strong>who</strong> is wearing a white shirt...</em></p>
+                                <p>• <strong>whom</strong> (orang objek): <em>The man <strong>whom</strong> I met yesterday...</em></p>
+                                <p>• <strong>whose</strong> (miliknya): <em>The man <strong>whose</strong> car you borrowed...</em></p>
+                                <p>• <strong>which</strong> (benda): <em>The ship <strong>which</strong> is broken...</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 space-y-1.5">
+                                <span class="font-bold text-teal-600">Tempat, Waktu, Alasan & Bentuk Ringkas (-ing / KK3)</span>
+                                <p>• <strong>where / when / why</strong>: <em>The village <strong>where</strong> I was born...</em></p>
+                                <p>• <strong>to whom / with whom / without which</strong>: <em>without which we might have got lost.</em></p>
+                                <p>• <strong>Ringkas Aktif (-ing)</strong>: <em>The man <strong>talking</strong> to my father is Amir.</em></p>
+                                <p>• <strong>Ringkas Pasif (KK3)</strong>: <em>The goods <strong>made</strong> here have good quality.</em></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const s5 = document.getElementById('sec-b7-5');
+            if (s5 && !s5.dataset.rendered) {
+                s5.dataset.rendered = '1';
+                const expressions = [
+                    { cat: 'Sapaan', id: 'Halo, apa kabar? / Bagaimana kabarmu?', en: "Hello, how are you? / How's it going?" },
+                    { cat: 'Sapaan', id: 'Hai, apa yang terjadi? / Apa yang baru?', en: "Hi, what's up? / What's new with you?" },
+                    { cat: 'Terima Kasih', id: 'Terima kasih banyak / Saya menghargainya', en: 'Thanks a lot / I appreciate it' },
+                    { cat: 'Terima Kasih', id: 'Sama-sama / Tidak masalah', en: "You're welcome / No problem" },
+                    { cat: 'Permintaan Maaf', id: 'Maaf / Permisi / Saya meminta maaf', en: 'Sorry / Excuse me / I apologize / Pardon me' },
+                    { cat: 'Penutup', id: 'Sampai jumpa lagi / Hati-hati', en: 'See you later / Take care / Have a nice day' },
+                    { cat: 'Lainnya', id: 'Berapa harga ini? / Jam berapa sekarang?', en: 'How much is this? / What time is it?' },
+                    { cat: 'Lainnya', id: 'Saya tidak mengerti. / Bisakah Anda membantu saya?', en: "I don't understand. / Can you help me?" }
+                ];
+                s5.innerHTML = `
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">1. Beberapa Aturan Baku (5 Langkah Pengecekan Kalimat)</h3>
+                        <ol class="list-decimal list-inside space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                            <li><strong>LAMPAU atau TIDAK:</strong> Lampau mengubah is/am/are ➔ <em>was/were</em>, have/has ➔ <em>had</em>, KK1 ➔ <em>KK2</em> (tanya/negatif pakai <em>did</em>).</li>
+                            <li><strong>JAMAK atau TUNGGAL:</strong> Perhatikan <em>have/has</em>, <em>is/are</em>, <em>was/were</em>, serta <em>do/does</em> dan akhiran <em>-s/-es</em>.</li>
+                            <li><strong>Menggunakan KATA KERJA atau TIDAK:</strong> Jika tidak ada kata kerja, wajib ada <em>be/is/am/are/was/were</em>.</li>
+                            <li><strong>Menggunakan AKAN, SUDAH, SEDANG atau TIDAK.</strong></li>
+                            <li><strong>Kata kerjanya menggunakan DI- (Pasif) atau TIDAK.</strong></li>
+                        </ol>
+                        <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs space-y-1">
+                            <p class="font-bold text-amber-800 dark:text-amber-300">Aturan Emas Wajib Ingat:</p>
+                            <p>• <strong>Have/has/had</strong> (sudah) selalu diikuti <strong>KK-III</strong> • <strong>Do/does/did</strong> selalu diikuti <strong>KK-I</strong></p>
+                            <p>• <strong>Will, can, should, may, might</strong> selalu diikuti <strong>KK-I</strong> • <strong>To</strong> diikuti <strong>KK-I</strong></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">2. Menyatakan ADA (There)</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900">• <strong>Ada (tunggal/tak terhitung):</strong> <em>There is a book / little water.</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900">• <strong>Ada (jamak):</strong> <em>There are some books.</em> (Lampau: <em>There were...</em>)</div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900">• <strong>Akan / Sudah / Harus ada:</strong> <em>There will be / has been / should be...</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900">• <strong>Tidak ada:</strong> <em>There is no money.</em> • <em>Nothing</em> (tak ada apa-apa) • <em>Nobody</em> (tak seorang pun)</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-3">
+                        <h3 class="font-bold text-base text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-2">3. Ekspresi Umum Sehari-hari</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                            ${expressions.map(e => `
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700 flex justify-between items-center gap-2 text-xs">
+                                    <div>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300">${e.cat}</span>
+                                        <p class="font-medium text-slate-600 dark:text-slate-300 mt-1">${e.id}</p>
+                                        <p class="font-bold text-teal-700 dark:text-teal-400">${e.en}</p>
+                                    </div>
+                                    <button onclick="speakWord('${e.en.split('/')[0].replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-volume-high text-xs"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderBook7Hub() {
+            filterBook7Verbs();
+            filterBook7AdjAdv();
+            renderBook7StaticSections();
+        }
+
         function startMixedExam() {
             closeCombinedMode();
-            let combinedPool = [...bankSoalBook1, ...bankSoalBook2, ...bankSoalBook3, ...bankSoalBook4, ...bankSoalBook5];
+            let combinedPool = [...bankSoalBook1, ...bankSoalBook2, ...bankSoalBook3, ...bankSoalBook4, ...bankSoalBook5, ...bankSoalBook6, ...bankSoalBook7];
             combinedPool.sort(() => Math.random() - 0.5);
             activeQuizQuestions = combinedPool.slice(0, 20);
 
@@ -1956,7 +2646,7 @@
 
             document.getElementById('latihan-menu').classList.add('hidden');
             document.getElementById('quiz-container').classList.remove('hidden');
-            document.getElementById('quiz-topic-title').innerText = "📝 Ujian Gabungan 4 Modul";
+            document.getElementById('quiz-topic-title').innerText = "📝 Ujian Gabungan 7 Modul";
             renderQuestion();
         }
     </script>
