@@ -19,6 +19,85 @@
         let fcReviewCount = 0;
         let isCardFlipped = false;
 
+        
+        // --- VISUAL THEME & GAMIFIED ITEM HELPERS ---
+        let masteredWords = JSON.parse(localStorage.getItem('eng_pro_mastered_words') || '{}');
+
+        function toggleWordMastered(wordKey, btnEl) {
+            if (masteredWords[wordKey]) {
+                delete masteredWords[wordKey];
+            } else {
+                masteredWords[wordKey] = true;
+            }
+            localStorage.setItem('eng_pro_mastered_words', JSON.stringify(masteredWords));
+            if (btnEl) {
+                const isM = !!masteredWords[wordKey];
+                btnEl.className = isM
+                    ? "px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-emerald-500 text-white shadow-sm transition inline-flex items-center gap-1"
+                    : "px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-emerald-600 transition inline-flex items-center gap-1";
+                btnEl.innerHTML = isM ? '<i class="fa-solid fa-circle-check"></i> Hafal!' : '<i class="fa-regular fa-circle-check"></i> Tandai Hafal';
+            }
+        }
+
+        function buildMasteryButton(wordText) {
+            const key = String(wordText).toLowerCase().trim().replace(/[^a-z0-9]/g, '_');
+            const isM = !!masteredWords[key];
+            return `
+                <button onclick="event.stopPropagation(); toggleWordMastered('${key}', this)" class="${isM ? 'px-2.5 py-1 rounded-xl text-[11px] font-extrabold bg-emerald-500 text-white shadow-sm transition inline-flex items-center gap-1' : 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 hover:text-emerald-600 transition inline-flex items-center gap-1'}" title="Tandai kosakata ini sudah kamu kuasai">
+                    ${isM ? '<i class="fa-solid fa-circle-check"></i> Hafal!' : '<i class="fa-regular fa-circle-check"></i> Tandai Hafal'}
+                </button>
+            `;
+        }
+
+        const colorHexSwatches = {
+            "black": "#18181B", "white": "#FFFFFF", "scarlet": "#FF2400", "amber": "#FFBF00",
+            "amethyst": "#9966CC", "aquamarine": "#7FFFD4", "auburn": "#A52A2A", "azure": "#007FFF",
+            "beige": "#F5F5DC", "chartreuse": "#7FFF00", "emerald": "#50C878", "fuchsia": "#FF00FF",
+            "indigo": "#4B0082", "ivory": "#FFFFF0", "lavender": "#B57EDC", "maroon": "#800000",
+            "mauve": "#E0B0FF", "navy blue": "#000080", "turquoise": "#40E0D0", "vermilion": "#E34234"
+        };
+
+        const categoryVisualStyles = {
+            "Colors": { icon: "🎨", border: "border-l-4 border-l-pink-500", badge: "bg-pink-100 dark:bg-pink-950/70 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800/60" },
+            "Job Title": { icon: "💼", border: "border-l-4 border-l-sky-500", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
+            "Job": { icon: "👔", border: "border-l-4 border-l-sky-500", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
+            "Activity": { icon: "⚡", border: "border-l-4 border-l-amber-500", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Body": { icon: "🫀", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" },
+            "Appearance": { icon: "✨", border: "border-l-4 border-l-purple-500", badge: "bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60" },
+            "Diseases": { icon: "🩺", border: "border-l-4 border-l-red-500", badge: "bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800/60" },
+            "Accessories": { icon: "⌚", border: "border-l-4 border-l-indigo-500", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
+            "Bathroom": { icon: "🚿", border: "border-l-4 border-l-cyan-500", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
+            "Laundry": { icon: "🧺", border: "border-l-4 border-l-teal-500", badge: "bg-teal-100 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60" },
+            "Aquatic": { icon: "🏊", border: "border-l-4 border-l-blue-500", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
+            "Agility": { icon: "🏹", border: "border-l-4 border-l-emerald-500", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Extreme": { icon: "🪂", border: "border-l-4 border-l-orange-500", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
+            "Mountain": { icon: "🧗", border: "border-l-4 border-l-lime-600", badge: "bg-lime-100 dark:bg-lime-950/70 text-lime-700 dark:text-lime-300 border border-lime-200 dark:border-lime-800/60" },
+            "People": { icon: "🏅", border: "border-l-4 border-l-yellow-500", badge: "bg-yellow-100 dark:bg-yellow-950/70 text-yellow-800 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800/60" },
+            "Medical": { icon: "💉", border: "border-l-4 border-l-emerald-500", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Specialist": { icon: "👨‍⚕️", border: "border-l-4 border-l-cyan-500", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
+            "Routine": { icon: "⏰", border: "border-l-4 border-l-amber-500", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Dreams": { icon: "🌟", border: "border-l-4 border-l-violet-500", badge: "bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800/60" },
+            "Academic": { icon: "🎓", border: "border-l-4 border-l-blue-500", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
+            "Idiom": { icon: "💬", border: "border-l-4 border-l-fuchsia-500", badge: "bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-800/60" },
+            "Business Idiom": { icon: "🚀", border: "border-l-4 border-l-fuchsia-500", badge: "bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-800/60" },
+            "Home": { icon: "🏠", border: "border-l-4 border-l-amber-600", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Bedroom": { icon: "🛏️", border: "border-l-4 border-l-indigo-500", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
+            "Kitchen": { icon: "🍳", border: "border-l-4 border-l-orange-500", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
+            "School": { icon: "🎒", border: "border-l-4 border-l-emerald-500", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Office": { icon: "🗂️", border: "border-l-4 border-l-sky-500", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
+            "Banking": { icon: "🏦", border: "border-l-4 border-l-emerald-600", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Market": { icon: "🛒", border: "border-l-4 border-l-lime-600", badge: "bg-lime-100 dark:bg-lime-950/70 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-800/60" },
+            "TV & Film": { icon: "🎬", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" },
+            "Feelings": { icon: "💛", border: "border-l-4 border-l-amber-500", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Travel": { icon: "✈️", border: "border-l-4 border-l-cyan-500", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
+            "Hotel": { icon: "🛎️", border: "border-l-4 border-l-purple-500", badge: "bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60" },
+            "Sky & Weather": { icon: "⛈️", border: "border-l-4 border-l-blue-500", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
+            "Weather": { icon: "☀️", border: "border-l-4 border-l-orange-500", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
+            "Space": { icon: "🚀", border: "border-l-4 border-l-indigo-500", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
+            "Zoo Idiom": { icon: "🦁", border: "border-l-4 border-l-amber-600", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Restaurant": { icon: "🍽️", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" }
+        };
+
         let speechAccent = localStorage.getItem('eng_pro_accent') || 'en-US';
         let speechRate = parseFloat(localStorage.getItem('eng_pro_rate') || '0.9');
 
@@ -46,14 +125,14 @@
             const safeWord = String(wordText).split('/')[0].split('(')[0].trim().replace(/'/g, "\\'");
             return `
                 <div class="inline-flex items-center gap-1.5 flex-wrap">
-                    <span class="ipa-badge" title="How to Pronounce (IPA)">
-                        <i class="fa-solid fa-ear-listen text-[10px] text-brand-500"></i> ${ipa}
+                    <span class="ipa-badge" title="Simbol Cara Baca Fonetik (IPA)">
+                        <i class="fa-solid fa-wave-square text-[10px] text-emerald-500"></i> ${ipa}
                     </span>
-                    <button onclick="event.stopPropagation(); speakWord('${safeWord}')" class="w-7 h-7 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 hover:bg-brand-600 hover:text-white transition inline-flex items-center justify-center shrink-0" title="Dengarkan Pengucapan (${speechAccent})">
-                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    <button onclick="event.stopPropagation(); speakWord('${safeWord}')" class="btn-3d w-7 h-7 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white shadow-sm transition inline-flex items-center justify-center shrink-0" title="Dengarkan Suara (${speechAccent})">
+                        <i class="fa-solid fa-volume-high text-[11px]"></i>
                     </button>
-                    <button onclick="event.stopPropagation(); speakWord('${safeWord}', 0.6)" class="px-1.5 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-500 hover:text-white transition inline-flex items-center justify-center text-[10px] font-bold shrink-0" title="Dengarkan Pelan (Slow Motion)">
-                        🐢
+                    <button onclick="event.stopPropagation(); speakWord('${safeWord}', 0.6)" class="btn-3d px-2 h-7 rounded-xl bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-500 hover:text-white transition inline-flex items-center justify-center text-[10px] font-extrabold shrink-0" title="Dengarkan Mode Lambat (0.6x)">
+                        🐢 Pelan
                     </button>
                 </div>
             `;
@@ -878,7 +957,7 @@
                 const cleanWord = item.word.split('/')[0].trim();
                 const rInfo = (typeof readingWordIdMap !== 'undefined' && readingWordIdMap[item.word]) ? readingWordIdMap[item.word] : null;
                 container.innerHTML += `
-                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2.5 hover:border-brand-400 transition">
+                    <div class="vocab-item-card border-l-4 border-l-emerald-500 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex justify-between items-start gap-2">
                             <div class="space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -928,7 +1007,7 @@
             data.forEach(item => {
                 const idDef = (typeof academicWordIdMap !== 'undefined' && academicWordIdMap[item.num]) ? academicWordIdMap[item.num] : '';
                 container.innerHTML += `
-                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2.5 hover:border-amber-400 transition">
+                    <div class="vocab-item-card border-l-4 border-l-amber-500 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex justify-between items-start gap-2">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs font-bold text-slate-400">#${item.num}</span>
@@ -970,7 +1049,7 @@
 
             data.forEach(item => {
                 container.innerHTML += `
-                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2.5 hover:border-brand-400 transition">
+                    <div class="vocab-item-card border-l-4 border-l-emerald-500 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex justify-between items-center">
                             <h6 class="font-extrabold text-sm text-brand-600 dark:text-brand-400">${item.verb}</h6>
                             ${buildPronounceBadge(item.verb)}
@@ -1798,20 +1877,30 @@
                             </a>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                            ${matchedItems.map(item => `
-                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex flex-col justify-between gap-2 hover:border-rose-400 transition">
-                                    <div class="flex justify-between items-start gap-2">
-                                        <span class="font-extrabold text-sm text-slate-900 dark:text-white">${item.vocab}</span>
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100/80 dark:bg-rose-950 text-rose-700 dark:text-rose-300">${item.cat}</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                            ${matchedItems.map(item => {
+                                const style = categoryVisualStyles[item.cat] || { icon: "📌", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300" };
+                                const swatchHex = colorHexSwatches[item.vocab.toLowerCase()];
+                                const swatchHtml = swatchHex ? `<span class="color-swatch-dot" style="background-color: ${swatchHex};" title="Preview Warna ${item.vocab}"></span>` : `<span class="text-base leading-none">${style.icon}</span>`;
+                                return `
+                                <div class="vocab-item-card ${style.border} rounded-2xl p-4 flex flex-col justify-between gap-3">
+                                    <div class="space-y-1.5">
+                                        <div class="flex justify-between items-start gap-2">
+                                            <div class="flex items-center gap-2">
+                                                ${swatchHtml}
+                                                <span class="font-black text-base text-slate-900 dark:text-white tracking-tight">${item.vocab}</span>
+                                            </div>
+                                            <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${style.badge}">${item.cat}</span>
+                                        </div>
+                                        <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 pl-1">🇮🇩 ${item.meaning}</p>
                                     </div>
-                                    <p class="text-xs font-medium text-slate-600 dark:text-slate-300">${item.meaning}</p>
-                                    <div class="pt-1.5 border-t border-slate-200/50 dark:border-slate-700/50 flex items-center justify-between gap-1 flex-wrap">
-                                        <span class="text-[10px] text-slate-400 font-semibold">Pronounce:</span>
+                                    <div class="pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-1.5 flex-wrap">
                                         ${buildPronounceBadge(item.vocab, item.ipa)}
+                                        ${buildMasteryButton(item.vocab)}
                                     </div>
                                 </div>
-                            `).join('')}
+                                `;
+                            }).join('')}
                         </div>
 
                         ${matchedExp.length > 0 ? `
@@ -1887,24 +1976,39 @@
 
             if (countEl) countEl.innerText = `Menampilkan ${filtered.length} entri kamus utama`;
 
-            container.innerHTML = filtered.map(item => `
-                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3 hover:border-indigo-400 transition">
+            container.innerHTML = filtered.map(item => {
+                const isVerb = item.pos.includes('kkt') || item.pos.includes('kki');
+                const isAdj = item.pos.includes('ks');
+                const borderAccent = isVerb ? 'border-l-4 border-l-sky-500' : isAdj ? 'border-l-4 border-l-amber-500' : 'border-l-4 border-l-emerald-500';
+                const posPill = isVerb
+                    ? 'bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
+                    : isAdj
+                    ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
+                    : 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+                return `
+                <div class="vocab-item-card ${borderAccent} rounded-2xl p-4 flex flex-col justify-between gap-3">
                     <div class="space-y-2">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <div class="flex items-center gap-2">
-                                <h5 class="font-black text-base text-slate-900 dark:text-white">${item.word}</h5>
-                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${item.pos}</span>
+                                <h5 class="font-black text-base md:text-lg text-slate-900 dark:text-white tracking-tight">${item.word}</h5>
+                                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full ${posPill}">${item.pos}</span>
                             </div>
                             ${buildPronounceBadge(item.word, item.ipa)}
                         </div>
-                        <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${item.def}</p>
+                        <p class="text-xs md:text-sm text-slate-800 dark:text-slate-100 leading-relaxed font-semibold">🇮🇩 ${item.def}</p>
                     </div>
-                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60 flex justify-between items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 italic">
-                        <span>"${item.sample}"</span>
-                        <button onclick="speakWord('${item.sample.replace(/'/g, "\\'")}')" class="text-indigo-500 hover:text-indigo-700 shrink-0" title="Dengarkan Contoh Kalimat">
-                            <i class="fa-solid fa-volume-high"></i>
-                        </button>
+                    <div class="space-y-2">
+                        <div class="p-3 rounded-xl bg-amber-50/60 dark:bg-slate-800/90 border border-amber-200/60 dark:border-slate-700 flex justify-between items-center gap-2 text-xs text-slate-700 dark:text-slate-300 italic">
+                            <span>💬 "${item.sample}"</span>
+                            <button onclick="speakWord('${item.sample.replace(/'/g, "\'")}')" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500 hover:text-white transition flex items-center justify-center shrink-0 shadow-sm" title="Dengarkan Contoh Kalimat">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="flex justify-end">
+                            ${buildMasteryButton(item.word)}
+                        </div>
                     </div>
                 </div>
-            `).join('');
+                `;
+            }).join('');
         }
