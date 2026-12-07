@@ -1,63 +1,140 @@
-body { font-family: 'Nunito', 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
-        .font-mono, code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-        .btn-3d {
-            position: relative;
-            user-select: none;
-            border-bottom-width: 4px;
-            transition: transform 75ms ease, border-bottom-width 75ms ease, background-color 150ms ease;
-        }
-        .btn-3d:active:not(:disabled) {
-            transform: translateY(3px);
-            border-bottom-width: 1px;
-        }
-        .card-3d {
-            border-width: 2px;
-            border-bottom-width: 4px;
-            transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
-        }
-        .card-3d:hover {
-            transform: translateY(-2px);
-        }
-        .dark body, body.dark-bg {
-            background-color: #020617;
-        }
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-6px); }
-            40%, 80% { transform: translateX(6px); }
-        }
-        .animate-shake {
-            animation: shake 0.3s ease-in-out;
-        }
-        /* Custom thin scrollbar */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(156, 163, 175, 0.4);
-            border-radius: 9999px;
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
+/* css/styles.css — Clean Editorial & Responsive Multi-Device Styling */
+:root {
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Nunito', 'Inter', sans-serif;
+}
+
+.font-mono, code, pre, .ipa-badge {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Tactile Button & Card Micro-interactions */
+.btn-3d {
+    position: relative;
+    user-select: none;
+    border-bottom-width: 3px;
+    transition: transform 80ms cubic-bezier(0.4, 0, 0.2, 1), border-bottom-width 80ms ease, background-color 150ms ease;
+}
+
+.btn-3d:active:not(:disabled) {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+}
+
+.card-3d {
+    border-width: 1.5px;
+    border-bottom-width: 3px;
+    transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1), border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.card-3d:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+}
+
+.dark .card-3d:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+.dark body, body.dark-bg {
+    background-color: #090d16;
+}
+
+/* Pronunciation IPA Badge */
+.ipa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    background-color: #f1f5f9;
+    color: #475569;
+    border: 1px solid #e2e8f0;
+}
+
+.dark .ipa-badge {
+    background-color: #1e293b;
+    color: #94a3b8;
+    border-color: #334155;
+}
+
+/* Shake Animation for Input Validation */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.animate-shake {
+    animation: shake 0.28s ease-in-out;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.45);
+    border-radius: 9999px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* 3D Flashcard Flip Cross-Browser Fix */
+.perspective-1000 {
+    perspective: 1200px;
+}
+
+.transform-style-3d {
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+}
+
+.backface-hidden {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+    transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
+}
+
+/* Mobile Bottom Nav Safe Area */
+.mobile-bottom-nav {
+    padding-bottom: var(--safe-bottom);
+}
+
+/* Responsive Table Adjustments for Small Screens */
+@media (max-width: 640px) {
+    .responsive-table th, .responsive-table td {
+        padding: 0.5rem 0.6rem;
+        font-size: 0.72rem;
+    }
+}
