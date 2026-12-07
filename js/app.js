@@ -64,6 +64,26 @@
         }
 
         // --- NAVIGATION ---
+
+        function updateSidebarActive(activeKey) {
+            document.querySelectorAll('.side-nav-item').forEach(el => {
+                if (el.id === 'side-nav-' + activeKey) {
+                    el.className = "side-nav-item flex w-full items-center gap-2.5 rounded-2xl border-2 border-brand-500/30 bg-brand-50 dark:bg-brand-950/50 px-3.5 py-2.5 text-xs font-extrabold tracking-wide text-brand-700 dark:text-brand-300 transition text-left";
+                } else if (el.id === 'side-nav-home' || el.id === 'side-nav-exam') {
+                    el.className = "side-nav-item flex w-full items-center gap-3 rounded-2xl border-2 border-transparent px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition";
+                } else {
+                    el.className = "side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left";
+                }
+            });
+            document.querySelectorAll('.mob-nav-item').forEach(el => {
+                if (el.id === 'mob-nav-' + activeKey) {
+                    el.className = "mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400";
+                } else {
+                    el.className = "mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400";
+                }
+            });
+        }
+
         function selectBook(bookNum) {
             currentBook = bookNum;
             document.getElementById('view-home').classList.add('hidden');
@@ -153,7 +173,7 @@
             });
 
             if (tabName === 'dashboard') updateDashboardUI();
-            else if (tabName === 'flashcard') initFlashcards('all');
+            else if (tabName === 'flashcard') filterFlashcards('book' + currentBook);
             else if (tabName === 'materi' && currentBook === 5) renderIeltsHub();
             else if (tabName === 'materi' && currentBook === 6) renderBook6Hub();
             else if (tabName === 'materi' && currentBook === 7) renderBook7Hub();
@@ -427,7 +447,8 @@
             }
 
             const q = activeQuizQuestions[currentQuizIndex];
-            const isCorrect = inputVal.toLowerCase() === q.answer.toLowerCase();
+            const norm = s => s.toLowerCase().replace(/\s+/g, " ").trim();
+            const isCorrect = norm(inputVal) === norm(q.answer);
             if (isCorrect) correctCount++;
             else { wrongCount++; wrongQuestionsQueue.push(q); }
 
@@ -1249,8 +1270,20 @@
             filterBook7Verbs();
         }
 
+        function clearBook7VerbSearch() {
+            const inp = document.getElementById('b7-verb-search');
+            if (inp) { inp.value = ''; inp.focus(); }
+            filterBook7Verbs();
+        }
+        function clearBook7AdjAdvSearch() {
+            const inp = document.getElementById('b7-adjadv-search');
+            if (inp) { inp.value = ''; inp.focus(); }
+            filterBook7AdjAdv();
+        }
         function filterBook7Verbs() {
             const q = (document.getElementById('b7-verb-search')?.value || '').toLowerCase().trim();
+            const clr = document.getElementById('b7-verb-clear');
+            if (clr) { if (q.length > 0) clr.classList.remove('hidden'); else clr.classList.add('hidden'); }
             const tbody = document.getElementById('b7-verbs-tbody');
             const status = document.getElementById('b7-verb-status');
             const badge = document.getElementById('badge-b7-verbs');
@@ -1303,6 +1336,8 @@
 
         function filterBook7AdjAdv() {
             const q = (document.getElementById('b7-adjadv-search')?.value || '').toLowerCase().trim();
+            const clr = document.getElementById('b7-adjadv-clear');
+            if (clr) { if (q.length > 0) clr.classList.remove('hidden'); else clr.classList.add('hidden'); }
             const grid = document.getElementById('b7-adjadv-grid');
             const status = document.getElementById('b7-adjadv-status');
             const badge = document.getElementById('badge-b7-adjadv');

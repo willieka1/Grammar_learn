@@ -31,7 +31,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 lg:pl-[256px]">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen overflow-x-hidden transition-colors duration-200 lg:pl-[256px]">
 
     <!-- Desktop Left Sidebar (Duolingo AppShell) -->
     <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col justify-between border-r-2 border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 lg:flex">
@@ -46,20 +46,35 @@
                 </div>
             </button>
 
-            <button onclick="goHome()" id="side-nav-home" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-brand-500/30 bg-brand-50 dark:bg-brand-950/50 px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-brand-700 dark:text-brand-300 transition">
-                <span class="text-lg">🏠</span> Beranda (7 Modul)
+            <button onclick="goHome()" id="side-nav-home" class="side-nav-item flex w-full items-center gap-3 rounded-2xl border-2 border-brand-500/30 bg-brand-50 dark:bg-brand-950/50 px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-brand-700 dark:text-brand-300 transition">
+                <span class="text-base">🏠</span> Beranda (7 Modul)
             </button>
-            <button onclick="selectBook(5)" id="side-nav-5" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
-                <span class="text-lg">🎯</span> IELTS Vocab
-            </button>
-            <button onclick="selectBook(6)" id="side-nav-6" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
-                <span class="text-lg">🩵</span> Metode Carakita
-            </button>
-            <button onclick="selectBook(7)" id="side-nav-7" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
-                <span class="text-lg">📖</span> Daftar Kata EC
-            </button>
-            <button onclick="openCombinedMode()" id="side-nav-exam" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
-                <span class="text-lg">📝</span> Ujian Campuran
+            <div class="pt-2 pb-1 px-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Daftar Modul</div>
+            <div class="space-y-1 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
+                <button onclick="selectBook(1)" id="side-nav-1" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>📗</span> <span class="truncate">1. Brief Grammar</span>
+                </button>
+                <button onclick="selectBook(2)" id="side-nav-2" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>📘</span> <span class="truncate">2. Sentence Patterns</span>
+                </button>
+                <button onclick="selectBook(3)" id="side-nav-3" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>📙</span> <span class="truncate">3. Basic Grammar</span>
+                </button>
+                <button onclick="selectBook(4)" id="side-nav-4" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>📕</span> <span class="truncate">4. Grammar in Use</span>
+                </button>
+                <button onclick="selectBook(5)" id="side-nav-5" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>🎯</span> <span class="truncate">5. IELTS Vocab</span>
+                </button>
+                <button onclick="selectBook(6)" id="side-nav-6" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>🩵</span> <span class="truncate">6. Metode Carakita</span>
+                </button>
+                <button onclick="selectBook(7)" id="side-nav-7" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>📖</span> <span class="truncate">7. Daftar Kata EC</span>
+                </button>
+            </div>
+            <button onclick="openCombinedMode()" id="side-nav-exam" class="side-nav-item flex w-full items-center gap-3 rounded-2xl border-2 border-transparent px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition mt-2">
+                <span class="text-base">📝</span> Ujian Campuran
             </button>
         </div>
 
@@ -73,23 +88,23 @@
 
     <!-- Mobile Bottom Tab Bar (Duolingo AppShell) -->
     <nav class="fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
-        <button onclick="goHome()" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">
+        <button onclick="goHome()" id="mob-nav-home" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">
             <span class="text-lg">🏠</span>
             <span>Beranda</span>
         </button>
-        <button onclick="selectBook(5)" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+        <button onclick="selectBook(5)" id="mob-nav-5" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
             <span class="text-lg">🎯</span>
             <span>IELTS</span>
         </button>
-        <button onclick="selectBook(6)" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+        <button onclick="selectBook(6)" id="mob-nav-6" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
             <span class="text-lg">🩵</span>
             <span>Carakita</span>
         </button>
-        <button onclick="selectBook(7)" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+        <button onclick="selectBook(7)" id="mob-nav-7" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
             <span class="text-lg">📖</span>
             <span>Kamus</span>
         </button>
-        <button onclick="openCombinedMode()" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+        <button onclick="openCombinedMode()" id="mob-nav-exam" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
             <span class="text-lg">📝</span>
             <span>Ujian</span>
         </button>
@@ -383,7 +398,7 @@
                     <!-- Input Container (Text) -->
                     <div id="quiz-input-container" class="hidden space-y-3">
                         <div>
-                            <input type="text" id="quiz-text-answer" oninput="clearTextError()" placeholder="Ketik jawabanmu di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <input type="text" id="quiz-text-answer" oninput="clearTextError()" onkeydown="if(event.key==='Enter') submitTextAnswer()" placeholder="Ketik jawabanmu di sini..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                             <p id="quiz-input-error" class="text-xs text-rose-500 mt-1 hidden"></p>
                         </div>
                         <button onclick="submitTextAnswer()" class="w-full min-h-[44px] bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-4 rounded-xl transition text-sm shadow-sm">
@@ -997,7 +1012,8 @@
                         <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
                             <div class="relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="text" id="b7-verb-search" oninput="filterBook7Verbs()" placeholder="Cari kata kerja Indonesia atau Inggris (misal: makan, eat, ate, go, tulis)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <input type="text" id="b7-verb-search" oninput="filterBook7Verbs()" placeholder="Cari kata kerja Indonesia atau Inggris (misal: makan, eat, ate, go, tulis)..." class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <button onclick="clearBook7VerbSearch()" id="b7-verb-clear" class="hidden absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" title="Hapus pencarian"><i class="fa-solid fa-circle-xmark"></i></button>
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                                 <div class="flex flex-wrap gap-1.5">
@@ -1031,7 +1047,8 @@
                         <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
                             <div class="relative">
                                 <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
-                                <input type="text" id="b7-adjadv-search" oninput="filterBook7AdjAdv()" placeholder="Cari kata sifat atau keterangan (misal: rajin, diligent, kemarin, yesterday)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <input type="text" id="b7-adjadv-search" oninput="filterBook7AdjAdv()" placeholder="Cari kata sifat atau keterangan (misal: rajin, diligent, kemarin, yesterday)..." class="w-full pl-11 pr-10 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                <button onclick="clearBook7AdjAdvSearch()" id="b7-adjadv-clear" class="hidden absolute right-3.5 top-3 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition" title="Hapus pencarian"><i class="fa-solid fa-circle-xmark"></i></button>
                             </div>
                             <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                                 <div class="flex flex-wrap gap-1.5">
