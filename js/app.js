@@ -19,6 +19,47 @@
         let fcReviewCount = 0;
         let isCardFlipped = false;
 
+        let speechAccent = localStorage.getItem('eng_pro_accent') || 'en-US';
+        let speechRate = parseFloat(localStorage.getItem('eng_pro_rate') || '0.9');
+
+        function setSpeechAccent(lang) {
+            speechAccent = lang;
+            localStorage.setItem('eng_pro_accent', lang);
+            document.querySelectorAll('.accent-toggle-btn').forEach(btn => {
+                if (btn.dataset.lang === lang) {
+                    btn.className = "accent-toggle-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-sm transition";
+                } else {
+                    btn.className = "accent-toggle-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition";
+                }
+            });
+        }
+
+        function toggleSpeechSpeed() {
+            speechRate = (speechRate === 0.9) ? 0.65 : 0.9;
+            localStorage.setItem('eng_pro_rate', String(speechRate));
+            const lbl = document.getElementById('speech-speed-label');
+            if (lbl) lbl.innerText = speechRate === 0.65 ? '🐢 Lambat (0.65x)' : '⚡ Normal (0.9x)';
+        }
+
+        function buildPronounceBadge(wordText, explicitIpa = null) {
+            const ipa = explicitIpa || (typeof getHowToPronounce === 'function' ? getHowToPronounce(wordText) : '/-/');
+            const safeWord = String(wordText).split('/')[0].split('(')[0].trim().replace(/'/g, "\\'");
+            return `
+                <div class="inline-flex items-center gap-1.5 flex-wrap">
+                    <span class="ipa-badge" title="How to Pronounce (IPA)">
+                        <i class="fa-solid fa-ear-listen text-[10px] text-brand-500"></i> ${ipa}
+                    </span>
+                    <button onclick="event.stopPropagation(); speakWord('${safeWord}')" class="w-7 h-7 rounded-lg bg-brand-50 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400 hover:bg-brand-600 hover:text-white transition inline-flex items-center justify-center shrink-0" title="Dengarkan Pengucapan (${speechAccent})">
+                        <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                    <button onclick="event.stopPropagation(); speakWord('${safeWord}', 0.6)" class="px-1.5 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-500 hover:text-white transition inline-flex items-center justify-center text-[10px] font-bold shrink-0" title="Dengarkan Pelan (Slow Motion)">
+                        🐢
+                    </button>
+                </div>
+            `;
+        }
+
+
         // --- INITIALIZATION ---
         window.onload = function() {
             loadUserData();
@@ -93,7 +134,8 @@
             const subEl = document.getElementById('app-subtitle');
             const badgeEl = document.getElementById('active-book-badge');
 
-            for (let i = 1; i <= 7; i++) {
+            updateSidebarActive(String(bookNum));
+            for (let i = 1; i <= 9; i++) {
                 const mc = document.getElementById(`materi-container-book${i}`);
                 if (mc) mc.classList.add('hidden');
             }
@@ -143,6 +185,20 @@
                 badgeEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300";
                 document.getElementById('materi-container-book7').classList.remove('hidden');
                 renderBook7Hub();
+            } else if (bookNum === 8) {
+                titleEl.innerText = "Daily Vocabulary (Kelas Bahasa Pare)";
+                subEl.innerText = "Modul 8 (24 Topik Kosakata Harian, How to Pronounce IPA, Expressions & Games)";
+                badgeEl.innerText = "🗣️ Modul 8 (Daily Vocab)";
+                badgeEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300";
+                document.getElementById('materi-container-book8').classList.remove('hidden');
+                renderBook8Hub();
+            } else if (bookNum === 9) {
+                titleEl.innerText = "Kamus Inggris-Indonesia Lengkap";
+                subEl.innerText = "Modul 9 (Kamus Komprehensif + Kelas Kata, How to Pronounce IPA & Contoh)";
+                badgeEl.innerText = "📚 Modul 9 (Kamus A-Z)";
+                badgeEl.className = "text-xs font-bold px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300";
+                document.getElementById('materi-container-book9').classList.remove('hidden');
+                renderBook9Hub();
             }
 
             switchTab('dashboard');
@@ -150,10 +206,11 @@
         }
 
         function goHome() {
+            updateSidebarActive('home');
             document.getElementById('view-workspace').classList.add('hidden');
             document.getElementById('view-home').classList.remove('hidden');
-            document.getElementById('app-title').innerText = "English Grammar Pro";
-            document.getElementById('app-subtitle').innerText = "Pilih Modul Pembelajaran (7 Modul)";
+            document.getElementById('app-title').innerText = "English Grammar & Vocab Studio";
+            document.getElementById('app-subtitle').innerText = "Kurikulum 9 Modul Terpadu + How to Pronounce (IPA & Audio)";
             quitQuiz();
         }
 
@@ -177,6 +234,8 @@
             else if (tabName === 'materi' && currentBook === 5) renderIeltsHub();
             else if (tabName === 'materi' && currentBook === 6) renderBook6Hub();
             else if (tabName === 'materi' && currentBook === 7) renderBook7Hub();
+            else if (tabName === 'materi' && currentBook === 8) renderBook8Hub();
+            else if (tabName === 'materi' && currentBook === 9) renderBook9Hub();
         }
 
         // --- DASHBOARD LOGIC ---
@@ -256,6 +315,17 @@
                     {id: "b7_t4", name: "Penggabungan Modal & Kalimat"},
                     {id: "b7_t5", name: "Aturan Baku, 'There' & Ekspresi Umum"}
                 ];
+            } else if (currentBook === 8) {
+                activePool = [
+                    {id: "b8_t1", name: "Colors, Body & Health (Daily Vocab)"},
+                    {id: "b8_t2", name: "Home, Bathroom, Sports & Routine"},
+                    {id: "b8_t3", name: "Office, Banking, Travel & Idioms"}
+                ];
+            } else if (currentBook === 9) {
+                activePool = [
+                    {id: "b9_t1", name: "Kata Kerja & Kata Sifat Kamus (A–C)"},
+                    {id: "b9_t2", name: "Kosakata Akademik & Hukum Kamus"}
+                ];
             }
 
             activePool.forEach(top => {
@@ -331,6 +401,17 @@
                     {id: "b7_t4", name: "4. Penggabungan Modal & Kalimat", desc: "Be able to, have to, relative pronouns (who/whom/whose/which)."},
                     {id: "b7_t5", name: "5. Aturan Baku, 'There' & Ekspresi", desc: "5 langkah cek kalimat, There is/are & ungkapan sehari-hari."}
                 ];
+            } else if (currentBook === 8) {
+                topics = [
+                    {id: "b8_t1", name: "1. Colors, Body & Health (Daily Vocab)", desc: "Kosakata warna, anatomi tubuh, penyakit & cara pengucapan IPA."},
+                    {id: "b8_t2", name: "2. Home, Bathroom, Sports & Routine", desc: "Peralatan rumah, kamar mandi, olahraga & jam UK/US."},
+                    {id: "b8_t3", name: "3. Office, Banking, Travel & Idioms", desc: "Ungkapan bisnis, perbankan, wisata & idiom harian."}
+                ];
+            } else if (currentBook === 9) {
+                topics = [
+                    {id: "b9_t1", name: "1. Kata Kerja & Kata Sifat Kamus (A–C)", desc: "Uji penguasaan entri kamus Inggris-Indonesia beserta pelafalan IPA."},
+                    {id: "b9_t2", name: "2. Kosakata Akademik & Hukum Kamus", desc: "Kata kerja formal dan istilah lanjutan dalam kamus."}
+                ];
             }
 
             topics.forEach(t => {
@@ -360,6 +441,8 @@
             else if (currentBook === 5) pool = bankSoalBook5;
             else if (currentBook === 6) pool = bankSoalBook6;
             else if (currentBook === 7) pool = bankSoalBook7;
+            else if (currentBook === 8) pool = bankSoalBook8;
+            else if (currentBook === 9) pool = bankSoalBook9;
 
             activeQuizQuestions = pool.filter(q => q.topicId === topicId);
 
@@ -590,14 +673,18 @@
             }
         }
 
-        function speakWord(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US';
-                utterance.rate = 0.9;
-                window.speechSynthesis.speak(utterance);
-            }
+        function speakWord(text, customRate = null) {
+            if (!('speechSynthesis' in window) || !text) return;
+            window.speechSynthesis.cancel();
+            const cleanText = String(text).replace(/[/[\]]/g, '').trim();
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            utterance.lang = speechAccent;
+            utterance.rate = customRate || speechRate;
+            const voices = window.speechSynthesis.getVoices();
+            const preferredVoice = voices.find(v => v.lang.replace('_', '-') === speechAccent) ||
+                                   voices.find(v => v.lang.startsWith('en'));
+            if (preferredVoice) utterance.voice = preferredVoice;
+            window.speechSynthesis.speak(utterance);
         }
 
         
@@ -668,9 +755,7 @@
                                 <h5 class="text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight">${item.word}</h5>
                                 <span class="text-xs font-bold px-2 py-0.5 rounded-md uppercase ${posBadge}">${item.pos}</span>
                             </div>
-                            <button onclick="speakWord('${cleanWord}')" class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-950/40 text-amber-600 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-900 transition flex items-center justify-center shrink-0" title="Dengarkan pengucapan natif">
-                                <i class="fa-solid fa-volume-high text-xs"></i>
-                            </button>
+                            ${buildPronounceBadge(cleanWord)}
                         </div>
 
                         <!-- 3-Tier CEFR Ladder -->
@@ -743,11 +828,9 @@
                 container.innerHTML += `
                     <div class="bg-white dark:bg-slate-800 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2 hover:border-brand-400 transition">
                         <div class="flex justify-between items-start">
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-extrabold text-sm text-slate-900 dark:text-white">${item.word}</span>
-                                <button onclick="speakWord('${cleanWord}')" class="text-slate-400 hover:text-amber-500 text-xs transition" title="Dengarkan pengucapan">
-                                    <i class="fa-solid fa-volume-high"></i>
-                                </button>
+                            <div class="space-y-1">
+                                <span class="font-extrabold text-sm text-slate-900 dark:text-white block">${item.word}</span>
+                                ${buildPronounceBadge(cleanWord)}
                             </div>
                             <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 uppercase">${item.category}</span>
                         </div>
@@ -794,9 +877,7 @@
                                 <h6 class="font-extrabold text-sm text-slate-900 dark:text-white">${item.word}</h6>
                                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 uppercase">${item.pos}</span>
                             </div>
-                            <button onclick="speakWord('${item.word}')" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-600 transition flex items-center justify-center shrink-0" title="Dengarkan pengucapan">
-                                <i class="fa-solid fa-volume-high text-xs"></i>
-                            </button>
+                            ${buildPronounceBadge(item.word)}
                         </div>
                         <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${item.def}</p>
                         <div class="p-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 italic">
@@ -831,9 +912,7 @@
                     <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2.5 hover:border-brand-400 transition">
                         <div class="flex justify-between items-center">
                             <h6 class="font-extrabold text-sm text-brand-600 dark:text-brand-400">${item.verb}</h6>
-                            <button onclick="speakWord('${item.verb}')" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-brand-600 transition flex items-center justify-center shrink-0" title="Dengarkan pengucapan">
-                                <i class="fa-solid fa-volume-high text-xs"></i>
-                            </button>
+                            ${buildPronounceBadge(item.verb)}
                         </div>
                         <p class="text-xs font-semibold text-slate-700 dark:text-slate-200">${item.meaning}</p>
                         <div class="p-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 italic">
@@ -966,6 +1045,8 @@
             else if (filter === 'book5') activeFlashcards = flashcardData.filter(f => f.book === 5);
             else if (filter === 'book6') activeFlashcards = flashcardData.filter(f => f.book === 6);
             else if (filter === 'book7') activeFlashcards = flashcardData.filter(f => f.book === 7);
+            else if (filter === 'book8') activeFlashcards = flashcardData.filter(f => f.book === 8);
+            else if (filter === 'book9') activeFlashcards = flashcardData.filter(f => f.book === 9);
 
             currentFCIndex = 0;
             fcMasteredCount = 0;
@@ -986,7 +1067,9 @@
                 'book4': 'fc-filter-b4',
                 'book5': 'fc-filter-b5',
                 'book6': 'fc-filter-b6',
-                'book7': 'fc-filter-b7' 
+                'book7': 'fc-filter-b7',
+                'book8': 'fc-filter-b8',
+                'book9': 'fc-filter-b9' 
             };
             Object.keys(filterMap).forEach(k => {
                 const btn = document.getElementById(filterMap[k]);
@@ -1067,7 +1150,7 @@
 
         function renderCombinedTopics(type) {
             // Update filter button styling
-            const filterTypes = ['all', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7'];
+            const filterTypes = ['all', 'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b9'];
             filterTypes.forEach(t => {
                 const btn = document.getElementById(`cmb-filter-${t}`);
                 if (btn) {
@@ -1116,6 +1199,12 @@
             if (type === 'all' || type === 'b7') {
                 topics.push({book: 7, name: "474 Kata Kerja (KK1-KK3) & 467 Sifat/Keterangan", badge: "📖 Modul 7"});
                 topics.push({book: 7, name: "Kata Ganti, Depan, Angka, Aturan & Ekspresi", badge: "📖 Modul 7"});
+            }
+            if (type === 'all' || type === 'b8') {
+                topics.push({book: 8, name: "Daily Vocabulary Kelas Bahasa (24 Topik + How to Pronounce)", badge: "🗣️ Modul 8"});
+            }
+            if (type === 'all' || type === 'b9') {
+                topics.push({book: 9, name: "Kamus Inggris-Indonesia Lengkap + IPA Pronunciation", badge: "📚 Modul 9"});
             }
 
             topics.forEach(tp => {
@@ -1313,9 +1402,7 @@
                         <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v2}</td>
                         <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-rose-700 dark:text-rose-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v3}</td>
                         <td class="py-2.5 px-3 text-center">
-                            <button onclick="speakWord('${speakTxt.replace(/'/g, "\\'")}')" class="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950/50 text-teal-600 dark:text-teal-400 hover:bg-teal-100 inline-flex items-center justify-center" title="Dengarkan KK1, KK2, KK3">
-                                <i class="fa-solid fa-volume-high text-[11px]"></i>
-                            </button>
+                            ${buildPronounceBadge(v.v1)}
                         </td>
                     </tr>
                 `;
@@ -1368,10 +1455,8 @@
                         </div>
                         <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">${item.id}</p>
                         <p class="text-sm font-extrabold text-teal-700 dark:text-teal-400 truncate">${item.en}</p>
+                        <div class="pt-1">${buildPronounceBadge(item.en.split(',')[0])}</div>
                     </div>
-                    <button onclick="speakWord('${item.en.split(',')[0].replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-teal-600 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-volume-high text-xs"></i>
-                    </button>
                 </div>
             `).join('');
         }
@@ -1563,7 +1648,7 @@
 
         function startMixedExam() {
             closeCombinedMode();
-            let combinedPool = [...bankSoalBook1, ...bankSoalBook2, ...bankSoalBook3, ...bankSoalBook4, ...bankSoalBook5, ...bankSoalBook6, ...bankSoalBook7];
+            let combinedPool = [...bankSoalBook1, ...bankSoalBook2, ...bankSoalBook3, ...bankSoalBook4, ...bankSoalBook5, ...bankSoalBook6, ...bankSoalBook7, ...bankSoalBook8, ...bankSoalBook9];
             combinedPool.sort(() => Math.random() - 0.5);
             activeQuizQuestions = combinedPool.slice(0, 20);
 
@@ -1580,6 +1665,182 @@
 
             document.getElementById('latihan-menu').classList.add('hidden');
             document.getElementById('quiz-container').classList.remove('hidden');
-            document.getElementById('quiz-topic-title').innerText = "📝 Ujian Gabungan 7 Modul";
+            document.getElementById('quiz-topic-title').innerText = "📝 Ujian Gabungan 9 Modul";
             renderQuestion();
+        }
+
+
+        // --- MODUL 8: DAILY VOCABULARY (KELAS BAHASA) ---
+        let activeDvChapter = 'all';
+
+        function renderBook8Hub() {
+            const chNav = document.getElementById('b8-chapter-pills');
+            if (chNav && !chNav.dataset.rendered) {
+                chNav.dataset.rendered = '1';
+                chNav.innerHTML = `
+                    <button onclick="setBook8Chapter('all')" id="b8-ch-all" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white shrink-0 transition shadow-sm">Semua Bab (${dailyVocabData.length})</button>
+                    ${dailyVocabData.map(c => `
+                        <button onclick="setBook8Chapter('${c.id}')" id="b8-ch-${c.id}" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 transition">${c.title}</button>
+                    `).join('')}
+                `;
+            }
+            filterBook8Vocab();
+        }
+
+        function setBook8Chapter(chId) {
+            activeDvChapter = chId;
+            document.querySelectorAll('[id^="b8-ch-"]').forEach(b => {
+                if (b.id === `b8-ch-${chId}`) {
+                    b.className = "px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-600 text-white shrink-0 transition shadow-sm";
+                } else {
+                    b.className = "px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0 transition";
+                }
+            });
+            filterBook8Vocab();
+        }
+
+        function filterBook8Vocab() {
+            const query = (document.getElementById('b8-search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('b8-content-container');
+            if (!container) return;
+
+            const chapters = dailyVocabData.filter(c => activeDvChapter === 'all' || c.id === activeDvChapter);
+            let htmlOut = '';
+
+            chapters.forEach(ch => {
+                const matchedItems = ch.items.filter(it =>
+                    !query ||
+                    it.vocab.toLowerCase().includes(query) ||
+                    it.meaning.toLowerCase().includes(query) ||
+                    it.ipa.toLowerCase().includes(query) ||
+                    it.cat.toLowerCase().includes(query)
+                );
+                const matchedExp = ch.expressions.filter(ex =>
+                    !query || ex.en.toLowerCase().includes(query) || ex.id.toLowerCase().includes(query)
+                );
+
+                if (matchedItems.length === 0 && matchedExp.length === 0) return;
+
+                htmlOut += `
+                    <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+                        <div class="flex flex-wrap justify-between items-start gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">${ch.badge}</span>
+                                <h4 class="font-extrabold text-base md:text-lg text-slate-900 dark:text-white">${ch.title}</h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">${ch.subtitle}</p>
+                            </div>
+                            <a href="books/daily-vocabulary-kelas-bahasa.pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 text-xs font-bold hover:bg-rose-100 transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-pdf"></i> Buka E-Book PDF
+                            </a>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                            ${matchedItems.map(item => `
+                                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 flex flex-col justify-between gap-2 hover:border-rose-400 transition">
+                                    <div class="flex justify-between items-start gap-2">
+                                        <span class="font-extrabold text-sm text-slate-900 dark:text-white">${item.vocab}</span>
+                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-rose-100/80 dark:bg-rose-950 text-rose-700 dark:text-rose-300">${item.cat}</span>
+                                    </div>
+                                    <p class="text-xs font-medium text-slate-600 dark:text-slate-300">${item.meaning}</p>
+                                    <div class="pt-1.5 border-t border-slate-200/50 dark:border-slate-700/50 flex items-center justify-between gap-1 flex-wrap">
+                                        <span class="text-[10px] text-slate-400 font-semibold">Pronounce:</span>
+                                        ${buildPronounceBadge(item.vocab, item.ipa)}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        ${matchedExp.length > 0 ? `
+                        <div class="space-y-2 pt-2">
+                            <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                                <i class="fa-solid fa-comments text-rose-500"></i> Daily Expressions (Ungkapan Harian)
+                            </h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                ${matchedExp.map(ex => `
+                                    <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/40 flex justify-between items-center gap-3">
+                                        <div class="text-xs space-y-0.5">
+                                            <p class="font-bold text-slate-900 dark:text-white">"${ex.en}"</p>
+                                            <p class="text-slate-500 dark:text-slate-400">${ex.id}</p>
+                                        </div>
+                                        <button onclick="speakWord('${ex.en.replace(/'/g, "\\'")}')" class="w-8 h-8 rounded-lg bg-white dark:bg-slate-800 text-rose-600 dark:text-rose-400 shadow-sm flex items-center justify-center shrink-0" title="Dengarkan Kalimat">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        ` : ''}
+
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-800/40 text-xs flex items-start gap-2.5">
+                            <i class="fa-solid fa-gamepad text-amber-600 mt-0.5 text-sm"></i>
+                            <div>
+                                <strong class="font-bold text-amber-900 dark:text-amber-300">English Speaking Game:</strong>
+                                <span class="text-amber-800 dark:text-amber-200"> ${ch.game}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = htmlOut || `<div class="p-8 text-center text-slate-400 bg-white dark:bg-slate-900 rounded-2xl border border-dashed">Tidak ditemukan kosakata untuk pencarian "${query}".</div>`;
+        }
+
+        // --- MODUL 9: KAMUS INGGRIS-INDONESIA + HOW TO PRONOUNCE ---
+        let activeKamusPos = 'all';
+
+        function renderBook9Hub() {
+            filterBook9Kamus();
+        }
+
+        function setBook9PosFilter(pos) {
+            activeKamusPos = pos;
+            ['all', 'kb.', 'kkt.', 'kki.', 'ks.'].forEach(p => {
+                const btn = document.getElementById('b9-pos-' + p.replace('.', ''));
+                if (!btn) return;
+                if (p === pos) {
+                    btn.className = "px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs transition";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition";
+                }
+            });
+            filterBook9Kamus();
+        }
+
+        function filterBook9Kamus() {
+            const query = (document.getElementById('b9-search-input')?.value || '').toLowerCase().trim();
+            const container = document.getElementById('b9-kamus-grid');
+            const countEl = document.getElementById('b9-count-status');
+            if (!container) return;
+
+            const filtered = kamusInggrisIndoData.filter(item => {
+                const matchPos = activeKamusPos === 'all' || item.pos.includes(activeKamusPos);
+                const matchQ = !query ||
+                    item.word.toLowerCase().includes(query) ||
+                    item.def.toLowerCase().includes(query) ||
+                    item.sample.toLowerCase().includes(query);
+                return matchPos && matchQ;
+            });
+
+            if (countEl) countEl.innerText = `Menampilkan ${filtered.length} entri kamus utama`;
+
+            container.innerHTML = filtered.map(item => `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-3 hover:border-indigo-400 transition">
+                    <div class="space-y-2">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex items-center gap-2">
+                                <h5 class="font-black text-base text-slate-900 dark:text-white">${item.word}</h5>
+                                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">${item.pos}</span>
+                            </div>
+                            ${buildPronounceBadge(item.word, item.ipa)}
+                        </div>
+                        <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed font-medium">${item.def}</p>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60 flex justify-between items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300 italic">
+                        <span>"${item.sample}"</span>
+                        <button onclick="speakWord('${item.sample.replace(/'/g, "\\'")}')" class="text-indigo-500 hover:text-indigo-700 shrink-0" title="Dengarkan Contoh Kalimat">
+                            <i class="fa-solid fa-volume-high"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
         }
