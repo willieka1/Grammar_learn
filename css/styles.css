@@ -1,77 +1,199 @@
-/* css/styles.css — Clean Editorial & Responsive Multi-Device Styling */
+/* css/styles.css — Handcrafted Gamified Study Studio (Warm Paper Light & Obsidian Midnight Dark) */
 :root {
     --safe-bottom: env(safe-area-inset-bottom, 0px);
+    --bg-canvas: #FAF7F2;
+    --bg-surface: #FFFFFF;
+    --bg-elevated: #F4EFE6;
+    --border-subtle: #E6DFD3;
+    --border-depth: #D4CBB8;
+    --text-primary: #1C1917;
+    --text-secondary: #57534E;
+    --accent-primary: #10B981;
+    --accent-primary-depth: #059669;
+}
+
+.dark {
+    --bg-canvas: #0D1117;
+    --bg-surface: #161B22;
+    --bg-elevated: #21262D;
+    --border-subtle: #30363D;
+    --border-depth: #090C10;
+    --text-primary: #F0F6FC;
+    --text-secondary: #8B949E;
+    --accent-primary: #34D399;
+    --accent-primary-depth: #059669;
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas) !important;
+    color: var(--text-primary);
     -webkit-tap-highlight-color: transparent;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(rgba(16, 185, 129, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.dark body {
+    background-color: #0D1117 !important;
+    background-image: radial-gradient(rgba(56, 189, 248, 0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
 }
 
 h1, h2, h3, h4, .font-display {
-    font-family: 'Nunito', 'Inter', sans-serif;
+    font-family: 'Nunito', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.015em;
 }
 
 .font-mono, code, pre, .ipa-badge {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Tactile Button & Card Micro-interactions */
+/* Override generic Tailwind slate backgrounds in dark mode for authentic Obsidian Midnight feel */
+.dark .dark\:bg-slate-950 { background-color: #0D1117 !important; }
+.dark .dark\:bg-slate-900 { background-color: #161B22 !important; }
+.dark .dark\:bg-slate-800 { background-color: #1C2128 !important; }
+.dark .dark\:bg-slate-800\/70 { background-color: rgba(28, 33, 40, 0.85) !important; }
+.dark .dark\:bg-slate-900\/80, .dark .dark\:bg-slate-900\/70, .dark .dark\:bg-slate-900\/60 { background-color: #13171D !important; }
+.dark .dark\:border-slate-800, .dark .dark\:border-slate-700 { border-color: #30363D !important; }
+
+/* Tactile 3D Buttons & Cards (Duolingo / Linear Hybrid) */
 .btn-3d {
     position: relative;
     user-select: none;
-    border-bottom-width: 3px;
-    transition: transform 80ms cubic-bezier(0.4, 0, 0.2, 1), border-bottom-width 80ms ease, background-color 150ms ease;
+    border-bottom-width: 4px;
+    transition: transform 90ms cubic-bezier(0.4, 0, 0.2, 1), border-bottom-width 90ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 
 .btn-3d:active:not(:disabled) {
     transform: translateY(2px);
-    border-bottom-width: 1px;
+    border-bottom-width: 2px;
 }
 
 .card-3d {
-    border-width: 1.5px;
-    border-bottom-width: 3px;
-    transition: transform 160ms cubic-bezier(0.4, 0, 0.2, 1), border-color 160ms ease, box-shadow 160ms ease;
+    position: relative;
+    border-width: 2px;
+    border-bottom-width: 5px;
+    transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 180ms ease, box-shadow 180ms ease;
 }
 
 .card-3d:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -8px rgba(28, 25, 23, 0.09);
 }
 
 .dark .card-3d:hover {
-    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.55);
 }
 
-.dark body, body.dark-bg {
-    background-color: #090d16;
+/* Interactive Vocab Item Card */
+.vocab-item-card {
+    position: relative;
+    border-width: 1.5px;
+    border-bottom-width: 4px;
+    border-color: #E6DFD3;
+    background-color: #FFFFFF;
+    transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), border-color 160ms ease, box-shadow 160ms ease;
 }
 
-/* Pronunciation IPA Badge */
+.vocab-item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -6px rgba(16, 185, 129, 0.12);
+}
+
+.dark .vocab-item-card {
+    background-color: #161B22;
+    border-color: #30363D;
+}
+
+.dark .vocab-item-card:hover {
+    border-color: #38BDF8;
+    box-shadow: 0 10px 24px -6px rgba(56, 189, 248, 0.14);
+}
+
+/* Pronunciation IPA Pill Badge */
 .ipa-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.25rem;
-    padding: 0.15rem 0.5rem;
-    border-radius: 0.5rem;
+    gap: 0.3rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 9999px;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.01em;
-    background-color: #f1f5f9;
-    color: #475569;
-    border: 1px solid #e2e8f0;
+    background-color: #F3EFEA;
+    color: #44403C;
+    border: 1.5px solid #E5DEC9;
 }
 
 .dark .ipa-badge {
-    background-color: #1e293b;
-    color: #94a3b8;
-    border-color: #334155;
+    background-color: #21262D;
+    color: #79C0FF;
+    border-color: #30363D;
 }
 
-/* Shake Animation for Input Validation */
+/* Color Swatch Dot for Color Vocabulary */
+.color-swatch-dot {
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 0.5rem;
+    display: inline-block;
+    flex-shrink: 0;
+    border: 2px solid rgba(0, 0, 0, 0.15);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0,0,0,0.08);
+}
+
+.dark .color-swatch-dot {
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Horizontal Scrollable Menu with Arrow Buttons */
+.h-scroll-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.h-scroll-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #FFFFFF;
+    color: #1C1917;
+    border: 1.5px solid #D6CFC2;
+    border-bottom-width: 3px;
+    box-shadow: 0 2px 5px rgba(28, 25, 23, 0.06);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 140ms ease;
+    z-index: 10;
+}
+
+.h-scroll-btn:hover {
+    background-color: #10B981;
+    color: #FFFFFF;
+    border-color: #059669;
+    transform: translateY(-1px);
+}
+
+.dark .h-scroll-btn {
+    background-color: #21262D;
+    color: #F0F6FC;
+    border-color: #30363D;
+}
+
+.dark .h-scroll-btn:hover {
+    background-color: #10B981;
+    color: #0D1117;
+    border-color: #059669;
+}
+
+/* Shake Animation */
 @keyframes shake {
     0%, 100% { transform: translateX(0); }
     20%, 60% { transform: translateX(-5px); }
@@ -106,7 +228,7 @@ h1, h2, h3, h4, .font-display {
     scrollbar-width: none;
 }
 
-/* 3D Flashcard Flip Cross-Browser Fix */
+/* 3D Flashcard Flip */
 .perspective-1000 {
     perspective: 1200px;
 }
@@ -126,60 +248,13 @@ h1, h2, h3, h4, .font-display {
     -webkit-transform: rotateY(180deg);
 }
 
-/* Mobile Bottom Nav Safe Area */
 .mobile-bottom-nav {
     padding-bottom: var(--safe-bottom);
 }
 
-/* Responsive Table Adjustments for Small Screens */
 @media (max-width: 640px) {
     .responsive-table th, .responsive-table td {
         padding: 0.5rem 0.6rem;
         font-size: 0.72rem;
     }
-}
-
-
-/* Horizontal Scrollable Menu with Arrow Buttons */
-.h-scroll-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-}
-
-.h-scroll-btn {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-radius: 0.75rem;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background-color: #ffffff;
-    color: #334155;
-    border: 1.5px solid #cbd5e1;
-    border-bottom-width: 3px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: all 140ms ease;
-    z-index: 10;
-}
-
-.h-scroll-btn:hover {
-    background-color: #4f46e5;
-    color: #ffffff;
-    border-color: #4338ca;
-}
-
-.dark .h-scroll-btn {
-    background-color: #1e293b;
-    color: #e2e8f0;
-    border-color: #334155;
-}
-
-.dark .h-scroll-btn:hover {
-    background-color: #6366f1;
-    color: #ffffff;
-    border-color: #4f46e5;
 }
