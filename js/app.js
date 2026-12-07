@@ -61,7 +61,48 @@
 
 
         // --- INITIALIZATION ---
+        
+        function scrollHorizontalMenu(containerId, amount) {
+            const el = document.getElementById(containerId);
+            if (el) {
+                el.scrollBy({ left: amount, behavior: 'smooth' });
+            }
+        }
+
+        function initHorizontalScrollMenus() {
+            const scrollContainers = document.querySelectorAll('.overflow-x-auto.no-scrollbar');
+            scrollContainers.forEach((container, idx) => {
+                if (container.dataset.scrollWrapped === '1') return;
+                container.dataset.scrollWrapped = '1';
+                if (!container.id) container.id = 'h-scroll-menu-' + idx;
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'h-scroll-wrapper w-full';
+
+                const leftBtn = document.createElement('button');
+                leftBtn.type = 'button';
+                leftBtn.className = 'h-scroll-btn';
+                leftBtn.title = 'Geser ke Kiri';
+                leftBtn.innerHTML = '<i class="fa-solid fa-chevron-left text-xs"></i>';
+                leftBtn.onclick = () => scrollHorizontalMenu(container.id, -240);
+
+                const rightBtn = document.createElement('button');
+                rightBtn.type = 'button';
+                rightBtn.className = 'h-scroll-btn';
+                rightBtn.title = 'Geser ke Kanan';
+                rightBtn.innerHTML = '<i class="fa-solid fa-chevron-right text-xs"></i>';
+                rightBtn.onclick = () => scrollHorizontalMenu(container.id, 240);
+
+                container.parentNode.insertBefore(wrapper, container);
+                container.classList.add('flex-1', 'scroll-smooth');
+                wrapper.appendChild(leftBtn);
+                wrapper.appendChild(container);
+                wrapper.appendChild(rightBtn);
+            });
+        }
+
         window.onload = function() {
+            initHorizontalScrollMenus();
             loadUserData();
             checkDarkModeInit();
         };
@@ -748,45 +789,55 @@
                                  'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-300';
                 
                 const cleanWord = item.word.split('/')[0].trim();
+                const idInfo = (typeof cefrWordIdMap !== 'undefined' && cefrWordIdMap[item.word]) ? cefrWordIdMap[item.word] : null;
                 container.innerHTML += `
                     <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm hover:border-amber-400 transition space-y-4">
-                        <div class="flex justify-between items-start gap-2">
-                            <div class="flex items-center gap-2">
-                                <h5 class="text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight">${item.word}</h5>
-                                <span class="text-xs font-bold px-2 py-0.5 rounded-md uppercase ${posBadge}">${item.pos}</span>
+                        <div class="flex flex-wrap justify-between items-start gap-2">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <h5 class="text-base md:text-lg font-black text-slate-900 dark:text-white tracking-tight">${item.word}</h5>
+                                    <span class="text-xs font-bold px-2 py-0.5 rounded-md uppercase ${posBadge}">${item.pos}</span>
+                                    ${idInfo ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">🇮🇩 Arti: ${idInfo.id}</span>` : ''}
+                                </div>
                             </div>
                             ${buildPronounceBadge(cleanWord)}
                         </div>
 
                         <!-- 3-Tier CEFR Ladder -->
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700">
-                                <div class="flex items-center justify-between mb-1">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700 space-y-1">
+                                <div class="flex items-center justify-between">
                                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tingkat A2 (Dasar)</span>
                                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Band 4-5</span>
                                 </div>
                                 <p class="font-extrabold text-sm text-slate-700 dark:text-slate-200">${item.a2}</p>
+                                ${idInfo ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">🇮🇩 ${idInfo.a2_id}</p>` : ''}
                             </div>
-                            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40">
-                                <div class="flex items-center justify-between mb-1">
+                            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 space-y-1">
+                                <div class="flex items-center justify-between">
                                     <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Tingkat B1/B2 (Menengah)</span>
                                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">Band 6-6.5</span>
                                 </div>
                                 <p class="font-extrabold text-sm text-amber-900 dark:text-amber-200">${item.b1_b2}</p>
+                                ${idInfo ? `<p class="text-[11px] text-amber-700 dark:text-amber-300/80">🇮🇩 ${idInfo.b1_id}</p>` : ''}
                             </div>
-                            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40">
-                                <div class="flex items-center justify-between mb-1">
+                            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 space-y-1">
+                                <div class="flex items-center justify-between">
                                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tingkat C1/C2 (Mahir)</span>
                                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">Band 7.5-9.0</span>
                                 </div>
                                 <p class="font-extrabold text-sm text-emerald-900 dark:text-emerald-200">${item.c1_c2}</p>
+                                ${idInfo ? `<p class="text-[11px] text-emerald-700 dark:text-emerald-300/80">🇮🇩 ${idInfo.c1_id}</p>` : ''}
                             </div>
                         </div>
 
                         <!-- Antonym Box -->
-                        <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30 flex items-start gap-2.5">
-                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 shrink-0">Lawan Kata (Antonym)</span>
-                            <p class="text-xs font-medium text-rose-900 dark:text-rose-200">${item.antonyms}</p>
+                        <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30 flex flex-col sm:flex-row sm:items-center gap-2">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 shrink-0 self-start">Lawan Kata (Antonym)</span>
+                            <div class="text-xs">
+                                <span class="font-bold text-rose-900 dark:text-rose-200">${item.antonyms}</span>
+                                ${idInfo ? `<span class="text-rose-700 dark:text-rose-300 block sm:inline sm:ml-1.5">• 🇮🇩 (${idInfo.ant_id})</span>` : ''}
+                            </div>
                         </div>
 
                         <!-- IELTS Application & Sample -->
@@ -825,23 +876,29 @@
 
             data.forEach(item => {
                 const cleanWord = item.word.split('/')[0].trim();
+                const rInfo = (typeof readingWordIdMap !== 'undefined' && readingWordIdMap[item.word]) ? readingWordIdMap[item.word] : null;
                 container.innerHTML += `
-                    <div class="bg-white dark:bg-slate-800 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2 hover:border-brand-400 transition">
-                        <div class="flex justify-between items-start">
+                    <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2.5 hover:border-brand-400 transition">
+                        <div class="flex justify-between items-start gap-2">
                             <div class="space-y-1">
-                                <span class="font-extrabold text-sm text-slate-900 dark:text-white block">${item.word}</span>
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="font-extrabold text-sm text-slate-900 dark:text-white">${item.word}</span>
+                                    ${rInfo ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">🇮🇩 ${rInfo.id}</span>` : ''}
+                                </div>
                                 ${buildPronounceBadge(cleanWord)}
                             </div>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 uppercase">${item.category}</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-300 uppercase shrink-0">${item.category}</span>
                         </div>
-                        <div class="text-xs space-y-1">
-                            <div class="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+                        <div class="text-xs space-y-1.5 pt-1 border-t border-slate-100 dark:border-slate-700/60">
+                            <div class="text-emerald-700 dark:text-emerald-400">
                                 <span class="font-bold text-[11px]">Synonym:</span>
-                                <span class="font-semibold">${item.synonym}</span>
+                                <span class="font-extrabold ml-1">${item.synonym}</span>
+                                ${rInfo ? `<span class="block text-[11px] text-slate-500 dark:text-slate-400">🇮🇩 Persamaan: ${rInfo.syn_id}</span>` : ''}
                             </div>
-                            <div class="flex items-center gap-1.5 text-rose-700 dark:text-rose-400">
+                            <div class="text-rose-700 dark:text-rose-400">
                                 <span class="font-bold text-[11px]">Antonym:</span>
-                                <span class="font-semibold">${item.antonym}</span>
+                                <span class="font-extrabold ml-1">${item.antonym}</span>
+                                ${rInfo ? `<span class="block text-[11px] text-slate-500 dark:text-slate-400">🇮🇩 Lawan kata: ${rInfo.ant_id}</span>` : ''}
                             </div>
                         </div>
                     </div>
@@ -869,17 +926,21 @@
             }
 
             data.forEach(item => {
+                const idDef = (typeof academicWordIdMap !== 'undefined' && academicWordIdMap[item.num]) ? academicWordIdMap[item.num] : '';
                 container.innerHTML += `
                     <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-2.5 hover:border-amber-400 transition">
                         <div class="flex justify-between items-start gap-2">
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs font-bold text-slate-400">#${item.num}</span>
                                 <h6 class="font-extrabold text-sm text-slate-900 dark:text-white">${item.word}</h6>
                                 <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 uppercase">${item.pos}</span>
                             </div>
                             ${buildPronounceBadge(item.word)}
                         </div>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">${item.def}</p>
+                        <div class="space-y-1">
+                            ${idDef ? `<p class="text-xs font-bold text-emerald-700 dark:text-emerald-400">🇮🇩 Arti: ${idDef}</p>` : ''}
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">🇬🇧 Def: ${item.def}</p>
+                        </div>
                         <div class="p-2 bg-slate-50 dark:bg-slate-900/60 rounded-lg border border-slate-100 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 italic">
                             "${item.sample}"
                         </div>
@@ -949,7 +1010,8 @@
                     (currentLadderFilterCat === 'adj' && pos.includes('adj') && !pos.includes('adverb')) ||
                     (currentLadderFilterCat === 'noun' && pos.includes('noun'));
                 
-                const matchQuery = !query || 
+                const idLadder = (typeof cefrWordIdMap !== 'undefined' && cefrWordIdMap[item.word]) ? (cefrWordIdMap[item.word].id + ' ' + cefrWordIdMap[item.word].b1_id + ' ' + cefrWordIdMap[item.word].c1_id).toLowerCase() : '';
+                const matchQuery = !query || idLadder.includes(query) ||
                     (item.word && item.word.toLowerCase().includes(query)) ||
                     (item.a2 && item.a2.toLowerCase().includes(query)) ||
                     (item.b1_b2 && item.b1_b2.toLowerCase().includes(query)) ||
@@ -969,7 +1031,8 @@
                     (currentLadderFilterCat === 'adj' && cat.includes('adj') && !cat.includes('adverb')) ||
                     (currentLadderFilterCat === 'noun' && cat.includes('noun'));
 
-                const matchQuery = !query || 
+                const idLadder = (typeof cefrWordIdMap !== 'undefined' && cefrWordIdMap[item.word]) ? (cefrWordIdMap[item.word].id + ' ' + cefrWordIdMap[item.word].b1_id + ' ' + cefrWordIdMap[item.word].c1_id).toLowerCase() : '';
+                const matchQuery = !query || idLadder.includes(query) ||
                     (item.word && item.word.toLowerCase().includes(query)) ||
                     (item.synonym && item.synonym.toLowerCase().includes(query)) ||
                     (item.antonym && item.antonym.toLowerCase().includes(query)) ||
@@ -986,7 +1049,8 @@
                     (currentLadderFilterCat === 'adj' && pos.includes('adj') && !pos.includes('adv')) ||
                     (currentLadderFilterCat === 'noun' && (pos.includes('n.') || pos.includes('noun')));
 
-                const matchQuery = !query ||
+                const idAcad = (typeof academicWordIdMap !== 'undefined' && academicWordIdMap[item.num]) ? academicWordIdMap[item.num].toLowerCase() : '';
+                const matchQuery = !query || idAcad.includes(query) ||
                     (item.word && item.word.toLowerCase().includes(query)) ||
                     (item.def && item.def.toLowerCase().includes(query)) ||
                     (item.sample && item.sample.toLowerCase().includes(query)) ||
