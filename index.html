@@ -42,12 +42,12 @@
                 </span>
                 <div>
                     <span class="block text-[20px] font-black tracking-tight text-brand-600 dark:text-brand-400 leading-none">English Pro</span>
-                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">7 Modul Terpadu</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">9 Modul Terpadu</span>
                 </div>
             </button>
 
             <button onclick="goHome()" id="side-nav-home" class="side-nav-item flex w-full items-center gap-3 rounded-2xl border-2 border-brand-500/30 bg-brand-50 dark:bg-brand-950/50 px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-brand-700 dark:text-brand-300 transition">
-                <span class="text-base">🏠</span> Beranda (7 Modul)
+                <span class="text-base">🏠</span> Beranda (9 Modul)
             </button>
             <div class="pt-2 pb-1 px-3 text-[10px] font-black uppercase tracking-wider text-slate-400">Daftar Modul</div>
             <div class="space-y-1 max-h-[calc(100vh-280px)] overflow-y-auto pr-1">
@@ -72,6 +72,12 @@
                 <button onclick="selectBook(7)" id="side-nav-7" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
                     <span>📖</span> <span class="truncate">7. Daftar Kata EC</span>
                 </button>
+                <button onclick="selectBook(8)" id="side-nav-8" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>🗣️</span> <span class="truncate">8. Daily Vocabulary</span>
+                </button>
+                <button onclick="selectBook(9)" id="side-nav-9" class="side-nav-item flex w-full items-center gap-2.5 rounded-xl border-2 border-transparent px-3 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition text-left">
+                    <span>📚</span> <span class="truncate">9. Kamus Lengkap</span>
+                </button>
             </div>
             <button onclick="openCombinedMode()" id="side-nav-exam" class="side-nav-item flex w-full items-center gap-3 rounded-2xl border-2 border-transparent px-3.5 py-2.5 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition mt-2">
                 <span class="text-base">📝</span> Ujian Campuran
@@ -87,7 +93,7 @@
     </aside>
 
     <!-- Mobile Bottom Tab Bar (Duolingo AppShell) -->
-    <nav class="fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
+    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
         <button onclick="goHome()" id="mob-nav-home" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">
             <span class="text-lg">🏠</span>
             <span>Beranda</span>
@@ -96,12 +102,12 @@
             <span class="text-lg">🎯</span>
             <span>IELTS</span>
         </button>
-        <button onclick="selectBook(6)" id="mob-nav-6" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
-            <span class="text-lg">🩵</span>
-            <span>Carakita</span>
+        <button onclick="selectBook(8)" id="mob-nav-8" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+            <span class="text-lg">🗣️</span>
+            <span>Daily Vocab</span>
         </button>
-        <button onclick="selectBook(7)" id="mob-nav-7" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
-            <span class="text-lg">📖</span>
+        <button onclick="selectBook(9)" id="mob-nav-9" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+            <span class="text-lg">📚</span>
             <span>Kamus</span>
         </button>
         <button onclick="openCombinedMode()" id="mob-nav-exam" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
@@ -119,7 +125,7 @@
                 </button>
                 <div class="min-w-0">
                     <h1 id="app-title" class="font-black text-base md:text-lg tracking-tight text-slate-900 dark:text-white leading-tight truncate">English Grammar Pro</h1>
-                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-bold truncate">Pilih Modul Pembelajaran (7 Modul)</p>
+                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-bold truncate">Kurikulum 9 Modul Terpadu + How to Pronounce</p>
                 </div>
             </div>
 
@@ -159,7 +165,7 @@
                 </div>
                 <div class="relative z-10 max-w-2xl space-y-4">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-block bg-brand-500/20 text-indigo-200 border border-indigo-400/30 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">✨ Kurikulum 7 Modul Terpadu</span>
+                        <span class="inline-block bg-brand-500/20 text-indigo-200 border border-indigo-400/30 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">✨ Kurikulum 9 Modul Terpadu</span>
                         <span class="inline-block bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm">EduWeb × Gamified Path</span>
                     </div>
                     <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight">Belajar Tata Bahasa & Kosakata Inggris Lebih Cepat dan Menyenangkan</h2>
@@ -291,6 +297,38 @@
                     <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-xs font-semibold text-teal-600 dark:text-teal-400">
                         <span>941+ Kosakata • Audio • Aturan Lengkap</span>
                         <span class="group-hover:underline">Buka Modul 7 →</span>
+                    </div>
+                </div>
+
+                <!-- Modul 8: Daily Vocabulary Kelas Bahasa Pare -->
+                <div onclick="selectBook(8)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-rose-500/40 hover:border-rose-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 font-bold text-xs px-2.5 py-1 rounded-lg">🗣️ Modul 8 • Kelas Bahasa Pare</span>
+                            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:translate-x-1 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-rose-600 dark:group-hover:text-rose-400 transition">Daily Vocabulary & How to Pronounce</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">E-Book resmi Kelas Bahasa Pare: 24 topik kosakata harian (Warna, Anatomi, Rumah Sakit, Olahraga, Perbankan, Hotel, Alam, dll.) lengkap dengan transkripsi IPA (How to Pronounce), Daily Expressions & English Speaking Games.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-xs font-semibold text-rose-600 dark:text-rose-400">
+                        <span>How to Pronounce (IPA) • Expressions • Games</span>
+                        <span class="group-hover:underline">Buka Modul 8 →</span>
+                    </div>
+                </div>
+
+                <!-- Modul 9: Kamus Inggris-Indonesia Lengkap -->
+                <div onclick="selectBook(9)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-indigo-500/40 hover:border-indigo-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-start gap-2">
+                            <span class="bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 font-bold text-xs px-2.5 py-1 rounded-lg">📚 Modul 9 • Kamus A–Z (790 Hal)</span>
+                            <i class="fa-solid fa-chevron-right text-slate-400 group-hover:translate-x-1 transition"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">Kamus Inggris–Indonesia Interaktif</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Kamus komprehensif karya Yohanes Aristianto dengan klasifikasi kelas kata (kb., kkt., kki., ks., kk.), panduan pelafalan IPA + Audio US/UK, contoh kalimat aplikatif, serta akses langsung ke E-Book PDF 790 halaman.</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700 flex justify-between items-center text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                        <span>Kamus Lengkap • IPA Audio • E-Book PDF</span>
+                        <span class="group-hover:underline">Buka Modul 9 →</span>
                     </div>
                 </div>
             </div>
@@ -452,6 +490,23 @@
 
             <!-- TAB 3: MATERI BACAAN -->
             <div id="tab-content-materi" class="hidden space-y-6">
+                <!-- Global How to Pronounce Control Bar -->
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-wrap items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold shrink-0">
+                            <i class="fa-solid fa-ear-listen"></i>
+                        </span>
+                        <div>
+                            <span class="font-extrabold text-slate-900 dark:text-white block">How to Pronounce Studio (IPA & Native Voice)</span>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Gunakan tombol speaker atau 🐢 pada setiap kata untuk berlatih pengucapan</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="setSpeechAccent('en-US')" data-lang="en-US" class="accent-toggle-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-600 text-white shadow-sm transition">🇺🇸 US Accent</button>
+                        <button onclick="setSpeechAccent('en-GB')" data-lang="en-GB" class="accent-toggle-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 transition">🇬🇧 UK Accent</button>
+                        <button onclick="toggleSpeechSpeed()" id="speech-speed-label" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 transition">⚡ Normal (0.9x)</button>
+                    </div>
+                </div>
                 <!-- Book 1 Container -->
                 <div id="materi-container-book1" class="space-y-6">
                     <div class="flex overflow-x-auto gap-2 pb-2 no-scrollbar">
@@ -1066,6 +1121,46 @@
                     <div id="sec-b7-4" class="materi-section-b7 hidden space-y-5"></div>
                     <div id="sec-b7-5" class="materi-section-b7 hidden space-y-5"></div>
                 </div>
+
+                <!-- BUKU 8 MATERI CONTAINER (Daily Vocabulary Kelas Bahasa) -->
+                <div id="materi-container-book8" class="hidden space-y-5">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                            <input type="text" id="b8-search-input" oninput="filterBook8Vocab()" placeholder="Cari kosakata harian, arti, simbol cara baca IPA, atau ungkapan (misal: turquoise, plumber, cloud nine)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-rose-500">
+                        </div>
+                        <div id="b8-chapter-pills" class="flex gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+                    </div>
+                    <div id="b8-content-container" class="space-y-5"></div>
+                </div>
+
+                <!-- BUKU 9 MATERI CONTAINER (Kamus Inggris-Indonesia Lengkap) -->
+                <div id="materi-container-book9" class="hidden space-y-5">
+                    <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                        <div class="flex flex-wrap justify-between items-center gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300">📚 Kamus Inggris–Indonesia</span>
+                                <span id="b9-count-status" class="text-xs text-slate-500 font-semibold"></span>
+                            </div>
+                            <a href="books/kamus_Inggris_Indonesia.pdf" target="_blank" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-100 transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-pdf"></i> Buka Full PDF Kamus (790 Hal)
+                            </a>
+                        </div>
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                            <input type="text" id="b9-search-input" oninput="filterBook9Kamus()" placeholder="Cari kata bahasa Inggris atau terjemahan Indonesia (misal: abate, corroborate, tulus, mereda)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                            <span class="text-slate-400 font-semibold mr-1">Kelas Kata:</span>
+                            <button onclick="setBook9PosFilter('all')" id="b9-pos-all" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs transition">Semua</button>
+                            <button onclick="setBook9PosFilter('kb.')" id="b9-pos-kb" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">kb. (Kata Benda)</button>
+                            <button onclick="setBook9PosFilter('kkt.')" id="b9-pos-kkt" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">kkt. (Kerja Transitif)</button>
+                            <button onclick="setBook9PosFilter('kki.')" id="b9-pos-kki" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">kki. (Kerja Intransitif)</button>
+                            <button onclick="setBook9PosFilter('ks.')" id="b9-pos-ks" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">ks. (Kata Sifat)</button>
+                        </div>
+                    </div>
+                    <div id="b9-kamus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                </div>
 </div>
 
             <!-- TAB 4: FLASHCARD HAFALAN -->
@@ -1084,6 +1179,8 @@
                         <button onclick="filterFlashcards('book5')" id="fc-filter-b5" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">🎯 IELTS</button>
                         <button onclick="filterFlashcards('book6')" id="fc-filter-b6" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">🩵 Buku 6</button>
                         <button onclick="filterFlashcards('book7')" id="fc-filter-b7" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">📖 Buku 7</button>
+                        <button onclick="filterFlashcards('book8')" id="fc-filter-b8" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">🗣️ Daily Vocab</button>
+                        <button onclick="filterFlashcards('book9')" id="fc-filter-b9" class="min-h-[44px] px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 transition">📚 Kamus</button>
                     </div>
                 </div>
 
@@ -1170,7 +1267,7 @@
             <div class="flex justify-between items-center border-b border-slate-100 dark:border-slate-700 pb-4">
                 <div class="flex items-center gap-2">
                     <span class="bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-1 rounded-lg text-xs font-bold">📝 Ujian Campuran</span>
-                    <h3 class="font-bold text-base md:text-lg text-slate-900 dark:text-white">Gabungan 7 Modul Referensi</h3>
+                    <h3 class="font-bold text-base md:text-lg text-slate-900 dark:text-white">Gabungan 9 Modul Referensi</h3>
                 </div>
                 <button onclick="closeCombinedMode()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition">
                     <i class="fa-solid fa-xmark"></i>
@@ -1189,6 +1286,8 @@
                     <button onclick="filterCombinedTopics('b5')" id="cmb-filter-b5" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">🎯 Modul 5 (IELTS)</button>
                     <button onclick="filterCombinedTopics('b6')" id="cmb-filter-b6" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">🩵 Modul 6 (EC)</button>
                     <button onclick="filterCombinedTopics('b7')" id="cmb-filter-b7" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">📖 Modul 7 (Daftar Kata)</button>
+                    <button onclick="filterCombinedTopics('b8')" id="cmb-filter-b8" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">🗣️ Modul 8 (Daily Vocab)</button>
+                    <button onclick="filterCombinedTopics('b9')" id="cmb-filter-b9" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 shrink-0">📚 Modul 9 (Kamus)</button>
                 </div>
 
                 <div id="combined-topics-list" class="space-y-2 max-h-60 overflow-y-auto pr-1">
@@ -1208,6 +1307,7 @@
     <script src="js/data-grammar.js"></script>
     <script src="js/data-ielts.js"></script>
     <script src="js/data-carakita.js"></script>
+    <script src="js/data-ebooks.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
