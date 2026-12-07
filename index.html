@@ -31,40 +31,40 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#131F24] text-[#3C3C3C] dark:text-[#E5E7EB] min-h-screen transition-colors duration-200 lg:pl-[256px]">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 lg:pl-[256px]">
 
     <!-- Desktop Left Sidebar (Duolingo AppShell) -->
-    <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col justify-between border-r-2 border-[#E5E5E5] bg-white p-4 dark:border-[#2a3a40] dark:bg-[#1a2a30] lg:flex">
+    <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col justify-between border-r-2 border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 lg:flex">
         <div class="space-y-2">
             <button onclick="goHome()" class="mb-4 flex w-full items-center gap-2.5 px-3 py-2 text-left group">
-                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#58CC02] border-b-4 border-[#46A302] text-white text-lg shadow-sm group-hover:scale-105 transition">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 border-b-4 border-brand-700 text-white text-lg shadow-sm group-hover:scale-105 transition">
                     <i class="fa-solid fa-feather-pointed"></i>
                 </span>
                 <div>
-                    <span class="block text-[20px] font-black tracking-tight text-[#58CC02] leading-none">English Pro</span>
+                    <span class="block text-[20px] font-black tracking-tight text-brand-600 dark:text-brand-400 leading-none">English Pro</span>
                     <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">7 Modul Terpadu</span>
                 </div>
             </button>
 
-            <button onclick="goHome()" id="side-nav-home" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-[#1CB0F6]/40 bg-[#1CB0F6]/10 px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#1CB0F6] transition">
+            <button onclick="goHome()" id="side-nav-home" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-brand-500/30 bg-brand-50 dark:bg-brand-950/50 px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-brand-700 dark:text-brand-300 transition">
                 <span class="text-lg">🏠</span> Beranda (7 Modul)
             </button>
-            <button onclick="selectBook(5)" id="side-nav-5" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+            <button onclick="selectBook(5)" id="side-nav-5" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
                 <span class="text-lg">🎯</span> IELTS Vocab
             </button>
-            <button onclick="selectBook(6)" id="side-nav-6" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+            <button onclick="selectBook(6)" id="side-nav-6" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
                 <span class="text-lg">🩵</span> Metode Carakita
             </button>
-            <button onclick="selectBook(7)" id="side-nav-7" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+            <button onclick="selectBook(7)" id="side-nav-7" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
                 <span class="text-lg">📖</span> Daftar Kata EC
             </button>
-            <button onclick="openCombinedMode()" id="side-nav-exam" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+            <button onclick="openCombinedMode()" id="side-nav-exam" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 transition">
                 <span class="text-lg">📝</span> Ujian Campuran
             </button>
         </div>
 
-        <div class="space-y-2 border-t-2 border-[#E5E5E5] pt-4 dark:border-[#2a3a40]">
-            <button onclick="toggleDarkMode()" class="btn-3d flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-[#E5E5E5] bg-slate-50 px-4 py-2.5 text-xs font-extrabold text-slate-600 hover:bg-slate-100 dark:border-[#2a3a40] dark:bg-[#131F24] dark:text-slate-300">
+        <div class="space-y-2 border-t-2 border-slate-200 pt-4 dark:border-slate-800">
+            <button onclick="toggleDarkMode()" class="btn-3d flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-extrabold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
                 <span>Tema Tampilan</span>
                 <i id="dark-icon" class="fa-solid fa-moon text-sm text-[#FF9600]"></i>
             </button>
@@ -72,8 +72,8 @@
     </aside>
 
     <!-- Mobile Bottom Tab Bar (Duolingo AppShell) -->
-    <nav class="fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-[#E5E5E5] bg-white/95 backdrop-blur-md dark:border-[#2a3a40] dark:bg-[#1a2a30]/95 lg:hidden">
-        <button onclick="goHome()" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-[#1CB0F6]">
+    <nav class="fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
+        <button onclick="goHome()" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">
             <span class="text-lg">🏠</span>
             <span>Beranda</span>
         </button>
@@ -96,10 +96,10 @@
     </nav>
 
     <!-- Top Navigation & StatsBar -->
-    <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#131F24]/90 backdrop-blur-md border-b-2 border-[#E5E5E5] dark:border-[#2a3a40]">
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b-2 border-slate-200 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 py-2.5 flex justify-between items-center gap-2">
             <div class="flex items-center gap-3 min-w-0">
-                <button onclick="goHome()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#2a3a40] bg-white dark:bg-[#1a2a30] text-[#1CB0F6] flex items-center justify-center hover:bg-sky-50 dark:hover:bg-[#223338] transition lg:hidden shrink-0" title="Beranda / Pilih Modul">
+                <button onclick="goHome()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 flex items-center justify-center hover:bg-sky-50 dark:hover:bg-slate-800 transition lg:hidden shrink-0" title="Beranda / Pilih Modul">
                     <i class="fa-solid fa-house text-base"></i>
                 </button>
                 <div class="min-w-0">
@@ -116,7 +116,7 @@
                 </div>
                 <div class="flex items-center gap-1.5" title="Total Soal Dikerjakan">
                     <span class="text-lg">💎</span>
-                    <span id="hdr-xp" class="text-sm font-black text-[#1CB0F6]">0</span>
+                    <span id="hdr-xp" class="text-sm font-black text-brand-600 dark:text-brand-400">0</span>
                 </div>
                 <!-- Daily Goal Ring -->
                 <div class="relative hidden sm:block h-9 w-9 shrink-0" title="Target Harian (20 Soal)">
@@ -126,7 +126,7 @@
                     </svg>
                     <span id="hdr-goal-pct" class="absolute inset-0 flex items-center justify-center text-[9px] font-black text-slate-700 dark:text-white">0%</span>
                 </div>
-                <button onclick="toggleDarkMode()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#2a3a40] bg-white dark:bg-[#1a2a30] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition lg:hidden" title="Ganti Mode Gelap/Terang">
+                <button onclick="toggleDarkMode()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition lg:hidden" title="Ganti Mode Gelap/Terang">
                     <i id="dark-icon-mobile" class="fa-solid fa-moon"></i>
                 </button>
             </div>
@@ -138,25 +138,25 @@
 
         <!-- VIEW 1: HOME / BOOK SELECTOR -->
         <div id="view-home" class="space-y-6">
-            <div class="bg-gradient-to-br from-[#1AB79D] via-[#12947F] to-[#0F6E5E] rounded-3xl p-6 md:p-8 text-white shadow-lg border-2 border-b-4 border-[#0C574B] relative overflow-hidden">
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-xl border-2 border-b-4 border-indigo-900/70 relative overflow-hidden">
                 <div class="absolute -right-6 -bottom-6 opacity-15 text-[140px] pointer-events-none">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
                 <div class="relative z-10 max-w-2xl space-y-4">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="inline-block bg-[#FFB800] text-slate-900 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">✨ Kurikulum 7 Modul Terpadu</span>
+                        <span class="inline-block bg-brand-500/20 text-indigo-200 border border-indigo-400/30 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">✨ Kurikulum 7 Modul Terpadu</span>
                         <span class="inline-block bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm">EduWeb × Gamified Path</span>
                     </div>
                     <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight">Belajar Tata Bahasa & Kosakata Inggris Lebih Cepat dan Menyenangkan</h2>
-                    <p class="text-emerald-50 text-xs md:text-sm leading-relaxed font-semibold">Mulai dari penyusunan kalimat sederhana, standar Cambridge Raymond Murphy, IELTS Synonym Booster, hingga Metode Praktis Carakita & 941+ Daftar Kata.</p>
+                    <p class="text-slate-300 text-xs md:text-sm leading-relaxed font-semibold">Mulai dari penyusunan kalimat sederhana, standar Cambridge Raymond Murphy, IELTS Synonym Booster, hingga Metode Praktis Carakita & 941+ Daftar Kata.</p>
                     <div class="flex flex-wrap gap-2.5 pt-1">
-                        <button onclick="selectBook(6)" class="btn-3d bg-white text-[#0F6E5E] border-[#CBD5E1] hover:bg-emerald-50 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
+                        <button onclick="selectBook(6)" class="btn-3d bg-brand-600 text-white border-brand-800 hover:bg-brand-500 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
                             <span>🩵 Mulai Metode Carakita</span>
                         </button>
-                        <button onclick="selectBook(5)" class="btn-3d bg-[#FFB800] text-slate-900 border-[#D99B00] hover:bg-amber-400 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
+                        <button onclick="selectBook(5)" class="btn-3d bg-white text-slate-900 border-slate-300 hover:bg-slate-100 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
                             <span>🎯 IELTS Booster</span>
                         </button>
-                        <button onclick="openCombinedMode()" class="btn-3d bg-slate-900/80 text-white border-slate-950 hover:bg-slate-900 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
+                        <button onclick="openCombinedMode()" class="btn-3d bg-slate-800 text-slate-100 border-slate-950 hover:bg-slate-700 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
                             <span>📝 Ujian Campuran</span>
                         </button>
                     </div>
@@ -166,7 +166,7 @@
             <!-- Modul Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Buku 1 -->
-                <div onclick="selectBook(1)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(1)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-xs px-2.5 py-1 rounded-lg">📗 Modul 1</span>
@@ -182,7 +182,7 @@
                 </div>
 
                 <!-- Buku 2 -->
-                <div onclick="selectBook(2)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(2)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 font-bold text-xs px-2.5 py-1 rounded-lg">📘 Modul 2</span>
@@ -198,7 +198,7 @@
                 </div>
 
                 <!-- Buku 3 -->
-                <div onclick="selectBook(3)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(3)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-xs px-2.5 py-1 rounded-lg">📙 Modul 3</span>
@@ -214,7 +214,7 @@
                 </div>
 
                 <!-- Buku 4 -->
-                <div onclick="selectBook(4)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(4)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 font-bold text-xs px-2.5 py-1 rounded-lg">📕 Modul 4</span>
@@ -248,7 +248,7 @@
                 </div>
 
                 <!-- Modul 6: English is Easy! (Metode Carakita) -->
-                <div onclick="selectBook(6)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-cyan-500/40 hover:border-cyan-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(6)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-cyan-500/40 hover:border-cyan-500 shadow-sm cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 font-bold text-xs px-2.5 py-1 rounded-lg">🩵 Modul 6 • Metode Carakita</span>
@@ -264,7 +264,7 @@
                 </div>
 
                 <!-- Modul 7: Buku Daftar Kata & Aturan Praktis EC -->
-                <div onclick="selectBook(7)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-teal-500/40 hover:border-teal-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(7)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-teal-500/40 hover:border-teal-500 shadow-sm cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 font-bold text-xs px-2.5 py-1 rounded-lg">📖 Modul 7 • Kamus & Aturan EC</span>
@@ -367,7 +367,7 @@
 
                     <!-- Progress Bar -->
                     <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                        <div id="quiz-progress-bar" class="bg-[#58CC02] h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+                        <div id="quiz-progress-bar" class="bg-brand-600 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
                     </div>
 
                     <!-- Question Content -->
@@ -441,56 +441,103 @@
                 <div id="materi-container-book1" class="space-y-6">
                     <div class="flex overflow-x-auto gap-2 pb-2 no-scrollbar">
                         <button onclick="showMateriSection('sec-pilar1', this)" class="materi-tab-b1 min-h-[44px] bg-brand-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap shadow-sm">1. Dasar Kalimat</button>
-                        <button onclick="showMateriSection('sec-pilar2', this)" class="materi-tab-b1 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">2. Keluarga Subjek</button>
+                        <button onclick="showMateriSection('sec-pilar2', this)" class="materi-tab-b1 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">2. 8 Parts of Speech</button>
                         <button onclick="showMateriSection('sec-pilar3', this)" class="materi-tab-b1 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">3. Tenses Dasar</button>
                         <button onclick="showMateriSection('sec-pilar4', this)" class="materi-tab-b1 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">4. Cheat Sheet</button>
                     </div>
 
-                    <div id="sec-pilar1" class="materi-section-b1 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 1: Dasar Kalimat (The Sentence)</h4>
-                        <p>Kalimat adalah kumpulan kata yang menyampaikan satu pikiran utuh. Wajib memiliki <strong>Subject</strong> dan <strong>Predicate</strong>.</p>
+                    <div id="sec-pilar1" class="materi-section-b1 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 1: Dasar Kalimat (The Sentence)</h4>
+                        <p class="text-xs md:text-sm">Kalimat adalah kumpulan kata yang menyampaikan satu pikiran utuh. Setiap kalimat Bahasa Inggris wajib memiliki minimal dua unsur utama: <strong>Subject</strong> (pelaku/topik) dan <strong>Predicate</strong> (kata kerja atau <em>to be</em>).</p>
                         <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700">
-                            <p class="font-bold text-xs uppercase text-slate-400">Pola Rumus:</p>
-                            <code class="block font-mono text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40 p-2 rounded-lg text-xs md:text-sm">[Subject] + [Predicate (Verb / To Be)]</code>
+                            <p class="font-bold text-xs uppercase text-slate-400">Rumus Inti Kalimat:</p>
+                            <code class="block font-mono text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40 p-2.5 rounded-lg text-xs md:text-sm">[Subject] + [Predicate (Verb / To Be)] + (Object / Complement)</code>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-1">
+                                <p class="font-bold text-emerald-800 dark:text-emerald-300">1. Kalimat Verbal (Memakai Kata Kerja)</p>
+                                <p>• <em>Birds <strong>fly</strong>.</em> (Intransitif — tanpa objek)</p>
+                                <p>• <em>She <strong>reads</strong> a novel every night.</em> (Transitif — butuh objek)</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 space-y-1">
+                                <p class="font-bold text-sky-800 dark:text-sky-300">2. Kalimat Nominal (Memakai To Be)</p>
+                                <p>• <em>He <strong>is</strong> a doctor.</em> (To Be + Noun)</p>
+                                <p>• <em>They <strong>are</strong> very diligent.</em> (To Be + Adjective)</p>
+                            </div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 text-xs space-y-1">
+                            <p class="font-bold text-amber-800 dark:text-amber-300">4 Jenis Kalimat Berdasarkan Fungsi:</p>
+                            <p>• <strong>Declarative (Berita):</strong> <em>I study English daily.</em> • <strong>Interrogative (Tanya):</strong> <em>Do you study English?</em></p>
+                            <p>• <strong>Imperative (Perintah):</strong> <em>Open the door, please!</em> • <strong>Exclamatory (Seruan):</strong> <em>What a beautiful day!</em></p>
                         </div>
                     </div>
-                    <div id="sec-pilar2" class="materi-section-b1 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 2: Parts of Speech</h4>
-                        <p>Subjek diisi Noun atau Pronoun, dan diterangkan oleh Adjective (Kata Sifat).</p>
+
+                    <div id="sec-pilar2" class="materi-section-b1 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 2: 8 Parts of Speech (Kelas Kata)</h4>
+                        <p class="text-xs md:text-sm">Memahami fungsi setiap kata dalam kalimat adalah kunci menyusun kalimat yang bebas kesalahan gramatika.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">1. Noun (Kata Benda):</strong> Orang, tempat, benda, konsep. <em>(book, teacher, happiness)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">2. Pronoun (Kata Ganti):</strong> Menggantikan noun. <em>(I, you, they, we, he, she, it)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">3. Verb (Kata Kerja):</strong> Menyatakan aksi atau keadaan. <em>(write, run, is, seem)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">4. Adjective (Kata Sifat):</strong> Menerangkan noun/pronoun. <em>(smart, tall, blue)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">5. Adverb (Kata Keterangan):</strong> Menerangkan verb/adj/kalimat. <em>(quickly, yesterday, very)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">6. Preposition (Kata Depan):</strong> Hubungan ruang/waktu. <em>(in, on, at, under, from)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">7. Conjunction (Kata Sambung):</strong> Menghubungkan kata/klausa. <em>(and, but, because, although)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700"><strong class="text-brand-600">8. Interjection (Kata Seru):</strong> Ekspresi emosi spontan. <em>(Wow!, Oh!, Hurray!)</em></div>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-800 text-xs space-y-1">
+                            <p class="font-bold text-indigo-800 dark:text-indigo-300">Aturan Pembentukan Jamak (Plural Nouns):</p>
+                            <p>• Umum: tambah <strong>-s</strong> (<em>book ➔ books</em>) • Akhiran -s/-sh/-ch/-x: tambah <strong>-es</strong> (<em>box ➔ boxes</em>)</p>
+                            <p>• Konsonan + y: ubah <strong>-ies</strong> (<em>city ➔ cities</em>) • Tak beraturan: <em>child ➔ children, man ➔ men, tooth ➔ teeth, mouse ➔ mice</em>.</p>
+                        </div>
                     </div>
-                    <div id="sec-pilar3" class="materi-section-b1 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 3: Tenses Dasar</h4>
-                        <p>Pengenalan Simple Present, Simple Past, dan Continuous Tense.</p>
+
+                    <div id="sec-pilar3" class="materi-section-b1 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 3: Tenses Dasar Wajib Kuasai</h4>
+                        <p class="text-xs md:text-sm">Tiga tenses utama untuk komunikasi sehari-hari beserta rumus positif, negatif, dan tanya:</p>
+                        <div class="space-y-3 text-xs">
+                            <div class="p-4 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 space-y-1.5">
+                                <p class="font-extrabold text-emerald-800 dark:text-emerald-300">1. Simple Present Tense (Kebiasaan & Fakta Umum)</p>
+                                <p><strong>Rumus:</strong> (+) S + V1 (+ s/es utk He/She/It) | (-) S + do/does not + V1 | (?) Do/Does + S + V1?</p>
+                                <p><strong>Contoh:</strong> <em>She <strong>drinks</strong> coffee every morning. / They <strong>do not live</strong> here.</em></p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 space-y-1.5">
+                                <p class="font-extrabold text-amber-800 dark:text-amber-300">2. Simple Past Tense (Kejadian Selesai di Masa Lampau)</p>
+                                <p><strong>Rumus:</strong> (+) S + V2 | (-) S + did not + V1 | (?) Did + S + V1?</p>
+                                <p><strong>Contoh:</strong> <em>I <strong>visited</strong> Bali last month. / Did you <strong>buy</strong> that book yesterday?</em></p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800 space-y-1.5">
+                                <p class="font-extrabold text-sky-800 dark:text-sky-300">3. Present Continuous Tense (Sedang Terjadi Sekarang)</p>
+                                <p><strong>Rumus:</strong> (+) S + is/am/are + V-ing | (-) S + is/am/are not + V-ing | (?) Is/Am/Are + S + V-ing?</p>
+                                <p><strong>Contoh:</strong> <em>We <strong>are studying</strong> English grammar right now.</em></p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="sec-pilar4" class="materi-section-b1 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 4: Cheat Sheet Ringkasan Buku 1</h4>
+
+                    <div id="sec-pilar4" class="materi-section-b1 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Pilar 4: Cheat Sheet Ringkasan Buku 1</h4>
                         <div class="overflow-x-auto">
                             <table class="w-full text-xs text-left border-collapse border border-slate-200 dark:border-slate-700">
                                 <thead>
                                     <tr class="bg-slate-100 dark:bg-slate-700 text-slate-800 dark:text-slate-200">
-                                        <th class="p-2 border border-slate-200 dark:border-slate-700">Topik</th>
-                                        <th class="p-2 border border-slate-200 dark:border-slate-700">Rumus</th>
-                                        <th class="p-2 border border-slate-200 dark:border-slate-700">Contoh</th>
+                                        <th class="p-2.5 border border-slate-200 dark:border-slate-700">Topik</th>
+                                        <th class="p-2.5 border border-slate-200 dark:border-slate-700">Rumus</th>
+                                        <th class="p-2.5 border border-slate-200 dark:border-slate-700">Contoh</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
-                                    <tr>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Simple Sentence</td>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700">S + V / S + To Be + Adj</td>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700">Birds fly. / She is nice.</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Plural Noun</td>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700">Noun + -s / -es</td>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700">Books, Boxes</td>
-                                    </tr>
-                                    <tr>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">Present Tense</td>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700">S + V1 (-s/-es)</td>
-                                        <td class="p-2 border border-slate-200 dark:border-slate-700">He drinks tea every morning.</td>
-                                    </tr>
+                                    <tr><td class="p-2.5 border font-bold">Simple Sentence</td><td class="p-2.5 border">S + V / S + To Be + Adj</td><td class="p-2.5 border">Birds fly. / She is nice.</td></tr>
+                                    <tr><td class="p-2.5 border font-bold">Plural Noun</td><td class="p-2.5 border">Noun + -s / -es / -ies</td><td class="p-2.5 border">Books, Boxes, Cities</td></tr>
+                                    <tr><td class="p-2.5 border font-bold">Present Tense</td><td class="p-2.5 border">S + V1 (-s/-es)</td><td class="p-2.5 border">He drinks tea every morning.</td></tr>
+                                    <tr><td class="p-2.5 border font-bold">Past Tense</td><td class="p-2.5 border">S + V2 / did not + V1</td><td class="p-2.5 border">She went home. / Did she go?</td></tr>
+                                    <tr><td class="p-2.5 border font-bold">Continuous</td><td class="p-2.5 border">S + is/am/are + V-ing</td><td class="p-2.5 border">They are playing football.</td></tr>
                                 </tbody>
                             </table>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-800 text-xs space-y-1">
+                            <p class="font-bold text-rose-700 dark:text-rose-300">Kesalahan Umum yang Harus Dihindari:</p>
+                            <p>❌ <em>She is go to school.</em> ➔ ✅ <em>She <strong>goes</strong> to school.</em> (Jangan gabungkan <em>is</em> + V1)</p>
+                            <p>❌ <em>He didn't went yesterday.</em> ➔ ✅ <em>He didn't <strong>go</strong> yesterday.</em> (Setelah <em>did</em>, kembali ke V1)</p>
                         </div>
                     </div>
                 </div>
@@ -499,27 +546,56 @@
                 <div id="materi-container-book2" class="hidden space-y-6">
                     <div class="flex overflow-x-auto gap-2 pb-2 no-scrollbar">
                         <button onclick="showMateriSectionB2('sec-b2-1', this)" class="materi-tab-b2 min-h-[44px] bg-brand-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap shadow-sm">1. Words & Phrases</button>
-                        <button onclick="showMateriSectionB2('sec-b2-2', this)" class="materi-tab-b2 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">2. Sentence Patterns</button>
+                        <button onclick="showMateriSectionB2('sec-b2-2', this)" class="materi-tab-b2 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">2. 5 Sentence Patterns</button>
                     </div>
 
-                    <div id="sec-b2-1" class="materi-section-b2 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">1. Words and Phrases</h4>
-                        <p>Memahami frasa (Noun phrase, Verb phrase, Prepositional phrase) yang bekerja sebagai satu kesatuan fungsi.</p>
+                    <div id="sec-b2-1" class="materi-section-b2 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">1. Words and Phrases (Kata & Frasa)</h4>
+                        <p class="text-xs md:text-sm"><strong>Phrase (Frasa)</strong> adalah gabungan dua kata atau lebih yang tidak memiliki pasangan Subject-Predicate lengkap, tetapi bekerja sebagai satu kesatuan fungsi gramatika (seperti Noun, Verb, Adjective, atau Adverb).</p>
                         <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700 text-xs">
-                            <p class="font-bold text-slate-700 dark:text-slate-300">Struktur Noun Phrase:</p>
-                            <p class="text-slate-600 dark:text-slate-400">Determiner + Pre-modifier + Head Noun + Post-modifier (misal: <em>The clever student in the class</em>).</p>
+                            <p class="font-bold text-brand-600 dark:text-brand-400">Bedah Struktur Noun Phrase (Frasa Benda):</p>
+                            <code class="block font-mono bg-white dark:bg-slate-800 p-2 rounded-lg border">Determiner + Pre-modifier (Adj) + Head Noun + Post-modifier (Prep. Phrase)</code>
+                            <p class="text-slate-600 dark:text-slate-300">Contoh: <em><strong>The</strong> (Det) <strong>clever</strong> (Pre-mod) <strong>student</strong> (Head) <strong>in the front row</strong> (Post-mod)</em> ➔ Seluruh frasa ini berfungsi sebagai satu <strong>Subject</strong>!</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 space-y-1">
+                                <p class="font-bold text-sky-800 dark:text-sky-300">Verb Phrase (Frasa Kata Kerja)</p>
+                                <p>Gabungan kata bantu (auxiliary/modal) + kata kerja utama.</p>
+                                <p>Contoh: <em><strong>has been working</strong>, <strong>will have finished</strong>, <strong>might be sleeping</strong></em>.</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800 space-y-1">
+                                <p class="font-bold text-purple-800 dark:text-purple-300">Prepositional Phrase (Frasa Preposisi)</p>
+                                <p>Preposisi + Objek (Noun/Pronoun). Berfungsi menerangkan tempat, waktu, atau pemilik.</p>
+                                <p>Contoh: <em><strong>on the wooden table</strong>, <strong>before midnight</strong>, <strong>with my friends</strong></em>.</p>
+                            </div>
                         </div>
                     </div>
-                    <div id="sec-b2-2" class="materi-section-b2 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">2. Sentence Patterns</h4>
-                        <p>5 Pola dasar kalimat: SV, SVO, SVC, SVOO, dan SVOC.</p>
-                        <ul class="list-disc list-inside text-xs space-y-1.5 text-slate-600 dark:text-slate-300">
-                            <li><strong>SV:</strong> <em>The baby sleeps.</em></li>
-                            <li><strong>SVO:</strong> <em>She bought a book.</em></li>
-                            <li><strong>SVC:</strong> <em>He is intelligent.</em></li>
-                            <li><strong>SVOO:</strong> <em>She gave me a gift.</em></li>
-                            <li><strong>SVOC:</strong> <em>They painted the wall blue.</em></li>
-                        </ul>
+
+                    <div id="sec-b2-2" class="materi-section-b2 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">2. Five Basic Sentence Patterns (5 Pola Kalimat Dasar)</h4>
+                        <p class="text-xs md:text-sm">Hampir seluruh kalimat deklaratif Bahasa Inggris dibangun dari 5 pola dasar berikut:</p>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                <p class="font-extrabold text-brand-600">Pola 1: S + V (Subject + Intransitive Verb)</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-1">Kata kerja tidak membutuhkan objek. Contoh: <em>The baby <strong>sleeps</strong>. / The sun <strong>rises</strong> in the east.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                <p class="font-extrabold text-brand-600">Pola 2: S + V + O (Subject + Monotransitive Verb + Direct Object)</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-1">Kata kerja membutuhkan satu objek langsung. Contoh: <em>She <strong>bought a book</strong>. / They <strong>built a bridge</strong>.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                <p class="font-extrabold text-brand-600">Pola 3: S + V + C (Subject + Linking Verb + Subject Complement)</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-1">Pelengkap menerangkan/mengidentifikasikan subjek. Contoh: <em>He <strong>is intelligent</strong>. / The soup <strong>tastes delicious</strong>.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                <p class="font-extrabold text-brand-600">Pola 4: S + V + IO + DO (Ditransitive Verb + Indirect Object + Direct Object)</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-1">Penerima (IO) diletakkan sebelum benda (DO). Contoh: <em>She <strong>gave me a gift</strong>.</em> (atau: <em>She gave a gift <strong>to me</strong>.</em>)</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                                <p class="font-extrabold text-brand-600">Pola 5: S + V + O + OC (Complex Transitive + Object + Object Complement)</p>
+                                <p class="text-slate-600 dark:text-slate-300 mt-1">OC menerangkan kondisi/status baru dari Objek. Contoh: <em>They <strong>painted the wall blue</strong>. / We <strong>elected him leader</strong>.</em></p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -533,38 +609,84 @@
                         <button onclick="showMateriSectionB3('sec-b3-5', this)" class="materi-tab-b3 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">5. Articles (A, An, The)</button>
                     </div>
 
-                    <div id="sec-b3-1" class="materi-section-b3 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">1. Modal Auxiliary Verbs</h4>
-                        <p>Modal auxiliary seperti <em>can, could, may, might, will, would, shall, should, must, ought to</em> digunakan untuk memodifikasi makna kata kerja utama.</p>
-                        <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700">
-                            <p class="font-bold text-xs uppercase text-slate-400">Aturan Penting:</p>
-                            <ul class="list-disc list-inside text-xs space-y-1 text-slate-600 dark:text-slate-300">
-                                <li>Selalu diikuti Bare Infinitive (Verb 1 murni): <em>You can help me.</em></li>
-                                <li>Tidak boleh didahului/diikuti 'to': <em>We can cook</em> (BUKAN <em>We can to cook</em>).</li>
-                                <li>Dua modal tidak boleh berdampingan secara langsung.</li>
-                            </ul>
+                    <div id="sec-b3-1" class="materi-section-b3 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">1. Modal Auxiliary Verbs</h4>
+                        <p class="text-xs md:text-sm">Modal auxiliary (<em>can, could, may, might, will, would, shall, should, must, ought to</em>) memodifikasi makna kata kerja utama untuk menyatakan kemampuan, izin, saran, atau keharusan.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Can / Could:</strong> Kemampuan & izin sopan. <em>(Can you help me? / Could I sit here?)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>May / Might:</strong> Kemungkinan & izin formal. <em>(It might rain tonight.)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Should / Ought to:</strong> Saran / nasihat. <em>(You should see a doctor.)</em></div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Must:</strong> Keharusan mutlak / kesimpulan kuat. <em>(Students must wear uniforms.)</em></div>
+                        </div>
+                        <div class="p-4 bg-amber-50/70 dark:bg-amber-950/30 rounded-xl space-y-1 border border-amber-200 dark:border-amber-800 text-xs">
+                            <p class="font-bold text-amber-800 dark:text-amber-300">Aturan Emas Modals:</p>
+                            <p>• Selalu diikuti Bare Infinitive (V1 murni tanpa <em>to</em> dan tanpa <em>-s/-ed</em>): <em>She <strong>can swim</strong></em> (BUKAN <em>She can swims / can to swim</em>).</p>
+                            <p>• Dua modal tidak boleh berdampingan langsung (gunakan <em>will be able to</em> sebagai pengganti <em>will can</em>).</p>
                         </div>
                     </div>
-                    <div id="sec-b3-2" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">2. WH-Questions (5W1H)</h4>
-                        <p>Pembentukan pertanyaan menggunakan <em>What, Who, Whom, Where, When, Why, Which, Whose, dan How</em>.</p>
-                        <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700">
-                            <p class="font-bold text-xs uppercase text-slate-400">Rumus Umum:</p>
-                            <code class="block font-mono text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40 p-2 rounded-lg text-xs md:text-sm">[WH Question] + [Auxiliary / Modal] + [Subject] + [Main Verb]?</code>
+
+                    <div id="sec-b3-2" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">2. WH-Questions (5W1H)</h4>
+                        <p class="text-xs md:text-sm">Pembentukan pertanyaan informasi menggunakan <em>What, Who, Whom, Whose, Which, Where, When, Why, dan How</em>.</p>
+                        <div class="p-3.5 bg-slate-50 dark:bg-slate-900 rounded-xl border text-xs">
+                            <p class="font-bold text-slate-400 uppercase mb-1">Rumus Umum Object Question:</p>
+                            <code class="block font-mono text-brand-600 dark:text-brand-400">[WH Question] + [Auxiliary / Modal] + [Subject] + [Main Verb]?</code>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Who vs Whom:</strong> <em>Who</em> menanyakan subjek (<em>Who called you?</em>); <em>Whom</em> menanyakan objek formal (<em>Whom did you meet?</em>).</div>
+                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Whose vs Which:</strong> <em>Whose</em> menanyakan kepemilikan (<em>Whose bag is this?</em>); <em>Which</em> menanyakan pilihan terbatas (<em>Which color do you prefer?</em>).</div>
                         </div>
                     </div>
-                    <div id="sec-b3-3" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">3. Linking Verbs</h4>
-                        <p>Kata kerja yang menghubungkan Subjek dengan Complement (Adjective, Noun, Adverb) tanpa menyatakan aksi fisik.</p>
-                        <p class="text-xs">Contoh: <em>appear, become, feel, get, grow, look, prove, remain, seem, smell, sound, stay, taste, turn</em>.</p>
+
+                    <div id="sec-b3-3" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">3. Linking Verbs (Kata Kerja Penghubung)</h4>
+                        <p class="text-xs md:text-sm">Kata kerja yang menghubungkan Subjek dengan Pelengkap (<strong>Adjective</strong> atau <strong>Noun</strong>), bukan menyatakan aksi fisik. Kata setelah Linking Verb berbentuk <strong>Adjective</strong>, bukan Adverb!</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 space-y-1">
+                                <p class="font-bold text-emerald-800 dark:text-emerald-300">Sensory Linking Verbs (Pancaindra)</p>
+                                <p>• <em>look, sound, smell, taste, feel</em></p>
+                                <p>• Contoh: <em>The cake <strong>smells good</strong>.</em> (BUKAN <em>smells well</em>)</p>
+                                <p>• Contoh: <em>You <strong>look tired</strong> today.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200 dark:border-sky-800 space-y-1">
+                                <p class="font-bold text-sky-800 dark:text-sky-300">State & Change Linking Verbs</p>
+                                <p>• <em>be, seem, appear, become, get, grow, remain, stay, turn</em></p>
+                                <p>• Contoh: <em>The weather <strong>turned cold</strong>. / She <strong>remained calm</strong>.</em></p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="sec-b3-4" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">4. Conjunctions (FANBOYS)</h4>
-                        <p>Coordinating conjunctions disingkat <strong>FANBOYS</strong> (For, And, Nor, But, Or, Yet, So) menghubungkan kata, frasa, atau klausa yang setara.</p>
+
+                    <div id="sec-b3-4" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">4. Conjunctions (FANBOYS & Correlative)</h4>
+                        <p class="text-xs md:text-sm"><strong>FANBOYS</strong> menghubungkan dua elemen setara (kata, frasa, atau klausa independen):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs">
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>F - For (karena):</strong> <em>I stayed home, for it rained.</em></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>A - And (dan):</strong> <em>Rina and Budi study hard.</em></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>N - Nor (tidak juga):</strong> <em>He doesn't smoke, nor does he drink.</em></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>B - But (tetapi):</strong> <em>She is small, but she is strong.</em></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>O - Or (atau):</strong> <em>Do you want tea or coffee?</em></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Y - Yet (namun):</strong> <em>It was cold, yet he went swimming.</em></div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border sm:col-span-2 lg:col-span-3"><strong>S - So (jadi/sehingga):</strong> <em>I was tired, so I went to bed early.</em></div>
+                        </div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300"><strong>Correlative Conjunctions:</strong> <em>both...and, either...or, neither...nor, not only...but also</em> (wajib paralel!). Contoh: <em>She is <strong>not only</strong> smart <strong>but also</strong> kind.</em></p>
                     </div>
-                    <div id="sec-b3-5" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">5. Articles (A, An, The)</h4>
-                        <p>Penggunaan <strong>Indefinite Articles</strong> (<em>a/an</em> untuk benda tak tentu) dan <strong>Definite Article</strong> (<em>the</em> untuk benda spesifik).</p>
+
+                    <div id="sec-b3-5" class="materi-section-b3 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">5. Articles (A, An, The & Zero Article)</h4>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border">
+                                <p class="font-bold text-brand-600">Indefinite Articles: A / AN (Benda tunggal umum/belum spesifik)</p>
+                                <p class="mt-1">Berdasarkan <strong>bunyi pengucapan awal</strong>, bukan sekadar huruf! <strong>A</strong> untuk bunyi konsonan (<em>a book, <strong>a university</strong> [yu-ni-ver-si-ti]</em>). <strong>An</strong> untuk bunyi vokal (<em>an apple, <strong>an hour</strong> [a-wer], <strong>an honest man</strong></em>).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border">
+                                <p class="font-bold text-brand-600">Definite Article: THE (Sudah spesifik / disebut ulang / unik)</p>
+                                <p class="mt-1">Contoh: <em>I saw a cat. <strong>The</strong> cat was black.</em> Dipakai juga untuk benda unik (<em>the sun, the moon</em>), superlatif (<em>the best</em>), sungai/lautan (<em>the Nile</em>).</p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border">
+                                <p class="font-bold text-brand-600">Zero Article (Tanpa A/An/The)</p>
+                                <p class="mt-1">Untuk pernyataan umum jamak (<em>Cats are cute</em>), bahasa (<em>English</em>), olahraga (<em>football</em>), nama makanan harian (<em>breakfast</em>), dan nama kota/negara tunggal (<em>Indonesia, Jakarta</em>).</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -578,32 +700,91 @@
                         <button onclick="showMateriSectionB4('sec-b4-5', this)" class="materi-tab-b4 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">5. Passive Voice</button>
                     </div>
 
-                    <div id="sec-b4-1" class="materi-section-b4 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Present Continuous & Present Simple</h4>
-                        <p><strong>Present Continuous</strong> (<em>I am doing</em>) digunakan untuk aksi yang sedang berlangsung saat bicara atau situasi sementara. <strong>Present Simple</strong> (<em>I do</em>) untuk kebiasaan, kebenaran umum, dan situasi permanen.</p>
-                        <div class="p-4 bg-slate-50 dark:bg-slate-900 rounded-xl space-y-2 border border-slate-100 dark:border-slate-700 text-xs">
-                            <p class="font-bold">Stative Verbs (Tidak biasa dipakai di Continuous):</p>
-                            <p class="text-slate-600 dark:text-slate-300"><em>like, want, need, prefer, know, realise, understand, recognise, believe, suppose, remember, mean, belong, fit, contain, consist, seem.</em></p>
+                    <div id="sec-b4-1" class="materi-section-b4 space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Unit 1–4: Present Continuous & Present Simple</h4>
+                        <p class="text-xs md:text-sm"><strong>Present Continuous</strong> (<em>I am doing</em>) untuk aksi yang sedang berlangsung di sekitar waktu bicara atau situasi sementara. <strong>Present Simple</strong> (<em>I do</em>) untuk kebiasaan, fakta ilmiah, dan situasi permanen.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 bg-slate-50 dark:bg-slate-900 rounded-xl border space-y-1">
+                                <p class="font-bold text-brand-600">Stative Verbs (Tidak dipakai di Continuous)</p>
+                                <p><em>like, want, need, prefer, know, realise, understand, believe, remember, belong, fit, contain, seem.</em></p>
+                                <p>✅ <em>I <strong>know</strong> the answer.</em> (❌ <em>I am knowing</em>)</p>
+                            </div>
+                            <div class="p-3.5 bg-slate-50 dark:bg-slate-900 rounded-xl border space-y-1">
+                                <p class="font-bold text-brand-600">Perubahan Makna (Think / Have / See)</p>
+                                <p>• <em>I <strong>think</strong> it's good</em> (opini) vs <em>I'<strong>m thinking</strong> about it</em> (mempertimbangkan).</p>
+                                <p>• <em>He <strong>has</strong> a car</em> (punya) vs <em>He'<strong>s having</strong> dinner</em> (sedang makan).</p>
+                            </div>
                         </div>
                     </div>
-                    <div id="sec-b4-2" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Present Perfect Continuous</h4>
-                        <p><strong>have/has been + -ing</strong> digunakan untuk aktivitas yang baru saja berhenti atau masih berlanjut hingga sekarang, menekankan durasi (<em>How long / for / since</em>).</p>
+
+                    <div id="sec-b4-2" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Unit 9–12: Present Perfect Continuous vs Simple</h4>
+                        <p class="text-xs md:text-sm"><strong>have/has been + V-ing</strong> menekankan <strong>durasi / aktivitas</strong> yang berlangsung dari masa lalu hingga sekarang (<em>How long, for, since</em>). <strong>have/has + V3</strong> menekankan <strong>hasil akhir / jumlah</strong> yang sudah selesai.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-800 space-y-1">
+                                <p class="font-bold text-amber-800 dark:text-amber-300">Present Perfect Continuous (Fokus Proses/Durasi)</p>
+                                <p>• <em>It <strong>has been raining</strong> for two hours.</em></p>
+                                <p>• <em>My hands are dirty because I'<strong>ve been repairing</strong> the bike.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-800 space-y-1">
+                                <p class="font-bold text-emerald-800 dark:text-emerald-300">Present Perfect Simple (Fokus Hasil/Jumlah)</p>
+                                <p>• <em>She <strong>has written</strong> ten pages today.</em> (Berapa banyak = Simple)</p>
+                                <p>• <em>I'<strong>ve repaired</strong> the bike.</em> (Sudah beres siap pakai)</p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="sec-b4-3" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Must, Can't & Needn't</h4>
-                        <p><strong>Must</strong> (kepastian positif / keharusan), <strong>Can't</strong> (ketidakmungkinan), <strong>Needn't</strong> (ketidakperluan). Perhatikan <em>needn't have done</em> vs <em>didn't need to do</em>.</p>
+
+                    <div id="sec-b4-3" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Unit 28–32: Must, Can't & Needn't</h4>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border">
+                                <p class="font-bold text-brand-600">Must vs Can't (Deduksi / Kesimpulan Logis)</p>
+                                <p>• <strong>Must</strong> (pasti ya): <em>You've been walking all day. You <strong>must be</strong> tired.</em></p>
+                                <p>• <strong>Can't</strong> (pasti bukan/tidak mungkin): <em>You just ate lunch! You <strong>can't be</strong> hungry already.</em></p>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border">
+                                <p class="font-bold text-brand-600">Mustn't vs Needn't / Don't have to</p>
+                                <p>• <strong>Mustn't</strong> = Dilarang keras (<em>You mustn't tell anyone</em>).</p>
+                                <p>• <strong>Needn't / Don't have to</strong> = Tidak perlu/tidak wajib (<em>You needn't rush, we have plenty of time</em>).</p>
+                                <p>• <strong>Needn't have + V3</strong> = Sudah terlanjur dilakukan padahal ternyata tidak perlu (<em>He needn't have bought milk because we already had two bottles</em>).</p>
+                            </div>
+                        </div>
                     </div>
-                    <div id="sec-b4-4" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Conditionals & Wish</h4>
-                        <p>Penggunaan pengandaian tipe 2 (<em>If I did, I would...</em>) dan pengandaian masa lalu tipe 3 (<em>If I had known, I would have...</em>).</p>
+
+                    <div id="sec-b4-4" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Unit 38–41: Conditionals & Wish</h4>
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Type 1 (Nyata/Mungkin Terjadi):</strong> <em>If + Present Simple, will + V1</em> ➔ <em>If I find her address, I'll send her an invitation.</em></div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Type 2 (Khayalan Masa Kini):</strong> <em>If + Past Simple (V2/were), would + V1</em> ➔ <em>If I <strong>were</strong> you, I <strong>would accept</strong> the offer.</em></div>
+                            <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900 border"><strong>Type 3 (Penyesalan Masa Lalu):</strong> <em>If + had + V3, would have + V3</em> ➔ <em>If I <strong>had known</strong> you were in hospital, I <strong>would have visited</strong> you.</em></div>
+                            <div class="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800"><strong>I Wish:</strong> Harapan sekarang pakai V2/were (<em>I wish I <strong>knew</strong> his number</em>); penyesalan masa lalu pakai had + V3 (<em>I wish I <strong>hadn't said</strong> that</em>).</div>
+                        </div>
                     </div>
-                    <div id="sec-b4-5" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-800 rounded-2xl p-5 md:p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
-                        <h4 class="font-bold text-base md:text-lg text-brand-600 dark:text-brand-400">Passive Voice</h4>
-                        <p>Struktur kalimat pasif <strong>Subject + Be + Past Participle (V3)</strong>. Menekankan pada objek yang dikenai tindakan daripada pelakunya.</p>
+
+                    <div id="sec-b4-5" class="materi-section-b4 hidden space-y-4 text-sm leading-relaxed bg-white dark:bg-slate-900 rounded-2xl p-5 md:p-6 border-2 border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="font-extrabold text-base md:text-lg text-brand-600 dark:text-brand-400">Unit 42–44: Passive Voice (Struktur & Transformasi)</h4>
+                        <p class="text-xs md:text-sm">Struktur pasif: <strong>Subject + Be (sesuai tense) + Past Participle (V3)</strong>. Gunakan ketika fokus utama adalah objek atau pelakunya tidak penting/tidak diketahui.</p>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-xs text-left border-collapse border border-slate-200 dark:border-slate-700">
+                                <thead>
+                                    <tr class="bg-slate-100 dark:bg-slate-700">
+                                        <th class="p-2 border">Tense</th>
+                                        <th class="p-2 border">Active</th>
+                                        <th class="p-2 border">Passive</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="p-2 border font-bold">Present Simple</td><td class="p-2 border">Somebody cleans this room.</td><td class="p-2 border text-brand-600 font-semibold">This room <strong>is cleaned</strong>.</td></tr>
+                                    <tr><td class="p-2 border font-bold">Past Simple</td><td class="p-2 border">Somebody stole my car.</td><td class="p-2 border text-brand-600 font-semibold">My car <strong>was stolen</strong>.</td></tr>
+                                    <tr><td class="p-2 border font-bold">Present Continuous</td><td class="p-2 border">They are building a road.</td><td class="p-2 border text-brand-600 font-semibold">A road <strong>is being built</strong>.</td></tr>
+                                    <tr><td class="p-2 border font-bold">Present Perfect</td><td class="p-2 border">They have cancelled the flight.</td><td class="p-2 border text-brand-600 font-semibold">The flight <strong>has been cancelled</strong>.</td></tr>
+                                    <tr><td class="p-2 border font-bold">Modal (will/can)</td><td class="p-2 border">They will fix the roof.</td><td class="p-2 border text-brand-600 font-semibold">The roof <strong>will be fixed</strong>.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
-            
+
                 <!-- Book 5 Container (IELTS Vocabulary & Synonyms Hub) -->
                 <div id="materi-container-book5" class="hidden space-y-6">
                     <!-- IELTS Sub Tabs with Dynamic Count Badges -->
@@ -781,6 +962,92 @@
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- BUKU 6 MATERI CONTAINER (English is Easy! Metode Carakita) -->
+                <div id="materi-container-book6" class="hidden space-y-6">
+                    <div class="flex overflow-x-auto gap-2 pb-2 no-scrollbar">
+                        <button onclick="showMateriSectionB6('sec-b6-1', this)" class="materi-tab-b6 min-h-[44px] bg-cyan-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap shadow-sm">1. ⏳ Lesson I: AKAN</button>
+                        <button onclick="showMateriSectionB6('sec-b6-2', this)" class="materi-tab-b6 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">2. ✅ Lesson II: SUDAH</button>
+                        <button onclick="showMateriSectionB6('sec-b6-3', this)" class="materi-tab-b6 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">3. 🔄 Lesson III: SEDANG</button>
+                        <button onclick="showMateriSectionB6('sec-b6-4', this)" class="materi-tab-b6 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">4. 📅 Lesson IV: Tanpa Akan/Sudah/Sedang</button>
+                        <button onclick="showMateriSectionB6('sec-b6-5', this)" class="materi-tab-b6 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">5. 🎯 Lesson V: Awalan DI- (Pasif)</button>
+                        <button onclick="showMateriSectionB6('sec-b6-6', this)" class="materi-tab-b6 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">6. 🧩 Lesson VI: Tanpa Kata Kerja</button>
+                    </div>
+                    <div id="b6-lessons-wrapper" class="space-y-6"></div>
+                </div>
+
+                <!-- BUKU 7 MATERI CONTAINER (Buku Daftar Kata & Aturan Praktis EC) -->
+                <div id="materi-container-book7" class="hidden space-y-6">
+                    <div class="flex overflow-x-auto gap-2 pb-2 no-scrollbar">
+                        <button onclick="showMateriSectionB7('sec-b7-1', this)" class="materi-tab-b7 min-h-[44px] bg-teal-600 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap shadow-sm flex items-center gap-2">
+                            <span>1. 🔤 Kata Kerja (KK1-KK3)</span>
+                            <span id="badge-b7-verbs" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-white/20 text-white">474</span>
+                        </button>
+                        <button onclick="showMateriSectionB7('sec-b7-2', this)" class="materi-tab-b7 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap flex items-center gap-2">
+                            <span>2. 🎨 Kata Sifat & Keterangan</span>
+                            <span id="badge-b7-adjadv" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-200">467</span>
+                        </button>
+                        <button onclick="showMateriSectionB7('sec-b7-3', this)" class="materi-tab-b7 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">3. 🔢 Ganti, Depan & Angka</button>
+                        <button onclick="showMateriSectionB7('sec-b7-4', this)" class="materi-tab-b7 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">4. 🔗 Gabung Modal & Kalimat</button>
+                        <button onclick="showMateriSectionB7('sec-b7-5', this)" class="materi-tab-b7 min-h-[44px] bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-bold text-xs py-2.5 px-4 rounded-xl transition whitespace-nowrap">5. 📏 Aturan Baku, There & Ekspresi</button>
+                    </div>
+
+                    <div id="sec-b7-1" class="materi-section-b7 space-y-4">
+                        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="b7-verb-search" oninput="filterBook7Verbs()" placeholder="Cari kata kerja Indonesia atau Inggris (misal: makan, eat, ate, go, tulis)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="setBook7VerbType('all')" id="b7-vf-all" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold transition">Semua (474)</button>
+                                    <button onclick="setBook7VerbType('irreg')" id="b7-vf-irreg" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition">Irregular (Tak Beraturan)</button>
+                                    <button onclick="setBook7VerbType('reg')" id="b7-vf-reg" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition">Regular (-ed)</button>
+                                </div>
+                                <span id="b7-verb-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Menampilkan 474 kata kerja</span>
+                            </div>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                            <div class="overflow-x-auto max-h-[540px] overflow-y-auto">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead class="sticky top-0 bg-teal-600 text-white z-10">
+                                        <tr>
+                                            <th class="py-3 px-3 font-bold">#</th>
+                                            <th class="py-3 px-3 font-bold">Arti (Indonesia)</th>
+                                            <th class="py-3 px-3 font-bold">KK-I (Dasar)</th>
+                                            <th class="py-3 px-3 font-bold">KK-II (Lampau)</th>
+                                            <th class="py-3 px-3 font-bold">KK-III (Sudah/Pasif)</th>
+                                            <th class="py-3 px-3 font-bold text-center">Audio</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="b7-verbs-tbody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="sec-b7-2" class="materi-section-b7 hidden space-y-4">
+                        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border-2 border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+                            <div class="relative">
+                                <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                                <input type="text" id="b7-adjadv-search" oninput="filterBook7AdjAdv()" placeholder="Cari kata sifat atau keterangan (misal: rajin, diligent, kemarin, yesterday)..." class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                <div class="flex flex-wrap gap-1.5">
+                                    <button onclick="setBook7AdjAdvType('all')" id="b7-af-all" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white font-bold transition">Semua (467)</button>
+                                    <button onclick="setBook7AdjAdvType('adj')" id="b7-af-adj" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition">Kata Sifat (228)</button>
+                                    <button onclick="setBook7AdjAdvType('adv')" id="b7-af-adv" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 font-semibold transition">Kata Keterangan (239)</button>
+                                </div>
+                                <span id="b7-adjadv-status" class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Menampilkan 467 kata</span>
+                            </div>
+                        </div>
+                        <div id="b7-adjadv-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[560px] overflow-y-auto pr-1"></div>
+                    </div>
+
+                    <div id="sec-b7-3" class="materi-section-b7 hidden space-y-5"></div>
+                    <div id="sec-b7-4" class="materi-section-b7 hidden space-y-5"></div>
+                    <div id="sec-b7-5" class="materi-section-b7 hidden space-y-5"></div>
                 </div>
 </div>
 

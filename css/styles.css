@@ -19,7 +19,7 @@ body { font-family: 'Nunito', 'Inter', sans-serif; -webkit-tap-highlight-color: 
             transform: translateY(-2px);
         }
         .dark body, body.dark-bg {
-            background-color: #131F24;
+            background-color: #020617;
         }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
