@@ -1,0 +1,66 @@
+// Bank Soal Buku 1-4 & Flashcards
+// --- DATA BANK SOAL BUKU 1 ---
+        const bankSoalBook1 = [
+            { topicId: "b1_t1", topicName: "Sentence Structure", book: 1, type: "mc", question: "Manakah struktur dasar kalimat bahasa Inggris yang paling minimal dan benar?", options: ["Subject + Object", "Subject + Predicate (Verb / To Be)", "Adjective + Adverb", "Conjunction + Noun"], answer: 1, explanation: "Sebuah kalimat minimal wajib memiliki Subject dan Predicate agar menyampaikan pikiran utuh." },
+            { topicId: "b1_t1", topicName: "Sentence Structure", book: 1, type: "mc", question: "Jenis kalimat apa yang berfungsi untuk mengajukan pertanyaan?", options: ["Declarative", "Imperative", "Interrogative", "Exclamatory"], answer: 2, explanation: "Interrogative sentence adalah kalimat tanya yang biasanya diakhiri tanda tanya (?)" },
+            { topicId: "b1_t1", topicName: "Sentence Structure", book: 1, type: "text", question: "Lengkapi kalimat perintah: '... quiet, please!'", answer: "be", explanation: "Kalimat perintah langsung diawali dengan kata kerja dasar (verb 1)." },
+            { topicId: "b1_t2", topicName: "Parts of Speech", book: 1, type: "mc", question: "Dalam 'A red apple', kata 'red' berfungsi sebagai...", options: ["Noun", "Adjective", "Verb", "Adverb"], answer: 1, explanation: "'red' menerangkan kata benda 'apple'." },
+            { topicId: "b1_t3", topicName: "Tenses", book: 1, type: "mc", question: "Tense apa yang digunakan untuk rutinitas?", options: ["Simple Present Tense", "Simple Past Tense", "Present Continuous", "Future Tense"], answer: 0, explanation: "Simple Present Tense digunakan untuk rutinitas sehari-hari." }
+        ];
+
+        // --- DATA BANK SOAL BUKU 2 ---
+        const bankSoalBook2 = [
+            { topicId: "b2_t1", topicName: "Words and Phrases", book: 2, type: "mc", question: "Apakah definisi frasa (phrase) dalam struktur kalimat?", options: ["Grup kata ber-subjek dan predikat", "Grup kata tanpa subjek-predikat yang bekerja sebagai satu kesatuan", "Kata tunggal berdiri sendiri", "Klausa anak kalimat"], answer: 1, explanation: "Frasa adalah kelompok kata tanpa subjek/predikat independen." },
+            { topicId: "b2_t2", topicName: "Sentence Patterns", book: 2, type: "mc", question: "Pola dasar kalimat 'The baby sleeps' adalah...", options: ["SV", "SVO", "SVC", "SVOO"], answer: 0, explanation: "Subject + Verb intransitive." }
+        ];
+
+        // --- DATA BANK SOAL BUKU 3 (Your Basic Grammar - Mujahidah & Ahmed Sardi) ---
+        const bankSoalBook3 = [
+            { topicId: "b3_t1", topicName: "Modal Auxiliary Verbs", book: 3, type: "mc", question: "Manakah penggunaan modal auxiliary 'can' yang benar?", options: ["We can to cook amazing dishes", "We can cook amazing dishes", "We can cooking amazing dishes", "We canned cook amazing dishes"], answer: 1, explanation: "Modal Auxiliary selalu diikuti bare infinitive (kata kerja dasar tanpa 'to')." },
+            { topicId: "b3_t1", topicName: "Modal Auxiliary Verbs", book: 3, type: "text", question: "Lengkapi kalimat saran modal: 'You ... see the dentist when you have a toothache.'", answer: "should", explanation: "'Should' digunakan untuk memberikan saran atau anjuran." },
+            { topicId: "b3_t2", topicName: "WH-Questions", book: 3, type: "mc", question: "Manakah WH-Question yang tepat untuk menanyakan kepemilikan (possession)?", options: ["Which", "Whom", "Whose", "Where"], answer: 2, explanation: "'Whose' digunakan untuk menanyakan milik siapa suatu benda." },
+            { topicId: "b3_t2", topicName: "WH-Questions", book: 3, type: "mc", question: "Pertanyaan 'Whom does Agus call every morning?' menanyakan...", options: ["Subjek pelaku", "Objek orang yang dipanggil", "Waktu panggilan", "Alasan memanggil"], answer: 1, explanation: "'Whom' digunakan khusus untuk menanyakan objek berupa orang." },
+            { topicId: "b3_t3", topicName: "Linking Verbs", book: 3, type: "mc", question: "Manakah yang BERFUNGSIS sebagai Linking Verb dalam kalimat?", options: ["She eats fried chicken.", "The Katiri Sala cake tastes delicious.", "He runs quickly.", "I write a story."], answer: 1, explanation: "'Tastes' menghubungkan subjek dengan adjective (delicious) tanpa tindakan aksi." },
+            { topicId: "b3_t4", topicName: "Conjunctions (FANBOYS)", book: 3, type: "text", question: "Sebutkan singkatan 7 coordinating conjunctions: F-A-N-B-O-Y-S!", answer: "fanboys", explanation: "FANBOYS singkatan dari For, And, Nor, But, Or, Yet, So." },
+            { topicId: "b3_t5", topicName: "Articles (A, An, The)", book: 3, type: "mc", question: "Penggunaan artikel yang benar sebelum bunyi konsonan / jam adalah...", options: ["A hour", "An hour", "The hour", "A hours"], answer: 1, explanation: "'Hour' diawali bunyi vokal /aʊər/, sehingga menggunakan artikel 'an'." }
+        ];
+
+        // --- DATA BANK SOAL BUKU 4 (English Grammar in Use - Raymond Murphy) ---
+
+// --- DATA BANK SOAL BUKU 4 (English Grammar in Use - Raymond Murphy) ---
+const bankSoalBook4 = [
+            { topicId: "b4_t1", topicName: "Present Continuous vs Simple", book: 4, type: "mc", question: "Manakah bentuk kalimat yang BENAR sesuai aturan Stative Verbs?", options: ["I am wanting something to eat.", "I want something to eat.", "I am knowing the answer.", "She is liking this song."], answer: 1, explanation: "Kata kerja 'want', 'know', 'like' adalah stative verbs dan tidak umum diikutsertakan dalam Present Continuous." },
+            { topicId: "b4_t2", topicName: "Present Perfect Continuous", book: 4, type: "mc", question: "Pilih bentuk kalimat yang tepat: 'How long ... English?'", options: ["are you learning", "do you learn", "have you been learning", "had you learn"], answer: 2, explanation: "Menanyakan durasi aksi yang dimulai di masa lalu dan masih berlangsung memakai Present Perfect Continuous." },
+            { topicId: "b4_t3", topicName: "Must, Can't & Needn't", book: 4, type: "mc", question: "Paul and Sarah reserved a table, but the restaurant was empty. They ... reserved a table.", options: ["mustn't have", "needn't have", "can't have", "shouldn't have"], answer: 1, explanation: "'Needn't have done' menyatakan bahwa suatu aksi telah dilakukan padahal tidak diperlukan." },
+            { topicId: "b4_t4", topicName: "Conditionals & Wish", book: 4, type: "mc", question: "Lengkapi kalimat pengandaian tipe 2: 'If I ... his number, I would phone him.'", options: ["know", "knew", "had known", "would know"], answer: 1, explanation: "Conditionals Type 2 menggunakan 'If + Past Simple, Subject + would + V1'." },
+            { topicId: "b4_t5", topicName: "Passive Voice", book: 4, type: "text", question: "Ubah ke pasif: 'Somebody built this house in 1981.' -> 'This house ... in 1981.'", answer: "was built", explanation: "Bentuk pasif Past Simple adalah was/were + V3 (was built)." }
+        ];
+
+        // --- FLASHCARD DATA ---
+        const flashcardData = [,
+            {"book": 5, "topic": "CEFR Ladder (A2-B1-C1)", "front": "Tingkatkan kata 'eat' ke level B1 dan C1 untuk IELTS!", "back": "B1: Consume, Dine\nC1: Devour, Partake of, Ingest", "explanation": "Contoh kalimat C1: 'Guests were encouraged to partake of traditional delicacies.'"},
+            {"book": 5, "topic": "CEFR Ladder (A2-B1-C1)", "front": "Tingkatkan kata 'good' dan 'bad' ke kosakata akademis IELTS Band 8!", "back": "Good -> Beneficial, Exemplary, Salutary\nBad -> Detrimental, Deleterious, Pernicious", "explanation": "Gunakan kolokasi: 'a beneficial outcome' vs 'a detrimental influence'."},
+            {"book": 5, "topic": "Reading Synonyms", "front": "Apa sinonim kata 'Improve' dan 'Danger' dalam IELTS Reading?", "back": "Improve: Enhance / Boost\nDanger: Risk / Threat", "explanation": "Reading passage sering memakai 'enhance' ketika pertanyaan menggunakan 'improve'."},
+            {"book": 5, "topic": "Academic Vocabulary", "front": "Apa arti kata 'Plethora' dan bagaimana contoh penggunaannya di Task 2?", "back": "Arti: Kelimpahan / Jumlah sangat banyak (an excess or large quantity)", "explanation": "Contoh: 'Modern citizens have access to a plethora of digital learning resources.'"},
+            {"book": 5, "topic": "Academic Vocabulary", "front": "Apa beda arti kata 'Zenith' dan 'Nadir'?", "back": "Zenith = Titik puncak kejayaan / tertinggi\nNadir = Titik terendah / titik nadir kemerosotan", "explanation": "Keduanya merupakan antonim sempurna yang sering keluar di bacaan tingkat lanjut."},
+            {"book": 5, "topic": "Phrasal Verbs", "front": "Apa arti phrasal verb 'Account for' dan 'Phase out'?", "back": "Account for = Menjelaskan alasan / Menyumbang proporsi persen\nPhase out = Menghentikan/menghapus bertahap", "explanation": "Sangat vital untuk Writing Task 1 dan Task 2."},
+            { book: 1, topic: "Sentence Structure", front: "Apa syarat minimal sebuah kalimat sah?", back: "Subject + Predicate", explanation: "Wajib memiliki pelaku (subjek) dan tindakan/kondisi (predikat)." },
+            { book: 1, topic: "Parts of Speech", front: "Di manakah posisi Adjective dalam Noun Phrase?", back: "SELALU di depan Noun", explanation: "Contoh: Red car (bukan car red)." },
+            { book: 2, topic: "Sentence Patterns", front: "Apakah singkatan pola kalimat Subject + Verb + Direct Object?", back: "SVO", explanation: "Pola monotransitif standar." },
+            { book: 3, topic: "Modal Auxiliary", front: "Apakah modal boleh diikuti 'to'?", back: "TIDAK BOLEH", explanation: "Modal harus langsung diikuti Bare Infinitive (Verb 1 dasar). Contoh: can go." },
+            { book: 3, topic: "Linking Verbs", front: "Sebutkan 5 contoh Linking Verbs!", back: "seem, look, feel, sound, taste", explanation: "Linking verbs menghubungkan subjek dengan pelengkap tanpa aksi fisik." },
+            { book: 4, topic: "Stative Verbs", front: "Apakah kata 'know' boleh dipakai dalam bentuk -ing (I am knowing)?", back: "TIDAK BOLEH", explanation: "Know adalah stative verb yang menyatakan kondisi pikiran, bukan aktivitas berproses." },
+            { book: 4, topic: "Needn't Have vs Didn't Need To", front: "Apa bedanya 'needn't have done' dan 'didn't need to do'?", back: "Needn't have: Terlanjur dilakukan walau tak perlu. Didn't need: Tidak perlu (bisa dilakukan/tidak).", explanation: "Misalnya: Needn't have reserved = sudah pesan meja padahal restoran sepi." }
+        ,
+            {"book": 6, "topic": "Lesson I: AKAN", "front": "Pola Kalimat AKAN (+ / - / ?)", "back": "(+) S + WILL + KK1\n(-) S + WILL NOT (WON'T) + KK1\n(?) WILL + S + KK1?\nSama untuk: CAN, SHOULD, MAY"},
+            {"book": 6, "topic": "Lesson II: SUDAH", "front": "Pola Kalimat SUDAH (+ / - / ?)", "back": "(+) S + HAVE/HAS + KK3\n(-) S + HAVE/HAS + NOT + KK3 (YET)\n(?) HAVE/HAS + S + KK3?\n(I/You/They/We = HAVE; He/She/It = HAS)"},
+            {"book": 6, "topic": "Lesson III: SEDANG", "front": "Pola Kalimat SEDANG (Sekarang vs Lampau)", "back": "Sekarang: S + IS/AM/ARE + KK1+ING\nLampau: S + WAS/WERE + KK1+ING\n(Digabung 'while/when' untuk kejadian lampau bersamaan)"},
+            {"book": 6, "topic": "Lesson IV: Tanpa Akan/Sudah/Sedang", "front": "Aturan DO / DOES / DID", "back": "Sekarang: S + KK1 (+ s/es utk tunggal)\nNegatif/Tanya Sekarang: DO / DOES + KK1\nLampau: S + KK2 | Negatif/Tanya: DID + KK1"},
+            {"book": 6, "topic": "Lesson V: Awalan DI- (Pasif)", "front": "Rumus Kalimat Pasif (DI-)", "back": "Akan di-: WILL BE + KK3\nSudah di-: HAVE/HAS BEEN + KK3\nSedang di-: IS/AM/ARE + BEING + KK3\nDi- (rutin/lampau): IS/AM/ARE atau WAS/WERE + KK3"},
+            {"book": 6, "topic": "Lesson VI: Tanpa Kata Kerja", "front": "Rumus Kalimat Nominal (Benda/Sifat/Ket)", "back": "Akan/Bisa: S + WILL/CAN/SHOULD/MAY + BE + ...\nSudah: S + HAVE/HAS + BEEN + ...\nSekarang: S + IS/AM/ARE + ...\nLampau: S + WAS/WERE + ..."},
+            {"book": 7, "topic": "Kata Kerja Tak Beraturan", "front": "Take / Eat / Write / See (KK1-KK2-KK3)", "back": "Take - Took - Taken (ambil)\nEat - Ate - Eaten (makan)\nWrite - Wrote - Written (tulis)\nSee - Saw - Seen (lihat)"},
+            {"book": 7, "topic": "Kata Depan (AT, IN, ON)", "front": "Kapan memakai IN, ON, dan AT?", "back": "IN: Kota, negara, bulan, tahun (in Jakarta, in 2003)\nON: Hari, tanggal, permukaan, media (on Monday, on TV)\nAT: Waktu & alamat spesifik (at 6 o'clock, at home)"},
+            {"book": 7, "topic": "Penggabungan Modal", "front": "Bagaimana menggabung 'AKAN + BISA' & 'MUNGKIN + HARUS'?", "back": "can -> (be) able to: I will be able to...\nshould -> have to: You may have to...\nwill -> (be) going to: We may be going to..."},
+            {"book": 7, "topic": "Penggabungan Kalimat", "front": "Perbedaan WHO, WHOM, WHOSE, WHICH", "back": "WHO: Orang (subjek)\nWHOM: Orang (objek)\nWHOSE: Kepemilikan ('yang ...-nya')\nWHICH: Benda"},
+            {"book": 7, "topic": "Menyatakan ADA", "front": "There is / There will be / There has been", "back": "Ada (sekarang): There is/are...\nAkan ada: There will be...\nSudah ada: There has/have been...\nTidak ada apa-apa: Nothing | Tak seorang pun: Nobody"},
+            {"book": 7, "topic": "Ekspresi Umum", "front": "I appreciate it / Pardon me / How's it going?", "back": "I appreciate it = Saya menghargainya\nPardon me = Maaf (permintaan maaf)\nHow's it going? = Bagaimana kabarmu?"}];
