@@ -28,9 +28,31 @@
     <!-- FontAwesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', sans-serif; }
+        body { font-family: 'Nunito', 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .font-mono, code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .btn-3d {
+            position: relative;
+            user-select: none;
+            border-bottom-width: 4px;
+            transition: transform 75ms ease, border-bottom-width 75ms ease, background-color 150ms ease;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(3px);
+            border-bottom-width: 1px;
+        }
+        .card-3d {
+            border-width: 2px;
+            border-bottom-width: 4px;
+            transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+        }
+        .card-3d:hover {
+            transform: translateY(-2px);
+        }
+        .dark body, body.dark-bg {
+            background-color: #131F24;
+        }
         @keyframes shake {
             0%, 100% { transform: translateX(0); }
             20%, 60% { transform: translateX(-6px); }
@@ -73,27 +95,103 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="bg-[#F8FAFC] dark:bg-[#131F24] text-[#3C3C3C] dark:text-[#E5E7EB] min-h-screen transition-colors duration-200 lg:pl-[256px]">
 
-    <!-- Top Navigation Bar -->
-    <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center gap-2">
-            <div class="flex items-center gap-3">
-                <button onclick="goHome()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-brand-50 dark:bg-slate-700 text-brand-600 dark:text-brand-400 flex items-center justify-center hover:bg-brand-100 dark:hover:bg-slate-600 transition shadow-sm" title="Beranda / Pilih Buku">
-                    <i class="fa-solid fa-house text-lg"></i>
-                </button>
+    <!-- Desktop Left Sidebar (Duolingo AppShell) -->
+    <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col justify-between border-r-2 border-[#E5E5E5] bg-white p-4 dark:border-[#2a3a40] dark:bg-[#1a2a30] lg:flex">
+        <div class="space-y-2">
+            <button onclick="goHome()" class="mb-4 flex w-full items-center gap-2.5 px-3 py-2 text-left group">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#58CC02] border-b-4 border-[#46A302] text-white text-lg shadow-sm group-hover:scale-105 transition">
+                    <i class="fa-solid fa-feather-pointed"></i>
+                </span>
                 <div>
-                    <h1 id="app-title" class="font-extrabold text-base md:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">English Grammar Pro</h1>
-                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Pilih Modul Pembelajaran (7 Modul)</p>
+                    <span class="block text-[20px] font-black tracking-tight text-[#58CC02] leading-none">English Pro</span>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">7 Modul Terpadu</span>
+                </div>
+            </button>
+
+            <button onclick="goHome()" id="side-nav-home" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-[#1CB0F6]/40 bg-[#1CB0F6]/10 px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#1CB0F6] transition">
+                <span class="text-lg">🏠</span> Beranda (7 Modul)
+            </button>
+            <button onclick="selectBook(5)" id="side-nav-5" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+                <span class="text-lg">🎯</span> IELTS Vocab
+            </button>
+            <button onclick="selectBook(6)" id="side-nav-6" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+                <span class="text-lg">🩵</span> Metode Carakita
+            </button>
+            <button onclick="selectBook(7)" id="side-nav-7" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+                <span class="text-lg">📖</span> Daftar Kata EC
+            </button>
+            <button onclick="openCombinedMode()" id="side-nav-exam" class="side-nav-item flex w-full items-center gap-3.5 rounded-2xl border-2 border-transparent px-4 py-3 text-xs font-extrabold uppercase tracking-wide text-[#777] hover:bg-[#F7F7F7] dark:text-[#9caeb5] dark:hover:bg-[#223338] transition">
+                <span class="text-lg">📝</span> Ujian Campuran
+            </button>
+        </div>
+
+        <div class="space-y-2 border-t-2 border-[#E5E5E5] pt-4 dark:border-[#2a3a40]">
+            <button onclick="toggleDarkMode()" class="btn-3d flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-[#E5E5E5] bg-slate-50 px-4 py-2.5 text-xs font-extrabold text-slate-600 hover:bg-slate-100 dark:border-[#2a3a40] dark:bg-[#131F24] dark:text-slate-300">
+                <span>Tema Tampilan</span>
+                <i id="dark-icon" class="fa-solid fa-moon text-sm text-[#FF9600]"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Mobile Bottom Tab Bar (Duolingo AppShell) -->
+    <nav class="fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-[#E5E5E5] bg-white/95 backdrop-blur-md dark:border-[#2a3a40] dark:bg-[#1a2a30]/95 lg:hidden">
+        <button onclick="goHome()" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-[#1CB0F6]">
+            <span class="text-lg">🏠</span>
+            <span>Beranda</span>
+        </button>
+        <button onclick="selectBook(5)" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+            <span class="text-lg">🎯</span>
+            <span>IELTS</span>
+        </button>
+        <button onclick="selectBook(6)" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+            <span class="text-lg">🩵</span>
+            <span>Carakita</span>
+        </button>
+        <button onclick="selectBook(7)" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+            <span class="text-lg">📖</span>
+            <span>Kamus</span>
+        </button>
+        <button onclick="openCombinedMode()" class="flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-slate-500 dark:text-slate-400">
+            <span class="text-lg">📝</span>
+            <span>Ujian</span>
+        </button>
+    </nav>
+
+    <!-- Top Navigation & StatsBar -->
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#131F24]/90 backdrop-blur-md border-b-2 border-[#E5E5E5] dark:border-[#2a3a40]">
+        <div class="max-w-4xl mx-auto px-4 py-2.5 flex justify-between items-center gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+                <button onclick="goHome()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#2a3a40] bg-white dark:bg-[#1a2a30] text-[#1CB0F6] flex items-center justify-center hover:bg-sky-50 dark:hover:bg-[#223338] transition lg:hidden shrink-0" title="Beranda / Pilih Modul">
+                    <i class="fa-solid fa-house text-base"></i>
+                </button>
+                <div class="min-w-0">
+                    <h1 id="app-title" class="font-black text-base md:text-lg tracking-tight text-slate-900 dark:text-white leading-tight truncate">English Grammar Pro</h1>
+                    <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-bold truncate">Pilih Modul Pembelajaran (7 Modul)</p>
                 </div>
             </div>
-            <div class="flex items-center gap-2">
-                <button onclick="selectBook(5)" class="min-h-[44px] px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs flex items-center gap-1.5 transition shadow-sm" title="IELTS Vocabulary & Synonym Booster">
-                    <i class="fa-solid fa-graduation-cap"></i>
-                    <span class="hidden sm:inline">IELTS Vocab</span>
-                </button>
-                <button onclick="toggleDarkMode()"  class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition" title="Ganti Mode Gelap/Terang">
-                    <i id="dark-icon" class="fa-solid fa-moon"></i>
+
+            <!-- Duolingo StatsBar -->
+            <div class="flex items-center gap-3 sm:gap-5 shrink-0">
+                <div class="flex items-center gap-1.5" title="Streak Belajar">
+                    <span class="text-lg">🔥</span>
+                    <span id="hdr-streak" class="text-sm font-black text-[#FF9600]">1</span>
+                </div>
+                <div class="flex items-center gap-1.5" title="Total Soal Dikerjakan">
+                    <span class="text-lg">💎</span>
+                    <span id="hdr-xp" class="text-sm font-black text-[#1CB0F6]">0</span>
+                </div>
+                <!-- Daily Goal Ring -->
+                <div class="relative hidden sm:block h-9 w-9 shrink-0" title="Target Harian (20 Soal)">
+                    <svg viewBox="0 0 36 36" class="h-9 w-9 -rotate-90">
+                        <circle cx="18" cy="18" r="15" fill="none" stroke="#E5E5E5" stroke-width="5" class="dark:stroke-[#2a3a40]" />
+                        <circle id="hdr-goal-circle" cx="18" cy="18" r="15" fill="none" stroke="#FFC800" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 94.2" class="transition-all duration-700" />
+                    </svg>
+                    <span id="hdr-goal-pct" class="absolute inset-0 flex items-center justify-center text-[9px] font-black text-slate-700 dark:text-white">0%</span>
+                </div>
+                <button onclick="toggleDarkMode()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#2a3a40] bg-white dark:bg-[#1a2a30] flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition lg:hidden" title="Ganti Mode Gelap/Terang">
+                    <i id="dark-icon-mobile" class="fa-solid fa-moon"></i>
                 </button>
             </div>
         </div>
@@ -104,21 +202,35 @@
 
         <!-- VIEW 1: HOME / BOOK SELECTOR -->
         <div id="view-home" class="space-y-6">
-            <div class="bg-gradient-to-br from-brand-600 via-indigo-700 to-indigo-900 rounded-3xl p-6 md:p-8 text-white shadow-xl relative overflow-hidden">
-                <div class="absolute -right-6 -bottom-6 opacity-10 text-9xl pointer-events-none">
+            <div class="bg-gradient-to-br from-[#1AB79D] via-[#12947F] to-[#0F6E5E] rounded-3xl p-6 md:p-8 text-white shadow-lg border-2 border-b-4 border-[#0C574B] relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 opacity-15 text-[140px] pointer-events-none">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
-                <div class="relative z-10 max-w-xl space-y-3">
-                    <span class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">Panduan Lengkap 7 Modul Referensi</span>
-                    <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight">Belajar Tata Bahasa Inggris Langkah demi Langkah</h2>
-                    <p class="text-indigo-100 text-xs md:text-sm leading-relaxed">Mulai dari penyusunan kalimat sederhana, pola frasa, penggunaan kata bantu praktis, hingga standar tata bahasa internasional Raymond Murphy.</p>
+                <div class="relative z-10 max-w-2xl space-y-4">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-block bg-[#FFB800] text-slate-900 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">✨ Kurikulum 7 Modul Terpadu</span>
+                        <span class="inline-block bg-white/20 text-white text-[11px] font-bold px-3 py-1 rounded-full backdrop-blur-sm">EduWeb × Gamified Path</span>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight">Belajar Tata Bahasa & Kosakata Inggris Lebih Cepat dan Menyenangkan</h2>
+                    <p class="text-emerald-50 text-xs md:text-sm leading-relaxed font-semibold">Mulai dari penyusunan kalimat sederhana, standar Cambridge Raymond Murphy, IELTS Synonym Booster, hingga Metode Praktis Carakita & 941+ Daftar Kata.</p>
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <button onclick="selectBook(6)" class="btn-3d bg-white text-[#0F6E5E] border-[#CBD5E1] hover:bg-emerald-50 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
+                            <span>🩵 Mulai Metode Carakita</span>
+                        </button>
+                        <button onclick="selectBook(5)" class="btn-3d bg-[#FFB800] text-slate-900 border-[#D99B00] hover:bg-amber-400 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
+                            <span>🎯 IELTS Booster</span>
+                        </button>
+                        <button onclick="openCombinedMode()" class="btn-3d bg-slate-900/80 text-white border-slate-950 hover:bg-slate-900 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-sm">
+                            <span>📝 Ujian Campuran</span>
+                        </button>
+                    </div>
                 </div>
             </div>
 
             <!-- Modul Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Buku 1 -->
-                <div onclick="selectBook(1)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-brand-500 transition cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(1)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-xs px-2.5 py-1 rounded-lg">📗 Modul 1</span>
@@ -134,7 +246,7 @@
                 </div>
 
                 <!-- Buku 2 -->
-                <div onclick="selectBook(2)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-brand-500 transition cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(2)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 font-bold text-xs px-2.5 py-1 rounded-lg">📘 Modul 2</span>
@@ -150,7 +262,7 @@
                 </div>
 
                 <!-- Buku 3 -->
-                <div onclick="selectBook(3)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-brand-500 transition cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(3)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-xs px-2.5 py-1 rounded-lg">📙 Modul 3</span>
@@ -166,7 +278,7 @@
                 </div>
 
                 <!-- Buku 4 -->
-                <div onclick="selectBook(4)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md hover:border-brand-500 transition cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(4)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-[#E5E5E5] dark:border-[#2a3a40] shadow-sm hover:border-[#1CB0F6] cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 font-bold text-xs px-2.5 py-1 rounded-lg">📕 Modul 4</span>
@@ -200,7 +312,7 @@
                 </div>
 
                 <!-- Modul 6: English is Easy! (Metode Carakita) -->
-                <div onclick="selectBook(6)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border-2 border-cyan-500/30 hover:border-cyan-500 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(6)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-cyan-500/40 hover:border-cyan-500 shadow-sm cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 font-bold text-xs px-2.5 py-1 rounded-lg">🩵 Modul 6 • Metode Carakita</span>
@@ -216,7 +328,7 @@
                 </div>
 
                 <!-- Modul 7: Buku Daftar Kata & Aturan Praktis EC -->
-                <div onclick="selectBook(7)" class="bg-white dark:bg-slate-800 rounded-2xl p-6 border-2 border-teal-500/30 hover:border-teal-500 shadow-sm hover:shadow-md transition cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(7)" class="card-3d bg-white dark:bg-[#1a2a30] rounded-2xl p-6 border-teal-500/40 hover:border-teal-500 shadow-sm cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 font-bold text-xs px-2.5 py-1 rounded-lg">📖 Modul 7 • Kamus & Aturan EC</span>
@@ -319,7 +431,7 @@
 
                     <!-- Progress Bar -->
                     <div class="w-full bg-slate-100 dark:bg-slate-700 h-2 rounded-full overflow-hidden">
-                        <div id="quiz-progress-bar" class="bg-brand-600 h-full transition-all duration-300" style="width: 0%"></div>
+                        <div id="quiz-progress-bar" class="bg-[#58CC02] h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
                     </div>
 
                     <!-- Question Content -->
@@ -995,10 +1107,12 @@
         function checkDarkModeInit() {
             if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
-                document.getElementById('dark-icon').className = 'fa-solid fa-sun';
+                document.getElementById('dark-icon').className = 'fa-solid fa-sun text-sm text-[#FF9600]';
+                const dim = document.getElementById('dark-icon-mobile'); if (dim) dim.className = 'fa-solid fa-sun text-[#FF9600]';
             } else {
                 document.documentElement.classList.remove('dark');
-                document.getElementById('dark-icon').className = 'fa-solid fa-moon';
+                document.getElementById('dark-icon').className = 'fa-solid fa-moon text-sm text-[#FF9600]';
+                const dim = document.getElementById('dark-icon-mobile'); if (dim) dim.className = 'fa-solid fa-moon';
             }
         }
 
@@ -1006,11 +1120,13 @@
             if (document.documentElement.classList.contains('dark')) {
                 document.documentElement.classList.remove('dark');
                 localStorage.setItem('theme', 'light');
-                document.getElementById('dark-icon').className = 'fa-solid fa-moon';
+                document.getElementById('dark-icon').className = 'fa-solid fa-moon text-sm text-[#FF9600]';
+                const dim = document.getElementById('dark-icon-mobile'); if (dim) dim.className = 'fa-solid fa-moon';
             } else {
                 document.documentElement.classList.add('dark');
                 localStorage.setItem('theme', 'dark');
-                document.getElementById('dark-icon').className = 'fa-solid fa-sun';
+                document.getElementById('dark-icon').className = 'fa-solid fa-sun text-sm text-[#FF9600]';
+                const dim = document.getElementById('dark-icon-mobile'); if (dim) dim.className = 'fa-solid fa-sun text-[#FF9600]';
             }
         }
 
@@ -1114,6 +1230,15 @@
         function updateDashboardUI() {
             document.getElementById('stat-streak').innerText = `${userStats.streak} Hari`;
             document.getElementById('stat-total-done').innerText = userStats.totalDone;
+            const hdrStreak = document.getElementById('hdr-streak');
+            const hdrXp = document.getElementById('hdr-xp');
+            const hdrCircle = document.getElementById('hdr-goal-circle');
+            const hdrPct = document.getElementById('hdr-goal-pct');
+            if (hdrStreak) hdrStreak.innerText = userStats.streak;
+            if (hdrXp) hdrXp.innerText = userStats.totalDone;
+            const goalPct = Math.min(100, Math.round((userStats.totalDone / 20) * 100));
+            if (hdrCircle) hdrCircle.setAttribute('stroke-dasharray', `${(goalPct / 100) * 94.2} 94.2`);
+            if (hdrPct) hdrPct.innerText = `${goalPct}%`;
 
             let totalAcc = 0, countAcc = 0;
             for (let k in userStats.topicProgress) {
