@@ -1,36 +1,18 @@
-# English Grammar Pro Tutor
+# English Grammar & Vocabulary Studio (9 Modul Terpadu)
 
-Aplikasi web interaktif pembelajaran Tata Bahasa Inggris (*English Grammar*) yang responsif, modern, dan lengkap. Aplikasi ini mencakup materi dan soal latihan dari 4 buku referensi utama tata bahasa Inggris.
+Aplikasi web interaktif pembelajaran Tata Bahasa Inggris (*English Grammar*), Kosakata Harian (*Daily Vocabulary*), Pelafalan Fonetik IPA (*How to Pronounce*), dan Kamus Inggris-Indonesia lengkap dari 9 referensi utama.
 
-## ✨ Fitur Utama
+## ✨ Daftar 9 Modul Pembelajaran & E-Book PDF
 
-- **Pilihan 5 Modul Pembelajaran Lengkap:**
-  - 📗 **Modul 1: A Brief English Grammar** (Pondasi utama penyusunan kalimat dasar, kelas kata *parts of speech*, dan aturan perubahannya).
-  - 📘 **Modul 2: Understanding English Grammar** (Struktur frasa dan 5 pola dasar pembentuk kalimat: *SV, SVO, SVC, SVOO, SVOC*).
-  - 📙 **Modul 3: Your Basic Grammar (Mujahidah & Ahmed Sardi)** (Kata bantu modal, formulasi pertanyaan 5W1H, linking verbs, konjungsi FANBOYS, dan artikel).
-  - 📕 **Modul 4: English Grammar in Use (Raymond Murphy - Cambridge 5th Ed)** (Present continuous vs simple, present perfect continuous, modals of necessity, conditionals tipe 2 & 3, serta passive voice).
-  - 🎯 **Modul 5: IELTS Vocabulary & Synonym-Antonym Booster** (Peningkatan band skor IELTS Writing & Speaking: Tangga Kosakata CEFR bertingkat *A2 ➔ B1/B2 ➔ C1/C2* misal *eat ➔ consume ➔ devour/partake*, antonim komprehensif, 100 sinonim bacaan *IELTS Reading*, 208 kosakata akademik lanjutan lengkap dengan pengucapan audio *TTS*, dan phrasal verbs esensial).
-  - 🚀 **Mode Ujian Campuran All-in-One**: Simulasi kuis acak 20 soal gabungan dari kelima modul referensi.
-- **Latihan Soal Interaktif:**
-  - Soal pilihan ganda (*Multiple Choice*) dengan umpan balik instan dan pembahasan lengkap.
-  - Soal isian (*Text Answer*) dengan tombol submit dan validasi responsif.
-  - Fitur **Ulangi Soal yang Salah** (*Retry Wrong Answers*) untuk mengulang soal yang keliru.
-- **Dashboard & Analisis Personal:**
-  - Pelacak streak harian (*Daily Streak Counter*).
-  - Statistik total soal dikerjakan dan rata-rata akurasi.
-  - Bilah kemajuan (*progress bar*) penguasaan topik per modul.
-- **Materi Bacaan & Cheat Sheet:**
-  - Ringkasan materi terstruktur untuk setiap modul dengan rumus, aturan, dan contoh kalimat.
-  - Tabel *cheat sheet* ringkasan yang rapi dan mudah dipahami.
-- **Smart Flashcards:**
-  - Efek 3D flip card interaktif (klik untuk membalik kartu).
-  - Filter kartu berdasarkan Modul 1, 2, 3, 4, atau Semua Kartu.
-  - Sistem penilaian: "Belum Hafal" (diulang kembali ke antrean) dan "Sudah Hafal".
-- **Desain & UX Modern:**
-  - Tata letak responsif (*Mobile-First*) dengan target sentuh minimal 44px (bebas tumpang tindih).
-  - Dukungan tema Gelap (*Dark Mode*) & Terang (*Light Mode*) otomatis tersimpan di LocalStorage.
-  - Dibangun dengan HTML5, Tailwind CSS, dan FontAwesome tanpa ketergantungan framework berat.
+1. 📗 **Modul 1: A Brief English Grammar** — Pondasi penyusunan kalimat dasar, 8 kelas kata (*parts of speech*), dan tenses dasar.
+2. 📘 **Modul 2: Understanding English Grammar** — Struktur frasa dan 5 pola dasar pembentuk kalimat (*SV, SVO, SVC, SVOO, SVOC*).
+3. 📙 **Modul 3: Your Basic Grammar (Mujahidah & Ahmed Sardi)** — Kata bantu modal, pertanyaan 5W1H, linking verbs, konjungsi FANBOYS, dan artikel.
+4. 📕 **Modul 4: English Grammar in Use (Raymond Murphy - Cambridge)** — Tenses berdurasi, modals of deduction, conditionals tipe 1–3, dan passive voice.
+5. 🎯 **Modul 5: IELTS Vocabulary & Synonym-Antonym Booster** — Tangga Kosakata CEFR (*A2 ➔ B1/B2 ➔ C1/C2*), 100 sinonim bacaan IELTS Reading, 208 kosakata akademik, dan phrasal verbs + **How to Pronounce (IPA & Audio)**.
+6. 🩵 **Modul 6: English is Easy! (Metode Carakita)** — 6 pelajaran praktis mengikuti pola pikir Bahasa Indonesia (Akan, Sudah, Sedang, Tanpa Akan/Sudah/Sedang, Awalan DI-, & Tanpa Kata Kerja).
+7. 📖 **Modul 7: Buku Daftar Kata & Aturan Praktis EC** — 474 Kata Kerja (KK1–KK3), 228 Kata Sifat, 239 Kata Keterangan, Angka/Matematika, & Ekspresi Umum + **How to Pronounce (IPA & Audio)**.
+8. 🗣️ **Modul 8: Daily Vocabulary (Kelas Bahasa Pare)** — E-book PDF terintegrasi berisi 24 topik kosakata harian, kolom **How to Pronounce** (simbol IPA + suara penutur US/UK & mode lambat 🐢), *Daily Expressions*, dan *English Speaking Games*.
+9. 📚 **Modul 9: Kamus Inggris–Indonesia Lengkap (Yohanes Aristianto)** — E-book PDF 790 halaman terintegrasi dengan pencarian instan, filter kelas kata (`kb.`, `kkt.`, `kki.`, `ks.`), simbol pelafalan IPA, dan contoh kalimat.
 
 ## 🚀 Cara Menjalankan
-
-Cukup buka berkas `index.html` di peramban web modern favorit Anda (Google Chrome, Microsoft Edge, Mozilla Firefox, Safari) atau gunakan ekstensi Live Server di VS Code.
+Buka berkas `index.html` langsung di peramban modern (Chrome, Edge, Firefox, Safari) di PC, Tablet, maupun Smartphone.
