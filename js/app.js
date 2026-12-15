@@ -137,7 +137,6 @@
                 </div>
             `;
         }
-        }
 
 
         // --- INITIALIZATION ---
@@ -191,7 +190,8 @@
                 rightBtn.onclick = () => scrollHorizontalMenu(container.id, 240);
 
                 container.parentNode.insertBefore(wrapper, container);
-                container.classList.add('flex-1', 'scroll-smooth');
+                container.classList.remove('pb-2', 'pb-1');
+                container.classList.add('flex-1', 'scroll-smooth', 'items-center');
                 wrapper.appendChild(leftBtn);
                 wrapper.appendChild(container);
                 wrapper.appendChild(rightBtn);
@@ -1567,7 +1567,7 @@
                         <td class="py-2.5 px-3 font-bold text-teal-700 dark:text-teal-400">${v.v1}</td>
                         <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v2}</td>
                         <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-rose-700 dark:text-rose-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v3}</td>
-                        <td class="py-2.5 px-3 text-center">
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap">
                             ${buildPronounceBadge(v.v1)}
                         </td>
                     </tr>
