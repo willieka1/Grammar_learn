@@ -58,44 +58,44 @@
         };
 
         const categoryVisualStyles = {
-            "Colors": { icon: "🎨", border: "border-l-4 border-l-pink-500", badge: "bg-pink-100 dark:bg-pink-950/70 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800/60" },
-            "Job Title": { icon: "💼", border: "border-l-4 border-l-sky-500", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
-            "Job": { icon: "👔", border: "border-l-4 border-l-sky-500", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
-            "Activity": { icon: "⚡", border: "border-l-4 border-l-amber-500", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
-            "Body": { icon: "🫀", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" },
-            "Appearance": { icon: "✨", border: "border-l-4 border-l-purple-500", badge: "bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60" },
-            "Diseases": { icon: "🩺", border: "border-l-4 border-l-red-500", badge: "bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800/60" },
-            "Accessories": { icon: "⌚", border: "border-l-4 border-l-indigo-500", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
-            "Bathroom": { icon: "🚿", border: "border-l-4 border-l-cyan-500", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
-            "Laundry": { icon: "🧺", border: "border-l-4 border-l-teal-500", badge: "bg-teal-100 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60" },
-            "Aquatic": { icon: "🏊", border: "border-l-4 border-l-blue-500", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
-            "Agility": { icon: "🏹", border: "border-l-4 border-l-emerald-500", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
-            "Extreme": { icon: "🪂", border: "border-l-4 border-l-orange-500", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
-            "Mountain": { icon: "🧗", border: "border-l-4 border-l-lime-600", badge: "bg-lime-100 dark:bg-lime-950/70 text-lime-700 dark:text-lime-300 border border-lime-200 dark:border-lime-800/60" },
-            "People": { icon: "🏅", border: "border-l-4 border-l-yellow-500", badge: "bg-yellow-100 dark:bg-yellow-950/70 text-yellow-800 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800/60" },
-            "Medical": { icon: "💉", border: "border-l-4 border-l-emerald-500", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
-            "Specialist": { icon: "👨‍⚕️", border: "border-l-4 border-l-cyan-500", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
-            "Routine": { icon: "⏰", border: "border-l-4 border-l-amber-500", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
-            "Dreams": { icon: "🌟", border: "border-l-4 border-l-violet-500", badge: "bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800/60" },
-            "Academic": { icon: "🎓", border: "border-l-4 border-l-blue-500", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
-            "Idiom": { icon: "💬", border: "border-l-4 border-l-fuchsia-500", badge: "bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-800/60" },
-            "Business Idiom": { icon: "🚀", border: "border-l-4 border-l-fuchsia-500", badge: "bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-800/60" },
-            "Home": { icon: "🏠", border: "border-l-4 border-l-amber-600", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
-            "Bedroom": { icon: "🛏️", border: "border-l-4 border-l-indigo-500", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
-            "Kitchen": { icon: "🍳", border: "border-l-4 border-l-orange-500", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
-            "School": { icon: "🎒", border: "border-l-4 border-l-emerald-500", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
-            "Office": { icon: "🗂️", border: "border-l-4 border-l-sky-500", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
-            "Banking": { icon: "🏦", border: "border-l-4 border-l-emerald-600", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
-            "Market": { icon: "🛒", border: "border-l-4 border-l-lime-600", badge: "bg-lime-100 dark:bg-lime-950/70 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-800/60" },
-            "TV & Film": { icon: "🎬", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" },
-            "Feelings": { icon: "💛", border: "border-l-4 border-l-amber-500", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
-            "Travel": { icon: "✈️", border: "border-l-4 border-l-cyan-500", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
-            "Hotel": { icon: "🛎️", border: "border-l-4 border-l-purple-500", badge: "bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60" },
-            "Sky & Weather": { icon: "⛈️", border: "border-l-4 border-l-blue-500", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
-            "Weather": { icon: "☀️", border: "border-l-4 border-l-orange-500", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
-            "Space": { icon: "🚀", border: "border-l-4 border-l-indigo-500", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
-            "Zoo Idiom": { icon: "🦁", border: "border-l-4 border-l-amber-600", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
-            "Restaurant": { icon: "🍽️", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" }
+            "Colors": { icon: "🎨", border: "", badge: "bg-pink-100 dark:bg-pink-950/70 text-pink-700 dark:text-pink-300 border border-pink-200 dark:border-pink-800/60" },
+            "Job Title": { icon: "💼", border: "", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
+            "Job": { icon: "👔", border: "", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
+            "Activity": { icon: "⚡", border: "", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Body": { icon: "🫀", border: "", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" },
+            "Appearance": { icon: "✨", border: "", badge: "bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60" },
+            "Diseases": { icon: "🩺", border: "", badge: "bg-red-100 dark:bg-red-950/70 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800/60" },
+            "Accessories": { icon: "⌚", border: "", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
+            "Bathroom": { icon: "🚿", border: "", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
+            "Laundry": { icon: "🧺", border: "", badge: "bg-teal-100 dark:bg-teal-950/70 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/60" },
+            "Aquatic": { icon: "🏊", border: "", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
+            "Agility": { icon: "🏹", border: "", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Extreme": { icon: "🪂", border: "", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
+            "Mountain": { icon: "🧗", border: "", badge: "bg-lime-100 dark:bg-lime-950/70 text-lime-700 dark:text-lime-300 border border-lime-200 dark:border-lime-800/60" },
+            "People": { icon: "🏅", border: "", badge: "bg-yellow-100 dark:bg-yellow-950/70 text-yellow-800 dark:text-yellow-300 border border-yellow-200 dark:border-yellow-800/60" },
+            "Medical": { icon: "💉", border: "", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Specialist": { icon: "👨‍⚕️", border: "", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
+            "Routine": { icon: "⏰", border: "", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Dreams": { icon: "🌟", border: "", badge: "bg-violet-100 dark:bg-violet-950/70 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800/60" },
+            "Academic": { icon: "🎓", border: "", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
+            "Idiom": { icon: "💬", border: "", badge: "bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-800/60" },
+            "Business Idiom": { icon: "🚀", border: "", badge: "bg-fuchsia-100 dark:bg-fuchsia-950/70 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-800/60" },
+            "Home": { icon: "🏠", border: "", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Bedroom": { icon: "🛏️", border: "", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
+            "Kitchen": { icon: "🍳", border: "", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
+            "School": { icon: "🎒", border: "", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Office": { icon: "🗂️", border: "", badge: "bg-sky-100 dark:bg-sky-950/70 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800/60" },
+            "Banking": { icon: "🏦", border: "", badge: "bg-emerald-100 dark:bg-emerald-950/70 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60" },
+            "Market": { icon: "🛒", border: "", badge: "bg-lime-100 dark:bg-lime-950/70 text-lime-800 dark:text-lime-300 border border-lime-200 dark:border-lime-800/60" },
+            "TV & Film": { icon: "🎬", border: "", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" },
+            "Feelings": { icon: "💛", border: "", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Travel": { icon: "✈️", border: "", badge: "bg-cyan-100 dark:bg-cyan-950/70 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60" },
+            "Hotel": { icon: "🛎️", border: "", badge: "bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60" },
+            "Sky & Weather": { icon: "⛈️", border: "", badge: "bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/60" },
+            "Weather": { icon: "☀️", border: "", badge: "bg-orange-100 dark:bg-orange-950/70 text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60" },
+            "Space": { icon: "🚀", border: "", badge: "bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60" },
+            "Zoo Idiom": { icon: "🦁", border: "", badge: "bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60" },
+            "Restaurant": { icon: "🍽️", border: "", badge: "bg-rose-100 dark:bg-rose-950/70 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60" }
         };
 
         let speechAccent = localStorage.getItem('eng_pro_accent') || 'en-US';
@@ -128,11 +128,11 @@
                     <span class="ipa-badge" title="Simbol Cara Baca Fonetik (IPA)">
                         <i class="fa-solid fa-wave-square text-[10px] text-emerald-500"></i> ${ipa}
                     </span>
-                    <button onclick="event.stopPropagation(); speakWord('${safeWord}')" class="btn-3d w-7 h-7 rounded-xl bg-emerald-500 hover:bg-emerald-400 border-emerald-700 text-white shadow-sm transition inline-flex items-center justify-center shrink-0" title="Dengarkan Suara (${speechAccent})">
-                        <i class="fa-solid fa-volume-high text-[11px]"></i>
+                    <button onclick="event.stopPropagation(); speakWord('${safeWord}')" class="btn-3d w-7 h-7 rounded-md bg-zinc-900 hover:bg-zinc-700 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-200 transition inline-flex items-center justify-center shrink-0" title="Dengarkan Suara (${speechAccent})">
+                        <i class="fa-solid fa-volume-high text-[10px]"></i>
                     </button>
-                    <button onclick="event.stopPropagation(); speakWord('${safeWord}', 0.6)" class="btn-3d px-2 h-7 rounded-xl bg-amber-100 dark:bg-amber-950/70 border-amber-300 dark:border-amber-800 text-amber-800 dark:text-amber-300 hover:bg-amber-500 hover:text-white transition inline-flex items-center justify-center text-[10px] font-extrabold shrink-0" title="Dengarkan Mode Lambat (0.6x)">
-                        🐢 Pelan
+                    <button onclick="event.stopPropagation(); speakWord('${safeWord}', 0.6)" class="btn-3d px-2 h-7 rounded-md bg-white dark:bg-neutral-800 border-stone-300 dark:border-neutral-700 text-zinc-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-neutral-700 transition inline-flex items-center justify-center text-[10px] font-semibold shrink-0" title="Dengarkan Mode Lambat (0.6x)">
+                        0.6x
                     </button>
                 </div>
             `;
@@ -148,6 +148,23 @@
             }
         }
 
+        function updateScrollButtonVisibility() {
+            document.querySelectorAll('.h-scroll-wrapper').forEach(wrapper => {
+                const container = wrapper.querySelector('.overflow-x-auto');
+                const leftBtn = wrapper.querySelector('.h-scroll-left');
+                const rightBtn = wrapper.querySelector('.h-scroll-right');
+                if (!container || !leftBtn || !rightBtn) return;
+                const needsScroll = container.scrollWidth > container.clientWidth + 4;
+                if (!needsScroll) {
+                    leftBtn.classList.add('h-scroll-hidden');
+                    rightBtn.classList.add('h-scroll-hidden');
+                } else {
+                    leftBtn.classList.remove('h-scroll-hidden');
+                    rightBtn.classList.remove('h-scroll-hidden');
+                }
+            });
+        }
+
         function initHorizontalScrollMenus() {
             const scrollContainers = document.querySelectorAll('.overflow-x-auto.no-scrollbar');
             scrollContainers.forEach((container, idx) => {
@@ -160,14 +177,14 @@
 
                 const leftBtn = document.createElement('button');
                 leftBtn.type = 'button';
-                leftBtn.className = 'h-scroll-btn';
+                leftBtn.className = 'h-scroll-btn h-scroll-left';
                 leftBtn.title = 'Geser ke Kiri';
                 leftBtn.innerHTML = '<i class="fa-solid fa-chevron-left text-xs"></i>';
                 leftBtn.onclick = () => scrollHorizontalMenu(container.id, -240);
 
                 const rightBtn = document.createElement('button');
                 rightBtn.type = 'button';
-                rightBtn.className = 'h-scroll-btn';
+                rightBtn.className = 'h-scroll-btn h-scroll-right';
                 rightBtn.title = 'Geser ke Kanan';
                 rightBtn.innerHTML = '<i class="fa-solid fa-chevron-right text-xs"></i>';
                 rightBtn.onclick = () => scrollHorizontalMenu(container.id, 240);
@@ -178,7 +195,10 @@
                 wrapper.appendChild(container);
                 wrapper.appendChild(rightBtn);
             });
+            setTimeout(updateScrollButtonVisibility, 60);
         }
+
+        window.addEventListener('resize', updateScrollButtonVisibility);
 
         window.onload = function() {
             initHorizontalScrollMenus();
@@ -356,6 +376,7 @@
             else if (tabName === 'materi' && currentBook === 7) renderBook7Hub();
             else if (tabName === 'materi' && currentBook === 8) renderBook8Hub();
             else if (tabName === 'materi' && currentBook === 9) renderBook9Hub();
+            setTimeout(updateScrollButtonVisibility, 60);
         }
 
         // --- DASHBOARD LOGIC ---
@@ -957,7 +978,7 @@
                 const cleanWord = item.word.split('/')[0].trim();
                 const rInfo = (typeof readingWordIdMap !== 'undefined' && readingWordIdMap[item.word]) ? readingWordIdMap[item.word] : null;
                 container.innerHTML += `
-                    <div class="vocab-item-card border-l-4 border-l-emerald-500 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
+                    <div class="vocab-item-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex justify-between items-start gap-2">
                             <div class="space-y-1">
                                 <div class="flex items-center gap-2 flex-wrap">
@@ -1007,7 +1028,7 @@
             data.forEach(item => {
                 const idDef = (typeof academicWordIdMap !== 'undefined' && academicWordIdMap[item.num]) ? academicWordIdMap[item.num] : '';
                 container.innerHTML += `
-                    <div class="vocab-item-card border-l-4 border-l-amber-500 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
+                    <div class="vocab-item-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex justify-between items-start gap-2">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="text-xs font-bold text-slate-400">#${item.num}</span>
@@ -1049,7 +1070,7 @@
 
             data.forEach(item => {
                 container.innerHTML += `
-                    <div class="vocab-item-card border-l-4 border-l-emerald-500 rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
+                    <div class="vocab-item-card rounded-2xl p-4 flex flex-col justify-between space-y-2.5">
                         <div class="flex justify-between items-center">
                             <h6 class="font-extrabold text-sm text-brand-600 dark:text-brand-400">${item.verb}</h6>
                             ${buildPronounceBadge(item.verb)}
@@ -1110,8 +1131,8 @@
                     (currentLadderFilterCat === 'adj' && cat.includes('adj') && !cat.includes('adverb')) ||
                     (currentLadderFilterCat === 'noun' && cat.includes('noun'));
 
-                const idLadder = (typeof cefrWordIdMap !== 'undefined' && cefrWordIdMap[item.word]) ? (cefrWordIdMap[item.word].id + ' ' + cefrWordIdMap[item.word].b1_id + ' ' + cefrWordIdMap[item.word].c1_id).toLowerCase() : '';
-                const matchQuery = !query || idLadder.includes(query) ||
+                const idRead = (typeof readingWordIdMap !== 'undefined' && readingWordIdMap[item.word]) ? (readingWordIdMap[item.word].id + ' ' + readingWordIdMap[item.word].syn_id + ' ' + readingWordIdMap[item.word].ant_id).toLowerCase() : '';
+                const matchQuery = !query || idRead.includes(query) ||
                     (item.word && item.word.toLowerCase().includes(query)) ||
                     (item.synonym && item.synonym.toLowerCase().includes(query)) ||
                     (item.antonym && item.antonym.toLowerCase().includes(query)) ||
@@ -1283,6 +1304,7 @@
         function openCombinedMode() {
             document.getElementById('modal-combined').classList.remove('hidden');
             renderCombinedTopics('all');
+            setTimeout(updateScrollButtonVisibility, 60);
         }
 
         function closeCombinedMode() {
@@ -1591,14 +1613,16 @@
             }
 
             grid.innerHTML = filtered.map(item => `
-                <div class="bg-white dark:bg-slate-800 rounded-xl p-3.5 border border-slate-200 dark:border-slate-700 shadow-sm flex justify-between items-center gap-2">
-                    <div class="space-y-1 min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${item.badgeClass}">${item.kind} #${item.num}</span>
+                <div class="vocab-item-card rounded-xl p-4 flex flex-col justify-between gap-2.5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${item.badgeClass}">${item.kind} #${item.num}</span>
                         </div>
-                        <p class="text-xs font-semibold text-slate-600 dark:text-slate-300 truncate">${item.id}</p>
-                        <p class="text-sm font-extrabold text-teal-700 dark:text-teal-400 truncate">${item.en}</p>
-                        <div class="pt-1">${buildPronounceBadge(item.en.split(',')[0])}</div>
+                        <p class="text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">${item.en}</p>
+                        <p class="text-xs font-medium text-zinc-600 dark:text-zinc-400 leading-snug">🇮🇩 ${item.id}</p>
+                    </div>
+                    <div class="pt-2 border-t border-stone-100 dark:border-neutral-800 flex items-center justify-between gap-1.5 flex-wrap">
+                        ${buildPronounceBadge(item.en.split(',')[0])}
                     </div>
                 </div>
             `).join('');
@@ -1799,7 +1823,9 @@
             currentQuizIndex = 0;
             correctCount = 0;
             wrongCount = 0;
-            currentActiveTopicId = "mixed_exam_4books";
+            currentActiveTopicId = "mixed_exam_9books";
+            document.getElementById("app-title").innerText = "Ujian Campuran 9 Modul";
+            document.getElementById("app-subtitle").innerText = "20 Soal Acak dari Seluruh Kurikulum";
             
 
             document.getElementById('view-home').classList.add('hidden');
@@ -1881,7 +1907,7 @@
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
                             ${matchedItems.map(item => {
-                                const style = categoryVisualStyles[item.cat] || { icon: "📌", border: "border-l-4 border-l-rose-500", badge: "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300" };
+                                const style = categoryVisualStyles[item.cat] || { icon: "📌", border: "", badge: "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300" };
                                 const swatchHex = colorHexSwatches[item.vocab.toLowerCase()];
                                 const swatchHtml = swatchHex ? `<span class="color-swatch-dot" style="background-color: ${swatchHex};" title="Preview Warna ${item.vocab}"></span>` : `<span class="text-base leading-none">${style.icon}</span>`;
                                 return `
@@ -1953,7 +1979,7 @@
                 const btn = document.getElementById('b9-pos-' + p.replace('.', ''));
                 if (!btn) return;
                 if (p === pos) {
-                    btn.className = "px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs transition";
+                    btn.className = "px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs transition";
                 } else {
                     btn.className = "px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition";
                 }
@@ -1981,14 +2007,13 @@
             container.innerHTML = filtered.map(item => {
                 const isVerb = item.pos.includes('kkt') || item.pos.includes('kki');
                 const isAdj = item.pos.includes('ks');
-                const borderAccent = isVerb ? 'border-l-4 border-l-sky-500' : isAdj ? 'border-l-4 border-l-amber-500' : 'border-l-4 border-l-emerald-500';
                 const posPill = isVerb
                     ? 'bg-sky-100 dark:bg-sky-950/80 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
                     : isAdj
                     ? 'bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800'
                     : 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
                 return `
-                <div class="vocab-item-card ${borderAccent} rounded-2xl p-4 flex flex-col justify-between gap-3">
+                <div class="vocab-item-card rounded-2xl p-4 flex flex-col justify-between gap-3">
                     <div class="space-y-2">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <div class="flex items-center gap-2">
