@@ -139,6 +139,42 @@
         }
 
 
+
+        function buildVerbCellPronounce(wordText, textColorClass) {
+            const firstWord = String(wordText).split(',')[0].split('/')[0].trim();
+            const safeWord = firstWord.replace(/'/g, "\\'");
+            const ipa = (typeof getHowToPronounce === 'function') ? getHowToPronounce(firstWord) : '';
+            return `
+                <div class="flex flex-col gap-0.5">
+                    <div class="inline-flex items-center gap-1.5 flex-nowrap">
+                        <span class="${textColorClass}">${wordText}</span>
+                        <button onclick="event.stopPropagation(); speakWord('${safeWord}')" class="w-6 h-6 rounded-md bg-stone-100 dark:bg-neutral-800 hover:bg-zinc-900 hover:text-white dark:hover:bg-zinc-100 dark:hover:text-zinc-900 text-zinc-600 dark:text-zinc-300 border border-stone-200 dark:border-neutral-700 transition inline-flex items-center justify-center shrink-0" title="Dengarkan '${safeWord}' (${speechAccent})">
+                            <i class="fa-solid fa-volume-high text-[9px]"></i>
+                        </button>
+                    </div>
+                    ${ipa ? `<span class="font-mono text-[10px] text-slate-400 dark:text-zinc-500">${ipa}</span>` : ''}
+                </div>
+            `;
+        }
+
+        function buildWordAudioChips(wordListStr, chipClass) {
+            if (!wordListStr) return '';
+            const words = String(wordListStr).split(',').map(w => w.trim()).filter(Boolean);
+            return `
+                <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    ${words.map(w => {
+                        const safe = w.split('/')[0].trim().replace(/'/g, "\\'");
+                        return `
+                            <button type="button" onclick="event.stopPropagation(); speakWord('${safe}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold border transition cursor-pointer ${chipClass}" title="Dengarkan '${safe}' (${speechAccent})">
+                                <span>${w}</span>
+                                <i class="fa-solid fa-volume-high text-[9px] opacity-70"></i>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
         // --- INITIALIZATION ---
         
         function scrollHorizontalMenu(containerId, amount) {
@@ -950,41 +986,79 @@
                             ${buildPronounceBadge(cleanWord)}
                         </div>
 
-                        <!-- 3-Tier CEFR Ladder -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-700 space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tingkat A2 (Dasar)</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Band 4-5</span>
+                        <!-- 6-Tier CEFR Ladder (A1 -> A2 -> B1 -> B2 -> C1 -> C2) with Audio per Word -->
+                        ${(() => {
+                            const splitHalf = (str) => {
+                                const arr = String(str || '').split(',').map(s => s.trim()).filter(Boolean);
+                                const mid = Math.ceil(arr.length / 2);
+                                return [arr.slice(0, mid).join(', '), arr.slice(mid).join(', ') || arr[arr.length - 1] || ''];
+                            };
+                            const [b1Auto, b2Auto] = splitHalf(item.b1_b2);
+                            const [c1Auto, c2Auto] = splitHalf(item.c1_c2);
+                            const a1Txt = item.a1 || item.word.split('/')[0].trim().toLowerCase();
+                            const a2Txt = item.a2 || a1Txt;
+                            const b1Txt = item.b1 || b1Auto;
+                            const b2Txt = item.b2 || b2Auto;
+                            const c1Txt = item.c1 || c1Auto;
+                            const c2Txt = item.c2 || c2Auto;
+                            return `
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                                <div class="p-3 rounded-xl bg-stone-50 dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">Level A1 (Pemula)</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-stone-200 dark:bg-neutral-800 text-zinc-600 dark:text-zinc-300">Band 3–4</span>
+                                    </div>
+                                    ${buildWordAudioChips(a1Txt, 'bg-white dark:bg-neutral-800 border-stone-200 dark:border-neutral-700 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400')}
                                 </div>
-                                <p class="font-extrabold text-sm text-slate-700 dark:text-slate-200">${item.a2}</p>
-                                ${idInfo ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">🇮🇩 ${idInfo.a2_id}</p>` : ''}
-                            </div>
-                            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Tingkat B1/B2 (Menengah)</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">Band 6-6.5</span>
+                                <div class="p-3 rounded-xl bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Level A2 (Dasar)</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-neutral-800 text-slate-600 dark:text-slate-300">Band 4.5–5</span>
+                                    </div>
+                                    ${buildWordAudioChips(a2Txt, 'bg-white dark:bg-neutral-800 border-slate-200 dark:border-neutral-700 text-slate-800 dark:text-slate-200 hover:border-slate-400')}
+                                    ${idInfo ? `<p class="text-[11px] text-slate-500 dark:text-slate-400">🇮🇩 ${idInfo.a2_id}</p>` : ''}
                                 </div>
-                                <p class="font-extrabold text-sm text-amber-900 dark:text-amber-200">${item.b1_b2}</p>
-                                ${idInfo ? `<p class="text-[11px] text-amber-700 dark:text-amber-300/80">🇮🇩 ${idInfo.b1_id}</p>` : ''}
-                            </div>
-                            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200/60 dark:border-emerald-900/40 space-y-1">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tingkat C1/C2 (Mahir)</span>
-                                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">Band 7.5-9.0</span>
+                                <div class="p-3 rounded-xl bg-sky-50/60 dark:bg-sky-950/20 border border-sky-200/70 dark:border-sky-900/40 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-700 dark:text-sky-400">Level B1 (Menengah)</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-100 dark:bg-sky-900/50 text-sky-800 dark:text-sky-300">Band 5.5–6</span>
+                                    </div>
+                                    ${buildWordAudioChips(b1Txt, 'bg-white dark:bg-neutral-900 border-sky-200 dark:border-sky-800 text-sky-900 dark:text-sky-200 hover:border-sky-400')}
                                 </div>
-                                <p class="font-extrabold text-sm text-emerald-900 dark:text-emerald-200">${item.c1_c2}</p>
-                                ${idInfo ? `<p class="text-[11px] text-emerald-700 dark:text-emerald-300/80">🇮🇩 ${idInfo.c1_id}</p>` : ''}
+                                <div class="p-3 rounded-xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/40 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Level B2 (Menengah Atas)</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300">Band 6.5–7</span>
+                                    </div>
+                                    ${buildWordAudioChips(b2Txt, 'bg-white dark:bg-neutral-900 border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 hover:border-amber-400')}
+                                    ${idInfo ? `<p class="text-[11px] text-amber-700 dark:text-amber-300/80">🇮🇩 ${idInfo.b1_id}</p>` : ''}
+                                </div>
+                                <div class="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/70 dark:border-emerald-900/40 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Level C1 (Mahir)</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300">Band 7.5–8</span>
+                                    </div>
+                                    ${buildWordAudioChips(c1Txt, 'bg-white dark:bg-neutral-900 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 hover:border-emerald-400')}
+                                </div>
+                                <div class="p-3 rounded-xl bg-teal-50/60 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-900/40 space-y-1.5">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-400">Level C2 (Akademik)</span>
+                                        <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300">Band 8.5–9</span>
+                                    </div>
+                                    ${buildWordAudioChips(c2Txt, 'bg-white dark:bg-neutral-900 border-teal-200 dark:border-teal-800 text-teal-900 dark:text-teal-200 hover:border-teal-400')}
+                                    ${idInfo ? `<p class="text-[11px] text-teal-700 dark:text-teal-300/80">🇮🇩 ${idInfo.c1_id}</p>` : ''}
+                                </div>
                             </div>
-                        </div>
+                            `;
+                        })()}
 
                         <!-- Antonym Box -->
-                        <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30 flex flex-col sm:flex-row sm:items-center gap-2">
-                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 shrink-0 self-start">Lawan Kata (Antonym)</span>
-                            <div class="text-xs">
-                                <span class="font-bold text-rose-900 dark:text-rose-200">${item.antonyms}</span>
-                                ${idInfo ? `<span class="text-rose-700 dark:text-rose-300 block sm:inline sm:ml-1.5">• 🇮🇩 (${idInfo.ant_id})</span>` : ''}
+                        <div class="p-3 rounded-xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30 space-y-1.5">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 shrink-0">Lawan Kata (Antonym)</span>
+                                ${idInfo ? `<span class="text-xs text-rose-700 dark:text-rose-300">🇮🇩 ${idInfo.ant_id}</span>` : ''}
                             </div>
+                            ${buildWordAudioChips(item.antonyms, 'bg-white dark:bg-neutral-900 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200 hover:border-rose-400')}
                         </div>
 
                         <!-- IELTS Application & Sample -->
@@ -1605,16 +1679,25 @@
             }
 
             tbody.innerHTML = filtered.map(v => {
-                const speakTxt = `${v.v1.split(',')[0].trim()}, ${v.v2.split(',')[0].trim()}, ${v.v3.split(',')[0].trim()}`;
+                const speakAll = `${v.v1.split(',')[0].trim()}, ${v.v2.split(',')[0].trim()}, ${v.v3.split(',')[0].trim()}`.replace(/'/g, "\\'");
+                const v2Class = v.irreg ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
+                const v3Class = v.irreg ? 'text-rose-700 dark:text-rose-400 font-bold' : 'text-slate-700 dark:text-slate-300 font-medium';
                 return `
                     <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition">
-                        <td class="py-2.5 px-3 text-slate-400 font-bold">${v.num}</td>
-                        <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">${v.id}</td>
-                        <td class="py-2.5 px-3 font-bold text-teal-700 dark:text-teal-400">${v.v1}</td>
-                        <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-amber-700 dark:text-amber-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v2}</td>
-                        <td class="py-2.5 px-3 font-medium ${v.irreg ? 'text-rose-700 dark:text-rose-400 font-bold' : 'text-slate-600 dark:text-slate-300'}">${v.v3}</td>
-                        <td class="py-2.5 px-3 text-right whitespace-nowrap">
-                            ${buildPronounceBadge(v.v1)}
+                        <td class="py-2.5 px-3 text-slate-400 font-bold align-top">${v.num}</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200 align-top">${v.id}</td>
+                        <td class="py-2.5 px-3 align-top">${buildVerbCellPronounce(v.v1, 'font-bold text-teal-700 dark:text-teal-400')}</td>
+                        <td class="py-2.5 px-3 align-top">${buildVerbCellPronounce(v.v2, v2Class)}</td>
+                        <td class="py-2.5 px-3 align-top">${buildVerbCellPronounce(v.v3, v3Class)}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap align-top">
+                            <div class="inline-flex items-center gap-1 flex-nowrap">
+                                <button onclick="event.stopPropagation(); speakWord('${speakAll}')" class="btn-3d px-2.5 h-7 rounded-md bg-zinc-900 hover:bg-zinc-700 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-200 transition inline-flex items-center gap-1 text-[10px] font-semibold shrink-0" title="Putar V1, V2, V3 berurutan">
+                                    <i class="fa-solid fa-play text-[9px]"></i> V1–V3
+                                </button>
+                                <button onclick="event.stopPropagation(); speakWord('${speakAll}', 0.6)" class="btn-3d px-2 h-7 rounded-md bg-white dark:bg-neutral-800 border-stone-300 dark:border-neutral-700 text-zinc-700 dark:text-zinc-300 hover:bg-stone-100 dark:hover:bg-neutral-700 transition inline-flex items-center justify-center text-[10px] font-semibold shrink-0" title="Putar V1–V3 mode lambat (0.6x)">
+                                    0.6x
+                                </button>
+                            </div>
                         </td>
                     </tr>
                 `;
