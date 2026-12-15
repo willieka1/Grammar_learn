@@ -120,7 +120,7 @@
             if (lbl) lbl.innerText = speechRate === 0.65 ? '🐢 Lambat (0.65x)' : '⚡ Normal (0.9x)';
         }
 
-function buildPronounceBadge(wordText, explicitIpa = null) {
+        function buildPronounceBadge(wordText, explicitIpa = null) {
             const ipa = explicitIpa || (typeof getHowToPronounce === 'function' ? getHowToPronounce(wordText) : '/-/');
             const safeWord = String(wordText).split('/')[0].split('(')[0].trim().replace(/'/g, "\\'");
             return `
