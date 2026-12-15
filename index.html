@@ -162,66 +162,45 @@
 
         <!-- VIEW 1: HOME / BOOK SELECTOR -->
         <div id="view-home" class="space-y-6">
-            <section class="pt-2 pb-6 border-b border-stone-200 dark:border-neutral-800 space-y-5">
-                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-                    <div class="space-y-2.5 max-w-2xl">
-                        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
-                            English Study Workspace — 9 Modul Referensi
-                        </p>
-                        <h2 class="font-serif-display text-3xl md:text-4xl font-semibold text-zinc-900 dark:text-zinc-50 leading-[1.15]">
-                            Ruang Belajar Grammar, Kosakata &amp; Pelafalan Bahasa Inggris.
-                        </h2>
-                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
-                            Materi terstruktur dari dasar hingga IELTS, dilengkapi transkripsi fonetik IPA, audio penutur asli (US/UK), serta terjemahan Bahasa Indonesia.
-                        </p>
-                    </div>
-                    <!-- Kartu Info Audio & IPA (Clean Editorial Box) -->
-                    <div class="w-full md:w-72 rounded-xl border border-stone-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 shadow-sm shrink-0">
-                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-stone-100 dark:border-neutral-800">
-                            <div class="flex items-center gap-2">
-                                <span class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-neutral-800 text-zinc-800 dark:text-zinc-200 flex items-center justify-center text-xs">
-                                    <i class="fa-solid fa-headphones"></i>
-                                </span>
-                                <span class="text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
-                                    Pronunciation Studio
-                                </span>
-                            </div>
-                            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
-                            </span>
-                        </div>
-
-                        <div class="grid grid-cols-3 gap-2 text-center">
-                            <div class="rounded-lg bg-stone-50 dark:bg-neutral-800/70 py-1.5 px-1">
-                                <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">Fonetik</span>
-                                <span class="font-mono text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">IPA</span>
-                            </div>
-                            <div class="rounded-lg bg-stone-50 dark:bg-neutral-800/70 py-1.5 px-1">
-                                <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">Aksen</span>
-                                <span class="text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">US / UK</span>
-                            </div>
-                            <div class="rounded-lg bg-stone-50 dark:bg-neutral-800/70 py-1.5 px-1">
-                                <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">Tempo</span>
-                                <span class="font-mono text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">0.6x</span>
-                            </div>
-                        </div>
-                    </div>
+            <section class="rounded-2xl bg-white dark:bg-neutral-900 border border-stone-200 dark:border-neutral-800 p-6 md:p-7 space-y-5">
+                <div class="space-y-2 max-w-2xl">
+                    <span class="inline-block text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                        Kurikulum 9 Modul Bahasa Inggris
+                    </span>
+                    <h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug">
+                        Belajar Grammar, Kosakata &amp; Pelafalan Lebih Terarah
+                    </h2>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                        Dari dasar penyusunan kalimat hingga kosakata IELTS, lengkap dengan terjemahan Bahasa Indonesia, simbol IPA, dan audio aksen US maupun UK.
+                    </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2.5 pt-1">
-                    <button onclick="selectBook(8)" class="btn-3d bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 font-semibold text-xs px-4 py-2.5 rounded-lg inline-flex items-center gap-2">
-                        <span>Mulai Daily Vocabulary</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </button>
-                    <button onclick="selectBook(5)" class="btn-3d bg-white dark:bg-neutral-900 hover:bg-stone-100 dark:hover:bg-neutral-800 text-zinc-800 dark:text-zinc-200 border-stone-300 dark:border-neutral-700 font-semibold text-xs px-4 py-2.5 rounded-lg">
-                        IELTS Booster
-                    </button>
-                    <button onclick="selectBook(6)" class="btn-3d bg-white dark:bg-neutral-900 hover:bg-stone-100 dark:hover:bg-neutral-800 text-zinc-800 dark:text-zinc-200 border-stone-300 dark:border-neutral-700 font-semibold text-xs px-4 py-2.5 rounded-lg">
-                        Metode Carakita
-                    </button>
-                    <button onclick="selectBook(9)" class="btn-3d bg-white dark:bg-neutral-900 hover:bg-stone-100 dark:hover:bg-neutral-800 text-zinc-800 dark:text-zinc-200 border-stone-300 dark:border-neutral-700 font-semibold text-xs px-4 py-2.5 rounded-lg">
-                        Kamus Inggris–Indonesia
-                    </button>
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-stone-100 dark:border-neutral-800">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="selectBook(8)" class="btn-3d bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 font-semibold text-xs px-4 py-2.5 rounded-lg inline-flex items-center gap-2">
+                            <span>Mulai Daily Vocab</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <button onclick="selectBook(5)" class="btn-3d bg-stone-50 dark:bg-neutral-800 hover:bg-stone-100 dark:hover:bg-neutral-700 text-zinc-800 dark:text-zinc-200 border-stone-200 dark:border-neutral-700 font-semibold text-xs px-3.5 py-2.5 rounded-lg">
+                            IELTS Booster
+                        </button>
+                        <button onclick="selectBook(6)" class="btn-3d bg-stone-50 dark:bg-neutral-800 hover:bg-stone-100 dark:hover:bg-neutral-700 text-zinc-800 dark:text-zinc-200 border-stone-200 dark:border-neutral-700 font-semibold text-xs px-3.5 py-2.5 rounded-lg">
+                            Metode Carakita
+                        </button>
+                        <button onclick="selectBook(9)" class="btn-3d bg-stone-50 dark:bg-neutral-800 hover:bg-stone-100 dark:hover:bg-neutral-700 text-zinc-800 dark:text-zinc-200 border-stone-200 dark:border-neutral-700 font-semibold text-xs px-3.5 py-2.5 rounded-lg">
+                            Kamus A–Z
+                        </button>
+                    </div>
+
+                    <!-- Kontrol Aksen Audio Langsung Aktif -->
+                    <div class="inline-flex items-center gap-1.5 bg-stone-100 dark:bg-neutral-800 p-1 rounded-lg border border-stone-200 dark:border-neutral-700">
+                        <button onclick="setSpeechAccent('en-US'); speakWord('Schedule');" data-lang="en-US" class="accent-toggle-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">
+                            US
+                        </button>
+                        <button onclick="setSpeechAccent('en-GB'); speakWord('Schedule');" data-lang="en-GB" class="accent-toggle-btn px-2.5 py-1 rounded-md text-xs font-semibold transition">
+                            UK
+                        </button>
+                    </div>
                 </div>
             </section>
 
