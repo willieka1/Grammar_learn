@@ -205,6 +205,7 @@
             initHorizontalScrollMenus();
             loadUserData();
             checkDarkModeInit();
+            setSpeechAccent(speechAccent);
         };
 
         function loadUserData() {
@@ -815,18 +816,63 @@
             }
         }
 
+        let cachedVoices = [];
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                cachedVoices = window.speechSynthesis.getVoices() || [];
+            }
+        }
+        if ('speechSynthesis' in window) {
+            loadVoices();
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function pickVoiceForAccent(accent) {
+            const voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+            const target = accent.toLowerCase(); // 'en-us' or 'en-gb'
+            const isUK = target === 'en-gb';
+
+            // 1. Prioritas suara Google / Microsoft / Apple yang sesuai aksen
+            let match = voices.find(v => {
+                const lang = (v.lang || '').replace('_', '-').toLowerCase();
+                const name = (v.name || '').toLowerCase();
+                if (isUK) return lang === 'en-gb' && (name.includes('google') || name.includes('daniel') || name.includes('libby') || name.includes('sonia') || name.includes('uk') || name.includes('british'));
+                return lang === 'en-us' && (name.includes('google') || name.includes('samantha') || name.includes('aria') || name.includes('guy') || name.includes('us') || name.includes('united states'));
+            });
+            if (match) return match;
+
+            // 2. Cocokkan kode bahasa persis (en-gb / en-us)
+            match = voices.find(v => (v.lang || '').replace('_', '-').toLowerCase() === target);
+            if (match) return match;
+
+            // 3. Cocokkan berdasarkan nama aksen
+            match = voices.find(v => {
+                const name = (v.name || '').toLowerCase();
+                return isUK ? (name.includes('uk') || name.includes('british')) : (name.includes('us') || name.includes('american'));
+            });
+            if (match) return match;
+
+            // 4. Fallback ke bahasa Inggris mana saja
+            return voices.find(v => (v.lang || '').toLowerCase().startsWith('en')) || null;
+        }
+
         function speakWord(text, customRate = null) {
             if (!('speechSynthesis' in window) || !text) return;
             window.speechSynthesis.cancel();
             const cleanText = String(text).replace(/[/[\]]/g, '').trim();
-            const utterance = new SpeechSynthesisUtterance(cleanText);
-            utterance.lang = speechAccent;
-            utterance.rate = customRate || speechRate;
-            const voices = window.speechSynthesis.getVoices();
-            const preferredVoice = voices.find(v => v.lang.replace('_', '-') === speechAccent) ||
-                                   voices.find(v => v.lang.startsWith('en'));
-            if (preferredVoice) utterance.voice = preferredVoice;
-            window.speechSynthesis.speak(utterance);
+            if (!cleanText) return;
+
+            setTimeout(() => {
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                utterance.lang = speechAccent;
+                utterance.rate = customRate || speechRate;
+                const voice = pickVoiceForAccent(speechAccent);
+                if (voice) {
+                    utterance.voice = voice;
+                    utterance.lang = voice.lang;
+                }
+                window.speechSynthesis.speak(utterance);
+            }, 40);
         }
 
         
