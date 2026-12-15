@@ -31,16 +31,16 @@
     <!-- FontAwesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen overflow-x-hidden transition-colors duration-200 lg:pl-[256px]">
 
     <!-- Desktop Left Sidebar (Duolingo AppShell) -->
-    <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col justify-between border-r-2 border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 lg:flex">
+    <aside class="fixed inset-y-0 left-0 z-40 hidden w-[256px] flex-col justify-between border-r border-stone-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 lg:flex">
         <div class="space-y-2">
             <button onclick="goHome()" class="mb-4 flex w-full items-center gap-2.5 px-3 py-2 text-left group">
-                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 border-b-4 border-brand-700 text-white text-lg shadow-sm group-hover:scale-105 transition">
+                <span class="flex h-10 w-10 items-center justify-center rounded-2xl bg-brand-600 border border-brand-700 text-white text-lg shadow-sm group-hover:scale-105 transition">
                     <i class="fa-solid fa-feather-pointed"></i>
                 </span>
                 <div>
@@ -87,8 +87,8 @@
             </button>
         </div>
 
-        <div class="space-y-2 border-t-2 border-slate-200 pt-4 dark:border-slate-800">
-            <button onclick="toggleDarkMode()" class="btn-3d flex w-full items-center justify-between rounded-2xl border-2 border-b-4 border-slate-200 bg-slate-50 px-4 py-2.5 text-xs font-extrabold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+        <div class="space-y-2 border-t border-stone-200 pt-4 dark:border-slate-800">
+            <button onclick="toggleDarkMode()" class="btn-3d flex w-full items-center justify-between rounded-2xl border border-stone-200 bg-slate-50 px-4 py-2.5 text-xs font-extrabold text-slate-600 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
                 <span>Tema Tampilan</span>
                 <i id="dark-icon" class="fa-solid fa-moon text-sm text-[#FF9600]"></i>
             </button>
@@ -96,7 +96,7 @@
     </aside>
 
     <!-- Mobile Bottom Tab Bar (Duolingo AppShell) -->
-    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 flex border-t-2 border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
+    <nav class="mobile-bottom-nav fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden">
         <button onclick="goHome()" id="mob-nav-home" class="mob-nav-item flex flex-1 flex-col items-center justify-center gap-0.5 py-2 min-h-[54px] text-[10px] font-extrabold uppercase text-brand-600 dark:text-brand-400">
             <span class="text-lg">🏠</span>
             <span>Beranda</span>
@@ -120,10 +120,10 @@
     </nav>
 
     <!-- Top Navigation & StatsBar -->
-    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b-2 border-slate-200 dark:border-slate-800">
+    <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-stone-200 dark:border-slate-800">
         <div class="max-w-4xl mx-auto px-4 py-2.5 flex justify-between items-center gap-2">
             <div class="flex items-center gap-3 min-w-0">
-                <button onclick="goHome()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 flex items-center justify-center hover:bg-sky-50 dark:hover:bg-slate-800 transition lg:hidden shrink-0" title="Beranda / Pilih Modul">
+                <button onclick="goHome()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 flex items-center justify-center hover:bg-sky-50 dark:hover:bg-slate-800 transition lg:hidden shrink-0" title="Beranda / Pilih Modul">
                     <i class="fa-solid fa-house text-base"></i>
                 </button>
                 <div class="min-w-0">
@@ -150,7 +150,7 @@
                     </svg>
                     <span id="hdr-goal-pct" class="absolute inset-0 flex items-center justify-center text-[9px] font-black text-slate-700 dark:text-white">0%</span>
                 </div>
-                <button onclick="toggleDarkMode()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border-2 border-b-4 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition lg:hidden" title="Ganti Mode Gelap/Terang">
+                <button onclick="toggleDarkMode()" class="min-w-[44px] min-h-[44px] w-11 h-11 rounded-2xl border border-stone-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 transition lg:hidden" title="Ganti Mode Gelap/Terang">
                     <i id="dark-icon-mobile" class="fa-solid fa-moon"></i>
                 </button>
             </div>
@@ -162,53 +162,73 @@
 
         <!-- VIEW 1: HOME / BOOK SELECTOR -->
         <div id="view-home" class="space-y-6">
-            <div class="bg-gradient-to-br from-[#064E3B] via-[#0F172A] to-[#1E1B4B] rounded-3xl p-6 md:p-8 text-white shadow-xl border-2 border-b-[6px] border-emerald-700/80 relative overflow-hidden">
-                <div class="absolute -right-8 -top-8 w-56 h-56 rounded-full bg-emerald-400/15 blur-2xl pointer-events-none"></div>
-                <div class="relative z-10 space-y-5">
-                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                        <div class="space-y-3 max-w-xl">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow-sm">
-                                    <i class="fa-solid fa-bolt"></i> 9 Modul Interaktif
-                                </span>
-                                <span class="inline-block bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full">
-                                    Grammar • IELTS • Daily Vocab • Kamus A–Z
-                                </span>
-                            </div>
-                            <h2 class="text-2xl md:text-3xl font-black tracking-tight leading-tight">Eksplorasi Grammar & Kosakata Inggris Tanpa Bosan</h2>
-                            <p class="text-emerald-100/90 text-xs md:text-sm leading-relaxed font-medium">Dilengkapi preview warna visual, pengucapan penutur asli (US/UK), terjemahan Bahasa Indonesia di tiap kata, serta penanda hafalan mandiri.</p>
-                        </div>
-
-                        <div class="flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/15 px-4 py-3 rounded-2xl text-xs font-extrabold text-emerald-200 shadow-lg shrink-0 self-start">
-                            <span class="text-xl">🎧</span>
-                            <div>
-                                <span class="block text-white font-black">How to Pronounce Studio</span>
-                                <span class="text-[11px] text-emerald-300">IPA Fonetik • US & UK Voice • 🐢 Slow Mode</span>
-                            </div>
-                        </div>
+            <section class="pt-2 pb-6 border-b border-stone-200 dark:border-neutral-800 space-y-5">
+                <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+                    <div class="space-y-2.5 max-w-2xl">
+                        <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-400">
+                            English Study Workspace — 9 Modul Referensi
+                        </p>
+                        <h2 class="font-serif-display text-3xl md:text-4xl font-semibold text-zinc-900 dark:text-zinc-50 leading-[1.15]">
+                            Ruang Belajar Grammar, Kosakata &amp; Pelafalan Bahasa Inggris.
+                        </h2>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Materi terstruktur dari dasar hingga IELTS, dilengkapi transkripsi fonetik IPA, audio penutur asli (US/UK), serta terjemahan Bahasa Indonesia.
+                        </p>
                     </div>
+                    <!-- Kartu Info Audio & IPA (Clean Editorial Box) -->
+                    <div class="w-full md:w-72 rounded-xl border border-stone-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 shadow-sm shrink-0">
+                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-stone-100 dark:border-neutral-800">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-stone-100 dark:bg-neutral-800 text-zinc-800 dark:text-zinc-200 flex items-center justify-center text-xs">
+                                    <i class="fa-solid fa-headphones"></i>
+                                </span>
+                                <span class="text-xs font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">
+                                    Pronunciation Studio
+                                </span>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
+                            </span>
+                        </div>
 
-                    <div class="pt-3 border-t border-white/10 flex flex-wrap items-center gap-2.5">
-                        <button onclick="selectBook(8)" class="btn-3d bg-amber-400 hover:bg-amber-300 text-slate-950 border-amber-600 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md">
-                            <span>🗣️ Daily Vocab Pare</span>
-                        </button>
-                        <button onclick="selectBook(5)" class="btn-3d bg-emerald-500 hover:bg-emerald-400 text-white border-emerald-700 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md">
-                            <span>🎯 IELTS Booster</span>
-                        </button>
-                        <button onclick="selectBook(6)" class="btn-3d bg-white hover:bg-amber-50 text-slate-900 border-slate-300 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md">
-                            <span>🩵 Metode Carakita</span>
-                        </button>
-                        <button onclick="selectBook(9)" class="btn-3d bg-sky-500 hover:bg-sky-400 text-white border-sky-700 font-black text-xs px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md">
-                            <span>📚 Kamus Lengkap</span>
-                        </button>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="rounded-lg bg-stone-50 dark:bg-neutral-800/70 py-1.5 px-1">
+                                <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">Fonetik</span>
+                                <span class="font-mono text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">IPA</span>
+                            </div>
+                            <div class="rounded-lg bg-stone-50 dark:bg-neutral-800/70 py-1.5 px-1">
+                                <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">Aksen</span>
+                                <span class="text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">US / UK</span>
+                            </div>
+                            <div class="rounded-lg bg-stone-50 dark:bg-neutral-800/70 py-1.5 px-1">
+                                <span class="block text-[10px] text-zinc-400 dark:text-zinc-500 font-medium">Tempo</span>
+                                <span class="font-mono text-[11px] font-semibold text-zinc-800 dark:text-zinc-200">0.6x</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+                <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                    <button onclick="selectBook(8)" class="btn-3d bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 font-semibold text-xs px-4 py-2.5 rounded-lg inline-flex items-center gap-2">
+                        <span>Mulai Daily Vocabulary</span>
+                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </button>
+                    <button onclick="selectBook(5)" class="btn-3d bg-white dark:bg-neutral-900 hover:bg-stone-100 dark:hover:bg-neutral-800 text-zinc-800 dark:text-zinc-200 border-stone-300 dark:border-neutral-700 font-semibold text-xs px-4 py-2.5 rounded-lg">
+                        IELTS Booster
+                    </button>
+                    <button onclick="selectBook(6)" class="btn-3d bg-white dark:bg-neutral-900 hover:bg-stone-100 dark:hover:bg-neutral-800 text-zinc-800 dark:text-zinc-200 border-stone-300 dark:border-neutral-700 font-semibold text-xs px-4 py-2.5 rounded-lg">
+                        Metode Carakita
+                    </button>
+                    <button onclick="selectBook(9)" class="btn-3d bg-white dark:bg-neutral-900 hover:bg-stone-100 dark:hover:bg-neutral-800 text-zinc-800 dark:text-zinc-200 border-stone-300 dark:border-neutral-700 font-semibold text-xs px-4 py-2.5 rounded-lg">
+                        Kamus Inggris–Indonesia
+                    </button>
+                </div>
+            </section>
 
             <!-- Modul Cards Grid -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <!-- Buku 1 -->
-                <div onclick="selectBook(1)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-emerald-500/40 border-l-8 border-l-emerald-500 hover:border-emerald-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(1)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 font-bold text-xs px-2.5 py-1 rounded-lg">📗 Modul 1</span>
@@ -224,7 +244,7 @@
                 </div>
 
                 <!-- Buku 2 -->
-                <div onclick="selectBook(2)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-sky-500/40 border-l-8 border-l-sky-500 hover:border-sky-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(2)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-sky-100 dark:bg-sky-950/60 text-sky-800 dark:text-sky-300 font-bold text-xs px-2.5 py-1 rounded-lg">📘 Modul 2</span>
@@ -240,7 +260,7 @@
                 </div>
 
                 <!-- Buku 3 -->
-                <div onclick="selectBook(3)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-amber-500/40 border-l-8 border-l-amber-500 hover:border-amber-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(3)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 font-bold text-xs px-2.5 py-1 rounded-lg">📙 Modul 3</span>
@@ -256,7 +276,7 @@
                 </div>
 
                 <!-- Buku 4 -->
-                <div onclick="selectBook(4)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-purple-500/40 border-l-8 border-l-purple-500 hover:border-purple-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(4)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start">
                             <span class="bg-purple-100 dark:bg-purple-950/60 text-purple-800 dark:text-purple-300 font-bold text-xs px-2.5 py-1 rounded-lg">📕 Modul 4</span>
@@ -271,7 +291,7 @@
                     </div>
                 </div>
             <!-- Modul 5: IELTS Vocab & Synonym Ladder -->
-                <div onclick="selectBook(5)" class="bg-gradient-to-br from-amber-500/10 via-orange-500/10 to-rose-500/10 dark:from-amber-950/40 dark:via-orange-950/30 dark:to-rose-950/40 rounded-2xl p-6 border-2 border-amber-500/40 hover:border-amber-500 transition cursor-pointer flex flex-col justify-between group shadow-sm hover:shadow-md md:col-span-2">
+                <div onclick="selectBook(5)" class="card-3d rounded-xl p-6 cursor-pointer flex flex-col justify-between group md:col-span-2">
                     <div class="space-y-3">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <div class="flex items-center gap-2">
@@ -290,7 +310,7 @@
                 </div>
 
                 <!-- Modul 6: English is Easy! (Metode Carakita) -->
-                <div onclick="selectBook(6)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-cyan-500/40 border-l-8 border-l-cyan-500 hover:border-cyan-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(6)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-cyan-100 dark:bg-cyan-950/70 text-cyan-800 dark:text-cyan-300 font-bold text-xs px-2.5 py-1 rounded-lg">🩵 Modul 6 • Metode Carakita</span>
@@ -306,7 +326,7 @@
                 </div>
 
                 <!-- Modul 7: Buku Daftar Kata & Aturan Praktis EC -->
-                <div onclick="selectBook(7)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-teal-500/40 border-l-8 border-l-teal-500 hover:border-teal-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(7)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-teal-100 dark:bg-teal-950/70 text-teal-800 dark:text-teal-300 font-bold text-xs px-2.5 py-1 rounded-lg">📖 Modul 7 • Kamus & Aturan EC</span>
@@ -322,7 +342,7 @@
                 </div>
 
                 <!-- Modul 8: Daily Vocabulary Kelas Bahasa Pare -->
-                <div onclick="selectBook(8)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-rose-500/40 border-l-8 border-l-rose-500 hover:border-rose-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(8)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-rose-100 dark:bg-rose-950/70 text-rose-800 dark:text-rose-300 font-bold text-xs px-2.5 py-1 rounded-lg">🗣️ Modul 8 • Kelas Bahasa Pare</span>
@@ -338,7 +358,7 @@
                 </div>
 
                 <!-- Modul 9: Kamus Inggris-Indonesia Lengkap -->
-                <div onclick="selectBook(9)" class="card-3d bg-white dark:bg-slate-900 rounded-2xl p-6 border-orange-500/40 border-l-8 border-l-orange-500 hover:border-orange-500 shadow-sm cursor-pointer flex flex-col justify-between group">
+                <div onclick="selectBook(9)" class="card-3d bg-white dark:bg-slate-900 rounded-xl p-6 cursor-pointer flex flex-col justify-between group">
                     <div class="space-y-3">
                         <div class="flex justify-between items-start gap-2">
                             <span class="bg-indigo-100 dark:bg-indigo-950/70 text-indigo-800 dark:text-indigo-300 font-bold text-xs px-2.5 py-1 rounded-lg">📚 Modul 9 • Kamus A–Z (790 Hal)</span>
@@ -355,14 +375,14 @@
             </div>
 
             <!-- Mode Gabungan Banner -->
-            <div onclick="openCombinedMode()" class="bg-gradient-to-r from-slate-900 to-indigo-950 dark:from-slate-800 dark:to-slate-900 rounded-2xl p-6 text-white shadow-md border border-slate-800 hover:border-brand-500 transition cursor-pointer flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div onclick="openCombinedMode()" class="card-3d rounded-xl p-5 md:p-6 cursor-pointer flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                 <div class="space-y-1">
-                    <span class="bg-indigo-500/30 text-indigo-300 text-xs font-bold px-2.5 py-1 rounded-md">📝 Ujian Campuran All-in-One</span>
-                    <h3 class="font-bold text-lg">Uji Pemahaman dari Seluruh Modul</h3>
-                    <p class="text-slate-300 text-xs">Uji sejauh mana pemahamanmu dengan 20 soal acak yang diambil dari gabungan keempat materi buku.</p>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Evaluasi Terpadu</span>
+                    <h3 class="font-serif-display font-semibold text-xl text-zinc-900 dark:text-zinc-100">Ujian Campuran Seluruh Modul</h3>
+                    <p class="text-zinc-500 dark:text-zinc-400 text-xs">Uji pemahamanmu dengan 20 soal acak yang diambil dari gabungan seluruh 9 modul.</p>
                 </div>
-                <button class="bg-white text-slate-900 font-bold text-xs px-4 py-3 rounded-xl hover:bg-brand-50 transition shrink-0 min-h-[44px]">
-                    Mulai Ujian Campuran
+                <button class="btn-3d bg-zinc-900 hover:bg-zinc-800 dark:bg-zinc-100 dark:hover:bg-white text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 font-semibold text-xs px-4 py-2.5 rounded-lg shrink-0 min-h-[44px]">
+                    Mulai Ujian →
                 </button>
             </div>
         </div>
@@ -371,7 +391,7 @@
         <div id="view-workspace" class="hidden space-y-6">
             
             <!-- Navigation Tabs -->
-            <div class="flex overflow-x-auto gap-2 border-b border-slate-200 dark:border-slate-700 pb-2 no-scrollbar">
+            <div class="border-b border-stone-200 dark:border-neutral-800 pb-2.5"><div class="flex overflow-x-auto gap-2 no-scrollbar">
                 <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="min-h-[44px] px-4 py-2.5 text-xs font-bold rounded-xl transition whitespace-nowrap bg-brand-600 text-white shadow-sm">
                     <i class="fa-solid fa-chart-pie mr-1.5"></i> Dashboard
                 </button>
@@ -384,7 +404,7 @@
                 <button onclick="switchTab('flashcard')" id="tab-btn-flashcard" class="min-h-[44px] px-4 py-2.5 text-xs font-bold rounded-xl transition whitespace-nowrap bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
                     <i class="fa-solid fa-clone mr-1.5"></i> Flashcard Hafalan
                 </button>
-            </div>
+            </div></div>
 
             <!-- TAB 1: DASHBOARD -->
             <div id="tab-content-dashboard" class="space-y-6">
@@ -1110,7 +1130,7 @@
                                             <th class="py-3 px-3 font-bold">KK-I (Dasar)</th>
                                             <th class="py-3 px-3 font-bold">KK-II (Lampau)</th>
                                             <th class="py-3 px-3 font-bold">KK-III (Sudah/Pasif)</th>
-                                            <th class="py-3 px-3 font-bold text-center">Audio</th>
+                                            <th class="py-3 px-3 font-bold text-right">Audio</th>
                                         </tr>
                                     </thead>
                                     <tbody id="b7-verbs-tbody" class="divide-y divide-slate-100 dark:divide-slate-700"></tbody>
@@ -1173,7 +1193,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5 text-xs">
                             <span class="text-slate-400 font-semibold mr-1">Kelas Kata:</span>
-                            <button onclick="setBook9PosFilter('all')" id="b9-pos-all" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold text-xs transition">Semua</button>
+                            <button onclick="setBook9PosFilter('all')" id="b9-pos-all" class="px-2.5 py-1 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 font-bold text-xs transition">Semua</button>
                             <button onclick="setBook9PosFilter('kb.')" id="b9-pos-kb" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">kb. (Kata Benda)</button>
                             <button onclick="setBook9PosFilter('kkt.')" id="b9-pos-kkt" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">kkt. (Kerja Transitif)</button>
                             <button onclick="setBook9PosFilter('kki.')" id="b9-pos-kki" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs transition">kki. (Kerja Intransitif)</button>
@@ -1220,7 +1240,7 @@
                                 <div class="text-center text-xs text-slate-400">Sisi Depan</div>
                             </div>
                             <!-- Back -->
-                            <div id="fc-back" class="absolute inset-0 w-full h-full bg-indigo-900 text-white rounded-2xl p-6 flex flex-col justify-between backface-hidden rotate-y-180 overflow-y-auto">
+                            <div id="fc-back" class="absolute inset-0 w-full h-full bg-zinc-900 dark:bg-neutral-800 text-white rounded-2xl border border-zinc-800 dark:border-neutral-700 p-6 flex flex-col justify-between backface-hidden rotate-y-180 overflow-y-auto">
                                 <div class="flex justify-between items-center gap-2">
                                     <span class="bg-white/20 text-indigo-200 text-xs font-bold px-2.5 py-1 rounded-lg shrink-0">Jawaban & Penjelasan</span>
                                     <span class="text-xs text-indigo-300 shrink-0"><i class="fa-solid fa-rotate mr-1"></i> Klik untuk balik</span>
@@ -1296,7 +1316,7 @@
             </div>
 
             <div class="space-y-4">
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Sistem akan mengambil 20 soal secara acak dari total bank soal keempat modul yang tersedia.</p>
+                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Sistem akan mengambil 20 soal secara acak dari total bank soal seluruh 9 modul yang tersedia.</p>
                 
                 <div class="flex gap-2 pb-2 overflow-x-auto no-scrollbar">
                     <button onclick="filterCombinedTopics('all')" id="cmb-filter-all" class="min-h-[44px] px-3 py-2 rounded-xl text-xs font-bold bg-brand-600 text-white shrink-0">Semua Modul</button>
