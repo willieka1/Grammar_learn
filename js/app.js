@@ -120,11 +120,11 @@
             if (lbl) lbl.innerText = speechRate === 0.65 ? '🐢 Lambat (0.65x)' : '⚡ Normal (0.9x)';
         }
 
-        function buildPronounceBadge(wordText, explicitIpa = null) {
+function buildPronounceBadge(wordText, explicitIpa = null) {
             const ipa = explicitIpa || (typeof getHowToPronounce === 'function' ? getHowToPronounce(wordText) : '/-/');
             const safeWord = String(wordText).split('/')[0].split('(')[0].trim().replace(/'/g, "\\'");
             return `
-                <div class="inline-flex items-center gap-1.5 flex-wrap">
+                <div class="inline-flex items-center gap-1.5 flex-nowrap whitespace-nowrap shrink-0">
                     <span class="ipa-badge" title="Simbol Cara Baca Fonetik (IPA)">
                         <i class="fa-solid fa-wave-square text-[10px] text-emerald-500"></i> ${ipa}
                     </span>
@@ -136,6 +136,7 @@
                     </button>
                 </div>
             `;
+        }
         }
 
 
